@@ -35,7 +35,7 @@ const lessons = {
   motion: ['sequence','Trigger','A visitor adds an item','Change','The new item appears in the list','Reduced motion','Show the item and its confirmation immediately.','Check that someone can understand the result with movement turned off.'],
   illustration: ['frame','Line study','Draw a familiar object with one line weight.','Detail budget','Keep the silhouette legible before adding texture.','Shrink the drawing to its smallest use. Which details survive?'],
   graphics: ['frame','Pattern study','A ruled repair ticket','Where it belongs','Use texture in the margin; give instructions a quiet ground.','Place a real paragraph on the pattern and check readability.'],
-  layout: ['layout','Page margin','Room around the composition','Gutter','Space between neighbours','Reading order','Title → instructions → booking','Narrow the page until the columns stack. Read it again.'],
+  layout: ['layout','Hide the guides and read the narrow proof from top to bottom. Does the most important information still come first? Which details belong together?'],
   website: ['web','Mend a favourite thing.','Bring one broken object to a Saturday repair table.','Choose a session','Can a first-time visitor find the main action without scrolling?'],
   'business-cards': ['card','The Mend Club','Repair table · Saturdays','hello@example.org','Print at actual size and see whether the contact line is still readable.'],
   profiles: ['avatar','MC','Round crop','Square crop','Check the mark in both masks at the smallest profile size.'],
@@ -127,6 +127,9 @@ function createPlate(topic, page, colourDraft) {
   } else if (format === 'icons') {
     caption.textContent = 'Icon contact sheet';
     plate.append(iconStudy(topic,page));
+  } else if (format === 'layout') {
+    caption.textContent = 'Layout proof';
+    plate.append(layoutStudy(topic,page));
   } else if (format === 'hierarchy') {
     caption.textContent = 'Typesetter’s proof';
     plate.append(typeStudy(topic,page));
@@ -142,7 +145,7 @@ function createPlate(topic, page, colourDraft) {
       applyBookFace(sample,key,fonts);
       line.append(meta,sample); plate.append(line);
     });
-  } else if (['contrast','statement','sequence','states','layout'].includes(format)) {
+  } else if (['contrast','statement','sequence','states'].includes(format)) {
     const composition = el('div','','study');
     for (let i=0;i<copy.length;i+=2) {
       const bit = el('div','','study-bit');

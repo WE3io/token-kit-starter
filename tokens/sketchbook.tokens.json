@@ -249,6 +249,15 @@
           "unit": "px"
         }
       }
+    },
+    "layoutProof": {
+      "unit": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
     }
   }
 }

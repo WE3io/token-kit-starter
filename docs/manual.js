@@ -200,8 +200,8 @@ const chapters = [
       {
         "id": "layout",
         "name": "Layout & geometry",
-        "purpose": "Spacing and alignment help people see what belongs together.",
-        "start": "Take one representative page. Identify its margins, gaps and reading order at phone and desktop widths.",
+        "purpose": "Lay out one story and two supporting details. Use column widths to signal what comes first and spacing to show which words belong together.",
+        "start": "Try the same content in equal columns and with a wider lead story. Switch to a narrow frame and record the point where your copy needs more room.",
         "label": "Layout pattern",
         "detail": "Spacing and responsive behaviour",
         "kind": "image"
