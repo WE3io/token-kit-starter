@@ -26,6 +26,42 @@ Give recurring design decisions a name and keep their values in one place. A but
 | [Page styles](example/site.css) | Layout and recipes. The same primary action uses `var(--color-action)` and `var(--color-on-action)` everywhere. |
 | [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the [generated stylesheet](example/tokens.css). Edit their content independently. |
 
+## Start a new project
+
+This repository is the method: the sheets, the tools, the agent rules and the sketchbook app. Each new project gets its own copy and fills in its own content. The sketchbook works the same way in every copy. Only `docs/content.js`, which holds the answers, belongs to the project.
+
+1. **Copy the starter.** Use the latest tagged release if there is one, or `main` until then. Note in the project's README which one you started from.
+2. **Clear out the starter's own history.** Delete `handoffs/` and `TODO.md`. Delete the Field Notes example pages once your own pages replace them.
+3. **Fill in the sketchbook, in order.**
+   1. Start with direction, audience and voice, using the workshop in [BRAND-GUIDE.md](BRAND-GUIDE.md#work-from-a-conversation-to-a-brand-decision).
+   2. Then work through the craft step in [CRAFT.md](CRAFT.md): mood board, tensions and anti-references.
+   3. Do the visual pages last.
+
+   Fill pages in the browser and use **Download book**. An agent can also write `docs/content.js` directly while you talk, and you review it in the browser.
+4. **Turn decisions into tokens.** Replace the example's values in `tokens/` with your own, following the sheets. Swatches in the book record choices. The token files are where pages read them from.
+5. **Check and record.** Run `npm run check` and `npm run review`. Write the project's own start page from [AGENTS.md](AGENTS.md).
+
+| Yours: replace and keep | From the starter: keep, and update from newer releases |
+| --- | --- |
+| `docs/content.js` and its attachments | The sheets (`*.md`) and `evals/` |
+| `tokens/` and the generated CSS | `tools/`, `build.mjs`, `theme-css.mjs`, `contrast.mjs` |
+| Your brand notes: mood board, tensions, voice, taste log | The sketchbook app in `docs/` |
+| Your pages, assets and their provenance records | The rules in AGENTS.md, which your start page builds on |
+
+To take a later release, compare it with the one you started from and copy over the right-hand column only. When a project teaches something that would help every project, write it back into this starter without the project's specifics.
+
+**Prompt for a coding assistant**
+
+```text
+Copy https://github.com/WE3io/token-kit-starter into this project and read AGENTS.md first.
+We're setting up the brand and token kit for <project>: <what it is and who it's for>.
+Remove handoffs/ and TODO.md. Work with me through the sketchbook, starting with direction,
+audience and voice, using the workshop in BRAND-GUIDE.md. Ask me questions and write my
+answers into docs/content.js; don't invent them. Then follow CRAFT.md to build a mood board,
+tensions and anti-references with me. Only then replace the example tokens with ours, following
+COLOUR.md, FONTS.md and TYPOGRAPHY.md, and run npm run check and npm run review.
+```
+
 ## Bring the approach to your own site
 
 Start with a page whose design you want to keep. Pick one repeated decision you can recognise in a second place. Name it by its job, wire both places to the same value, then change it once to prove the connection. If your site already has a theme or CSS variables, map these roles into that system. A small site can begin with a single CSS file. Add a JSON source and build step when you need generated outputs or exchange with other tools.
