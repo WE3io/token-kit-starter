@@ -4,7 +4,7 @@ Give recurring design decisions a name and keep their values in one place. A but
 
 ## Colour in your brand book
 
-[Open the interactive brand sketchbook](https://token-kit-starter.vercel.app/), or open `docs/index.html` from your clone. Each dot matrix page explains a brand decision, why it matters and one way to begin. Write your mission, try two palette swatches, preview a typeface or place your mark. Untouched pages keep their prompts. The optional product chapter goes deeper into interaction, evidence and accessibility.
+[Open the interactive brand sketchbook](https://token-kit-starter.vercel.app/) or its [References index](https://token-kit-starter.vercel.app/#references). For offline use, open `docs/index.html` from your clone. Each dot matrix page explains a brand decision, why it matters and one way to begin. Write your mission, try two palette swatches, preview a typeface or place your mark. Untouched pages keep their prompts. The optional product chapter goes deeper into interaction, evidence and accessibility.
 
 **Download book** saves your local answers and attachments as `content.js` for your clone. One brand works immediately; a family can share selected pages. [Editing and sharing a book](docs/README.md) · [Sketchbook design tokens](tokens/sketchbook.tokens.json) · [Brand guide worksheet](BRAND-GUIDE.md).
 

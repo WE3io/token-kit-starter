@@ -116,3 +116,18 @@
   font:normal clamp(1.8rem,4vw,3.4rem)/1.12 Georgia,serif;
   letter-spacing:-.035em; max-width:28ch; margin:.6rem 0;
 }
+
+#contents-references { margin:0 0 1.5rem; font:bold 1rem var(--mono); }
+.toolkit > a { display:inline-block; margin-top:1rem; }
+#references { margin:2rem 0; }
+#references-title { margin:1.3rem 0 .6rem; font-size:clamp(2.6rem,7vw,5rem); }
+#references > p { max-width:62ch; }
+.reference-filter { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; margin:1.25rem 0; padding:.75rem 0; border-block:var(--line); font:bold .95rem var(--mono); }
+.reference-filter select { max-width:100%; padding:.4rem; font:inherit; color:var(--ink); background:var(--sheet); }
+#reference-count { margin-left:auto; }
+#reference-list h3 { margin:2rem 0 .75rem; font:800 1.55rem/1.2 var(--sketch-display); }
+#reference-list ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; padding:0; list-style:none; }
+#reference-list li { padding:.8rem 1rem; border-top:var(--line); background:var(--sheet); }
+#reference-list small { display:block; margin-bottom:.25rem; font:.82rem var(--mono); }
+#reference-list a { font-weight:700; text-underline-offset:.2em; }
+#reference-list p { margin:.4rem 0 0; }

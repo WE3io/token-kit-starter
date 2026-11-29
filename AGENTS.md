@@ -27,3 +27,7 @@ A project's own start page carries these rules.
 - The brand sketchbook in `docs/` is published on Vercel under WE3 and reads its own tokens from `tokens/sketchbook.tokens.json`. `npm run build` writes its stylesheet too.
 - When a new role is read on, or drawn over, another, add the pair to `contrast.mjs`.
 - Link a specification or source for any claim about a standard.
+
+## Publishing the upstream starter
+
+During active development of `WE3io/token-kit-starter`, publish each verified, requested change to GitHub and the existing WE3 Vercel sketchbook at `token-kit-starter.vercel.app` as part of the same task. Check the live result. Keep private reference files and working notes outside the release. Projects cloning the starter set their own publishing destination and workflow.

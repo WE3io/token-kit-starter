@@ -9,6 +9,7 @@
   <script defer src="content.js"></script>
   <script defer src="manual.js"></script>
   <link rel="stylesheet" href="plates.css">
+  <script defer src="references.js"></script>
   <script defer src="toolkits.js"></script>
   <script defer src="plates.js"></script>
   <script defer src="book.js"></script>
@@ -28,12 +29,24 @@
     <label id="brand-control" hidden>Book <select id="brand"></select></label>
     <div class="section-head"><h2>Contents</h2><span id="count" class="status"></span></div>
     <div id="panels" class="panels"></div>
+    <p id="contents-references"><a href="#references">References →</a></p>
     <section id="spread" hidden aria-labelledby="chapter-title">
       <a href="#" id="back">← Contents</a>
       <h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-brief"></p>
       <div class="book-spread"><nav id="lesson-index" aria-label="Pages in chapter"></nav>
         <div><article id="topics" class="lesson"></article><nav id="turn" aria-label="Adjacent pages"></nav></div>
-      </div><p id="reading"></p>
+      </div>
+    </section>
+    <section id="references" hidden aria-labelledby="references-title">
+      <a href="#">← Contents</a>
+      <h2 id="references-title" tabindex="-1">References</h2>
+      <p>Books, methods and tools that informed the sketchbook. Choose a topic to find the sources behind a lesson.</p>
+      <div class="reference-filter">
+        <label for="reference-topic">Topic</label><select id="reference-topic"></select>
+        <span id="reference-count" role="status"></span>
+      </div>
+      <a id="reference-return" hidden></a>
+      <div id="reference-list"></div>
     </section>
     <noscript>Enable JavaScript to fill in your sketchbook. The repository also includes a Markdown brand guide worksheet.</noscript>
     <footer><p id="storage" role="status">Your edits are saved in this browser.</p><button id="export" type="button">Download book ↓</button></footer>

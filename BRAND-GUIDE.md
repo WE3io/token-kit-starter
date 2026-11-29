@@ -31,6 +31,26 @@ Start with one page and one person who will build or review it. Fill in sections
 
 Start with the most common task on your page. Include the real label and show the pattern in position. Record how it works with a keyboard, on a narrow screen, and on each supported background.
 
+## Work from a conversation to a brand decision
+
+Use this workshop when the team has a page to build and the words or visual choices are still taking shape. Work across the rows with the same person and the same task. If you work alone, use a recent customer conversation and return to that person to check your interpretation.
+
+| Sketchbook page | What to do | What to put in the book |
+| --- | --- | --- |
+| Direction | Recall one thing you did for someone this week. Imagine what could change in their life if that work succeeded over several years. Then ask why that change matters to you. | Three short entries. Our work today […] · The future we want […] · The reason we care […] |
+| Audience and positioning | Describe the moment a person had to choose. What were they trying to do? What else could they have chosen? Which difference could they observe for themselves? | A sentence you can say aloud, plus the observation that supports it. Flag anything you still need to ask the customer. |
+| Voice and on-ramps | Write the first invitation that person would see. Now write the message they receive if the thing they came for is unavailable. Read both aloud. | The two lines, the action each makes possible, and one rule that helps another writer sound like you. |
+| Visual identity | Set that invitation in your chosen type. Try the primary colour on the masthead and a separate role for the action. Place the mark first at its normal size, then in the smallest space it will occupy. | A labelled specimen. Mark the reading order, the text and background pair, and the asset to use in the smaller space. |
+| Applications | Take the invitation from one medium into another that your audience actually uses. Try a phone screen and a printed card, for example. | Both proofs and a caption naming what carried across and what changed to keep the invitation usable. |
+
+**Worked example.** At a neighbourhood repair table, a visitor wants to leave able to mend the next lamp themselves. Paying someone to fix this lamp would solve a different problem. A draft invitation reads “Bring a lamp. Learn one repair.” The booking link reads “Find a Saturday session.” The printed card uses the same invitation and a short address in place of the link. Ask a first-time visitor what to bring, what they expect to learn and how they would find a session. Record where their answer surprises you.
+
+**Make one value visible.** Suppose the repair table values teaching. Give a photographer two possible shots of the same repair. In one, the volunteer holds the tool while the visitor watches. In the other, the visitor holds it while the volunteer guides them. Choose the shot that delivers the promise. Turn the reason into a one-sentence brief and try it on the invitation.
+
+**What becomes a token?** Keep the invitation in your content and the master mark in your assets. If the booking page and session page both use the same visual treatment for the main action, give that treatment a shared role. Record the role and its proof in section 2. A new headline or an updated logo can then be reviewed by the person who owns it.
+
+**When a second brand joins.** Start with one named brand and one set of answers. When a child brand has its own audience or promise, put its invitation beside the parent's. Label what they share, what changes and where both names or marks appear together. A child can inherit a type scale and own its mark. Light and dark appearances can still belong to either brand. Give each exception an owner and prove it on one shared surface.
+
 ## Optional sections
 
 Keep a row when you can name a consumer. Delete empty rows. A one-page site may already have everything it needs above.

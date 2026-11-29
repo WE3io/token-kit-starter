@@ -94,7 +94,6 @@ a.panel { text-decoration: none; }
 #back, .leaf button { font: bold .86rem var(--mono); }
 #chapter-title { margin: 1.3rem 0 .2rem; font-size: clamp(2.5rem, 7vw, 5rem); }
 #chapter-brief { max-width: 60ch; }
-#reading { font-size: .92rem; }
 #topics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap: 1.4rem; align-items: start; margin-top: 2rem; }
 .leaf { min-width: 0; border: 2px dashed var(--sketch-palette-graphite); padding: clamp(1rem,3vw,1.65rem); background: var(--sketch-palette-paper); overflow-wrap: anywhere; }
 .leaf h3 { font: 800 1.45rem/1.15 var(--sketch-display); letter-spacing: -.04em; }

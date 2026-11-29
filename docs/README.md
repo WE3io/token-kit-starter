@@ -1,6 +1,6 @@
 # Editing a brand book
 
-Open `index.html` to use the book offline. Choose a chapter and a page. Each page explains a brand decision, shows a worked example, and gives you an exercise with a way to check your work. The toolkit below the exercise pairs each reference with a task. Choose **Make it yours** to add your own words, swatches, type or art. The worked examples stay available as teaching material and only your entries count toward progress.
+Open `index.html` to use the book offline. Choose a chapter and a page. Each page explains a brand decision, shows a worked example, and gives you an exercise with a way to check your work. The toolkit gives you practical tasks. Its References link opens the source index filtered to that topic. Choose **Make it yours** to add your own words, swatches, type or art. The worked examples stay available as teaching material and only your entries count toward progress.
 
 **Try the distinction between mission and vision.** A fictional neighbourhood repair café might write “We run Saturday workshops where neighbours learn to fix household objects” as its mission. Its vision might be “Everyone on our street can find the help they need to repair something they love.” The first statement can be checked against this week’s calendar. The second helps someone choose what to work toward. These are examples, so the clone opens with both pages empty.
 
@@ -30,6 +30,8 @@ window.sketchbookContent = {
 
 Only named shared pages are inherited. A missing page shows its instructions. For the topic IDs, chapter order and editable prompts, see [manual.js](manual.js). Books exported from the first six-panel edition can still supply starting content.
 
-## Instruction sources
+## Adding references
 
-The editorial prompts are original to this starter. The direction chapter draws on Map & Fire’s distinction between purpose, mission, vision and values. The position chapter uses StoryBrand’s customer perspective to frame a need and a first action. [Map & Fire on brand foundations](https://mapandfire.com/blog/how-to-make-sense-and-use-of-your-brands-core-purpose-vision-mission-and-values/) · [StoryBrand on messaging](https://storybrand.com/storybrand-your-business-field-guide/).
+Open **References** at the end of Contents to browse the full index. Each lesson links to its topic in that index. The index is outside the book’s progress count.
+
+Add a source once in [references.js](references.js), under the subject where readers would look for it. Give it a publisher, title, public URL, a short description of what the source contributes, and the relevant topic IDs from [manual.js](manual.js). For example, use `fonts` for typeface discovery, `logos` for mark usage, and `colour` for palette tools. A source can serve several topics. Write any new exercises for the reader’s own brand in [toolkits.js](toolkits.js).

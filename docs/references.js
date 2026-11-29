@@ -1,0 +1,190 @@
+// Topic IDs match manual.js. Each source has one home here.
+const referenceGroups = [
+  { name: "Brand strategy and writing", entries: [
+    { publisher: "Map & Fire", title: "Brand Guide (2022)",
+      url: "https://mapandfire.com/wp-content/uploads/2016/08/map-and-fire-brand-guide-2022.pdf",
+      topics: ["audiences", "value", "positioning", "voice", "photography"], note: "A worked guide moving from customer situations and benefits to messages, tone and image choices." },
+    { publisher: "Map & Fire", title: "Brand foundations",
+      url: "https://mapandfire.com/blog/how-to-make-sense-and-use-of-your-brands-core-purpose-vision-mission-and-values/",
+      topics: ["purpose", "mission", "vision", "values"], note: "Distinguishes the lasting purpose of a business, its present work, its intended future and the values that guide decisions." },
+    { publisher: "StoryBrand", title: "Messaging field guide",
+      url: "https://storybrand.com/storybrand-your-business-field-guide/",
+      topics: ["about", "positioning", "onramp"], note: "Frames a message around the customer’s goal and the next action the business invites them to take." },
+    { publisher: "IDEO.org Design Kit", title: "Define your audience",
+      url: "https://www.designkit.org/methods/define-your-audience.html",
+      topics: ["audiences"], note: "Prompts for identifying people affected by a design decision." },
+    { publisher: "Nielsen Norman Group", title: "Empathy mapping",
+      url: "https://www.nngroup.com/articles/empathy-mapping/",
+      topics: ["audiences"], note: "A way to organise what customers say, think, do and feel." },
+    { publisher: "Strategyzer", title: "Value Proposition Canvas",
+      url: "https://www.strategyzer.com/library/the-value-proposition-canvas",
+      topics: ["value", "positioning"], note: "A worksheet relating an offer to the jobs and outcomes a customer cares about." },
+    { publisher: "IDEO.org Design Kit", title: "How might we?",
+      url: "https://www.designkit.org/methods/how-might-we.html",
+      topics: ["purpose"], note: "Turns a finding from research into a question a team can explore." },
+    { publisher: "IDEO.org Design Kit", title: "Storyboard",
+      url: "https://www.designkit.org/methods/storyboard.html",
+      topics: ["vision"], note: "Uses a sequence of scenes to explore a person’s experience." },
+    { publisher: "IDEO.org Design Kit", title: "Get feedback",
+      url: "https://www.designkit.org/methods/get-feedback.html",
+      topics: ["mission", "values", "value"], note: "Guidance for learning from someone’s response to an idea." },
+    { publisher: "Mailchimp", title: "Voice and tone",
+      url: "https://styleguide.mailchimp.com/voice-and-tone/",
+      topics: ["voice", "vocabulary"], note: "Shows how tone can shift with the reader’s situation." },
+    { publisher: "GOV.UK", title: "Writing for GOV.UK",
+      url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+      topics: ["about", "voice", "vocabulary"], note: "Editorial guidance for writing information that people can find and use." },
+  ] },
+  { name: "Marks, colour and imagery", entries: [
+    { publisher: "IBM Design Language", title: "Logo usage",
+      url: "https://www.ibm.com/design/language/ibm-logos/8-bar/",
+      topics: ["logos", "profiles", "stickers", "hoodie"], note: "A worked example of mark variants, clear space and placement." },
+    { publisher: "IBM Carbon", title: "Colour roles",
+      url: "https://carbondesignsystem.com/elements/color/overview/",
+      topics: ["colour"], note: "Shows how a design system assigns colours to recurring interface jobs." },
+    { publisher: "WebAIM", title: "Contrast checker",
+      url: "https://webaim.org/resources/contrastchecker/",
+      topics: ["colour", "evidence"], note: "Measures contrast between a foreground and background colour." },
+    { publisher: "IBM Design Language", title: "Photography",
+      url: "https://www.ibm.com/design/language/photography/overview/",
+      topics: ["photography"], note: "Art direction for photographic subjects and composition." },
+    { publisher: "IBM Design Language", title: "Illustration",
+      url: "https://www.ibm.com/design/language/illustration/overview/",
+      topics: ["illustration", "graphics"], note: "Examples of a consistent illustration style across subjects." },
+    { publisher: "IBM Design Language", title: "Layout studies",
+      url: "https://www.ibm.com/design/language/layout/overview/",
+      topics: ["graphics", "layout", "decks", "journals"], note: "Shows how a grid organises a composition." },
+    { publisher: "GIMP", title: "Crop and resize an image",
+      url: "https://www.gimp.org/tutorials/GIMP_Quickies/",
+      topics: ["photography", "profiles", "social"], note: "Illustrated instructions for cropping, resizing and exporting a picture." },
+  ] },
+  { name: "Type and lettering", entries: [
+    { publisher: "Starter field guide", title: "Finding fonts with character",
+      url: "https://github.com/WE3io/token-kit-starter/blob/main/FONTS.md",
+      topics: ["fonts"], note: "The starter’s guide to finding and comparing type families." },
+    { publisher: "Fonts In Use", title: "Type in context",
+      url: "https://fontsinuse.com/",
+      topics: ["fonts"], note: "An archive of published typography showing letterforms in context." },
+    { publisher: "Indian Type Foundry", title: "Fontshare",
+      url: "https://www.fontshare.com/",
+      topics: ["fonts"], note: "A family catalogue with specimens for auditioning a face." },
+    { publisher: "Wakamai Fondue", title: "Font inspector",
+      url: "https://wakamaifondue.com/",
+      topics: ["fonts", "science"], note: "An inspector for exploring the features of a font file." },
+    { publisher: "IBM Design Language", title: "Type scale",
+      url: "https://www.ibm.com/design/language/typography/type-scale/",
+      topics: ["typography", "posters"], note: "Specimens showing relationships between sizes and weights." },
+    { publisher: "U.S. Web Design System", title: "Typography",
+      url: "https://designsystem.digital.gov/components/typography/",
+      topics: ["typography", "layout", "letterhead"], note: "Guidance on readable paragraphs, spacing and line length." },
+    { publisher: "Starter field guide", title: "Prepare and deliver web fonts",
+      url: "https://github.com/WE3io/token-kit-starter/blob/main/FONTS.md#turn-a-font-into-web-fonts",
+      topics: ["fonts"], note: "The starter’s notes on preparing files for delivery on the web." },
+    { publisher: "Starter field guide", title: "Design a new family",
+      url: "https://github.com/WE3io/token-kit-starter/blob/main/FONTS.md#when-nothing-fits-make-your-own",
+      topics: ["fonts"], note: "A starting point for a custom family when an existing face cannot meet the brief." },
+  ] },
+  { name: "Print, objects and communication", entries: [
+    { publisher: "MOO", title: "Business card templates",
+      url: "https://www.moo.com/us/business-cards/design-guidelines",
+      topics: ["business-cards", "contact"], note: "Supplier templates with business card sizes and safe areas." },
+    { publisher: "Adobe InDesign", title: "Printer’s marks and bleed",
+      url: "https://helpx.adobe.com/indesign/using/printers-marks-bleeds.html",
+      topics: ["business-cards", "letterhead", "posters", "stickers", "bottle", "journals"], note: "A guide to print marks, trim and bleed." },
+    { publisher: "DENSO WAVE", title: "Planning a QR code area",
+      url: "https://www.qrcode.com/en/howto/code.html",
+      topics: ["contact"], note: "Space and size considerations for a printed QR code." },
+    { publisher: "Printful", title: "Preparing embroidery artwork",
+      url: "https://help.printful.com/hc/en-us/articles/50263985175953-How-should-I-prepare-my-design-for-embroidery",
+      topics: ["hoodie"], note: "Artwork preparation for an embroidered design." },
+    { publisher: "Printful", title: "Bottle mockups",
+      url: "https://www.printful.com/custom-water-bottles",
+      topics: ["bottle"], note: "Product examples for exploring placement on a curved surface." },
+    { publisher: "Can I Email", title: "Email support tables",
+      url: "https://www.caniemail.com/",
+      topics: ["signatures"], note: "Compatibility tables for features used in email." },
+    { publisher: "W3C WAI", title: "Accessible presentations",
+      url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/",
+      topics: ["decks"], note: "Guidance for making slides and their accompanying talk accessible." },
+  ] },
+  { name: "Interface design and accessibility", entries: [
+    { publisher: "GOV.UK Design System", title: "Button examples",
+      url: "https://design-system.service.gov.uk/components/button/",
+      topics: ["onramp", "website", "components"], note: "Examples of action labels, variants and button behaviour." },
+    { publisher: "IBM Carbon", title: "Motion",
+      url: "https://carbondesignsystem.com/elements/motion/overview/",
+      topics: ["motion"], note: "Examples of motion used to communicate interface changes." },
+    { publisher: "MDN", title: "Reduced motion",
+      url: "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      topics: ["motion", "interaction"], note: "Documents the media query for a reader’s reduced-motion preference." },
+    { publisher: "W3C WAI", title: "Images tutorial",
+      url: "https://www.w3.org/WAI/tutorials/images/",
+      topics: ["illustration", "social"], note: "Guidance on text alternatives for images in different contexts." },
+    { publisher: "W3C WAI", title: "Functional images",
+      url: "https://www.w3.org/WAI/tutorials/images/functional/",
+      topics: ["logos", "icons", "signatures"], note: "Explains how to describe images used as links or controls." },
+    { publisher: "W3C WAI", title: "Describing complex images",
+      url: "https://www.w3.org/WAI/tutorials/images/complex/",
+      topics: ["evidence"], note: "Shows ways to provide the meaning and data behind a complex image." },
+    { publisher: "W3C WAI", title: "Interaction patterns",
+      url: "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      topics: ["icons", "components", "interaction", "accessibility"], note: "Keyboard behaviour and accessible names for common interactive patterns." },
+    { publisher: "MDN", title: "MathML",
+      url: "https://developer.mozilla.org/en-US/docs/Web/MathML",
+      topics: ["science"], note: "Documentation for representing mathematical notation on the web." },
+    { publisher: "W3C WAI", title: "Easy Checks",
+      url: "https://www.w3.org/WAI/test-evaluate/easy-checks/",
+      topics: ["website", "accessibility"], note: "First checks for reviewing the accessibility of a page." },
+  ] },
+  { name: "Design tokens", entries: [
+    { publisher: "Design Tokens Community Group", title: "Design tokens community repository",
+      url: "https://github.com/design-tokens/community-group",
+      topics: ["colour", "components"], note: "The community repository for design token specifications, proposals and discussions." },
+  ] },
+];
+
+function renderReferences(topicId) {
+  const filter = $('reference-topic');
+  const topic = topics.find(item => item.id === topicId);
+  if (!filter.options.length) {
+    filter.add(new Option('All topics',''));
+    for (const chapter of chapters) {
+      const group = document.createElement('optgroup');
+      group.label = chapter.name;
+      for (const item of chapter.topics) group.append(new Option(item.name,item.id));
+      filter.append(group);
+    }
+    filter.onchange = () => {
+      location.hash = filter.value ? 'references/' + filter.value : 'references';
+    };
+  }
+  filter.value = topic?.id || '';
+  const back = $('reference-return');
+  back.hidden = !topic;
+  if (topic) {
+    const chapter = chapters.find(item => item.topics.includes(topic));
+    back.href = '#' + chapter.id + '/' + topic.id;
+    back.textContent = '← ' + topic.name;
+  }
+  const catalogue = $('reference-list');
+  catalogue.replaceChildren();
+  let count = 0;
+  for (const group of referenceGroups) {
+    const entries = group.entries.filter(entry => !topic || entry.topics.includes(topic.id));
+    if (!entries.length) continue;
+    const section = el('section');
+    section.append(el('h3',group.name));
+    const list = el('ul');
+    for (const entry of entries) {
+      const row = el('li');
+      const link = el('a',entry.title);
+      link.href = entry.url;
+      row.append(el('small',entry.publisher),link,el('p',entry.note));
+      list.append(row);
+    }
+    count += entries.length;
+    section.append(list);
+    catalogue.append(section);
+  }
+  $('reference-count').textContent = count + (count === 1 ? ' reference' : ' references');
+}

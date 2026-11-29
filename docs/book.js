@@ -83,10 +83,6 @@ function selectBrand(list) {
     render();
   };
 }
-const reading = {
-  direction:['Map & Fire on purpose, mission, vision and values','https://mapandfire.com/blog/how-to-make-sense-and-use-of-your-brands-core-purpose-vision-mission-and-values/'],
-  position:['StoryBrand on writing from the customer’s point of view','https://storybrand.com/storybrand-your-business-field-guide/']
-};
 function progressLabel(started, total) {
   const pages = total === 1 ? 'page' : 'pages';
   return started === 0 ? `Unstarted · ${total} ${pages}` : `${started} of ${total} ${pages} started`;
@@ -96,9 +92,12 @@ function render() {
   $('book-name').textContent = brand.name === 'My brand' ? 'Brand sketchbook' : brand.name;
   const [chapterId, topicId] = location.hash.slice(1).split('/');
   const chapter = chapters.find(item => item.id === chapterId);
-  $('panels').hidden = Boolean(chapter);
-  document.querySelector('.hero').hidden = Boolean(chapter);
-  document.querySelector('.section-head').hidden = Boolean(chapter);
+  const references = chapterId === 'references';
+  $('references').hidden = !references;
+  $('contents-references').hidden = Boolean(chapter) || references;
+  $('panels').hidden = Boolean(chapter) || references;
+  document.querySelector('.hero').hidden = Boolean(chapter) || references;
+  document.querySelector('.section-head').hidden = Boolean(chapter) || references;
   $('spread').hidden = !chapter;
   $('count').textContent = progressLabel(topics.filter(t => has(pageFor(t))).length, topics.length);
   $('panels').replaceChildren();
@@ -117,15 +116,10 @@ function render() {
       el('strong',c.name),el('span',c.brief,'panel-copy'));
     link.append(art,body); $('panels').append(link);
   }
+  if (references) renderReferences(topicId);
   if (!chapter) return;
   $('chapter-title').textContent = chapter.name;
   $('chapter-brief').textContent = chapter.brief;
-  $('reading').replaceChildren();
-  if (reading[chapter.id]) {
-    const [title,href] = reading[chapter.id];
-    const a = el('a',title); a.href = href;
-    $('reading').append('Further reading · ',a);
-  }
   const topic = chapter.topics.find(item => item.id === topicId) ||
     chapter.topics.find(item => item.id === 'colour') || chapter.topics[0];
   const route = t => '#' + chapter.id + '/' + t.id;
@@ -182,6 +176,11 @@ function render() {
       const link = el('a',offset < 0 ? dir + next.name : next.name + dir);
       link.href = route(next); turn.append(link);
     }
+  }
+  if (topic === topics.at(-1)) {
+    const link = el('a','References →');
+    link.href = '#references';
+    turn.append(link);
   }
 }
 function roleDefinitions(topic) {
@@ -299,4 +298,13 @@ $('export').onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 selectBrand(brands); render();
-window.addEventListener('hashchange',()=>{render(); const title=$('topics').querySelector('h3'); if (!$('spread').hidden) title?.focus(); else document.getElementById('top').scrollIntoView();});
+window.addEventListener('hashchange',() => {
+  render();
+  if (!$('references').hidden) {
+    if (document.activeElement !== $('reference-topic')) $('references-title').focus();
+  } else if (!$('spread').hidden) {
+    $('topics').querySelector('h3')?.focus();
+  } else {
+    $('top').scrollIntoView();
+  }
+});
