@@ -104,12 +104,15 @@ const colourStudy = (() => {
     let selected = startingColour;
     lab.append(el('h4','Mix a colour scale'),el('p','The scale varies perceptual lightness in OKLCH and keeps your starting hex at the nearest step. Choose a swatch to see where it reads well.'));
     const form = el('form','','colour-controls');
-    const pick = el('input'); pick.type = 'color'; pick.setAttribute('aria-label','Choose a starting colour');
+    const pick = el('input'); pick.type = 'color'; pick.id = 'study-picker';
+    const pickerLabel = el('label','','colour-picker');
+    pickerLabel.htmlFor = pick.id;
+    pickerLabel.append(pick,el('span','Pick a colour'));
     const input = el('input'); input.type = 'text'; input.id = 'study-hex'; input.maxLength = 7;
     input.required = true; input.pattern = '#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})'; input.title = 'Enter #RGB or #RRGGBB.';
-    const label = el('label','Starting colour'); label.htmlFor = input.id;
+    const label = el('label','Hex'); label.htmlFor = input.id;
     const mix = el('button','Mix scale'); mix.type = 'submit';
-    form.append(label,pick,input,mix);
+    form.append(pickerLabel,label,input,mix);
     if (colours.length) {
       const choices = el('select'); choices.setAttribute('aria-label','Start from a saved swatch');
       choices.add(new Option('Use a saved swatch…',''));
@@ -170,6 +173,7 @@ const colourStudy = (() => {
     }
     form.onsubmit = event => { event.preventDefault(); setBase(hex(input.value)); };
     pick.oninput = () => setBase(pick.value);
+    pick.onchange = () => { if (input.value !== pick.value) setBase(pick.value); };
     setBase(startingColour);
     return lab;
   }

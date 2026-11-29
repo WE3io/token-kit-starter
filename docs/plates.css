@@ -146,6 +146,9 @@
 .colour-lab h5 { margin:1.1rem 0 .5rem; font:bold .92rem var(--mono); }
 .colour-controls,.harmony-strip { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; }
 .colour-controls :is(button,select),.colour-lab button[data-colour] { font:600 .85rem var(--mono); background:var(--sheet); color:var(--ink); border:1px solid var(--ink); padding:.45rem; cursor:pointer; }
+.colour-picker { display:inline-flex; align-items:center; gap:.55rem; min-height:2.75rem; padding:.3rem .75rem; border:var(--line); background:var(--sheet); font:700 .9rem var(--mono); cursor:pointer; }
+.colour-picker:focus-within { outline:3px dashed var(--ink); outline-offset:2px; }
+.colour-controls .colour-picker input { width:2.25rem; height:1.85rem; padding:0; cursor:pointer; }
 .colour-controls select { max-width:100%; }
 .colour-controls input[type=text] { width:8ch; box-sizing:content-box; font:1rem var(--mono); }
 .scale-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(3rem,1fr)); gap:.25rem; margin-top:1rem; }
