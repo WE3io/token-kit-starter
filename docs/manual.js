@@ -165,11 +165,10 @@ const chapters = [
       {
         "id": "photography",
         "name": "Photography",
-        "purpose": "Reference images show how your brand represents real people and places.",
-        "start": "Choose a photograph you have permission to use. Describe its subject, framing and what another photographer should repeat.",
-        "label": "Photo direction",
-        "detail": "Framing, credit and rights",
-        "kind": "image"
+        "purpose": "Choose a moment you want the reader to notice. Try the same picture on a wide banner, a square tile and a portrait cover. What survives all three crops?",
+        "start": "Write a style card another photographer could use. Name the feel in three to five words, then describe the subject, light and viewpoint to repeat. Give one example of a shot you would leave out.",
+        "label": "Three to five words for the feel",
+        "detail": "What to shoot, what to repeat and what to avoid"
       },
       {
         "id": "motion",

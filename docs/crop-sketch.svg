@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <title>Framing sketch of a threaded needle and a patch of cloth</title>
+  <defs>
+    <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a7a7a7"/></pattern>
+    <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 1h8M2 0v8" fill="none" stroke="#999" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="600" height="400" fill="#ececec"/><rect width="600" height="400" fill="url(#paper)"/>
+  <g transform="rotate(-12 390 265)">
+    <rect x="190" y="177" width="445" height="276" fill="#bbb" stroke="#444" stroke-width="3"/>
+    <rect x="190" y="177" width="445" height="276" fill="url(#weave)"/>
+    <path d="M208 435V195h417" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="9 7"/>
+  </g>
+  <path d="M497 101c12-62-73-66-87-38-21 45 79 65 71 20-11-57 85-67 126-38" fill="none" stroke="#454545" stroke-width="3"/>
+  <path d="M326 275c4 0 171-156 178-168 7-11-2-20-12-10-14 13-159 169-166 178Z" fill="#f8f8f8" stroke="#333" stroke-width="2.5"/>
+  <path d="m486 115 11-12" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <path d="m319 281-11 9m-4 4-12 10m-5 3-12 9" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+</svg>

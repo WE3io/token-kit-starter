@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || page.photoStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -140,12 +140,13 @@ function render(colourDraft) {
   const {plate,proof} = createPlate(topic,page,colourDraft);
   const button = el('button',has(page)?'Edit your page':'Make it yours');
   if (topic.id === 'logos') button.textContent = has(page) ? 'Edit logo proof' : 'Add your logo';
+  if (topic.id === 'photography') button.textContent = 'Edit style card';
   if (topic.id === 'layout') button.textContent = 'Edit layout notes';
   if (topic.id === 'icons') button.textContent = 'Edit family notes';
   button.id = 'edit-' + topic.id;
   button.onclick = () => edit(topic,button.id);
   lesson.replaceChildren(heading,el('p',topic.purpose,'lesson-intro'));
-  if (topic.id !== 'logos' && safeImage(page.image)) {
+  if (topic.id !== 'logos' && topic.id !== 'photography' && safeImage(page.image)) {
     const art = el('img','','own-art'); art.src = page.image; art.alt = page.title || topic.name;
     lesson.append(art);
   }
@@ -298,6 +299,7 @@ $('form').onsubmit = async event => {
   const old = pageFor(active) || {};
   if (active.id === 'icons' && old.iconSet?.length) page.iconSet = old.iconSet;
   if (active.id === 'layout' && old.layoutStudy) page.layoutStudy = old.layoutStudy;
+  if (active.id === 'photography' && old.photoStudy) page.photoStudy = old.photoStudy;
   if (active.id === 'typography' && old.typeStudy) page.typeStudy = old.typeStudy;
   if (old.image && !$('remove-art').checked) page.image = old.image;
   if (old.font && !$('remove-art').checked) page.font = old.font;

@@ -31,7 +31,7 @@ const lessons = {
   fonts: ['faces','Try one family in all three jobs first. Add a second family only when it solves a visible problem.'],
   typography: ['hierarchy','Read the headline, paragraph and time at phone width. The order should be clear even when they share a family.'],
   icons: ['icons','Cover the labels and ask someone what each icon does. Look again at 16 px. Which interior gaps disappear? At 48 px, does one symbol look heavier than its neighbours?'],
-  photography: ['frame','Subject','Hands making the repair','Crop','Leave the tool and the object in the same frame.','Try the image in a narrow crop. Does it still tell the same story?'],
+  photography: ['photo','Look at the portrait crop first. Can you tell who or what the picture is about? Read the headline over the brightest part behind it, then compare the wide crop.'],
   motion: ['sequence','Trigger','A visitor adds an item','Change','The new item appears in the list','Reduced motion','Show the item and its confirmation immediately.','Check that someone can understand the result with movement turned off.'],
   illustration: ['frame','Line study','Draw a familiar object with one line weight.','Detail budget','Keep the silhouette legible before adding texture.','Shrink the drawing to its smallest use. Which details survive?'],
   graphics: ['frame','Pattern study','A ruled repair ticket','Where it belongs','Use texture in the margin; give instructions a quiet ground.','Place a real paragraph on the pattern and check readability.'],
@@ -127,6 +127,9 @@ function createPlate(topic, page, colourDraft) {
   } else if (format === 'icons') {
     caption.textContent = 'Icon contact sheet';
     plate.append(iconStudy(topic,page));
+  } else if (format === 'photo') {
+    caption.textContent = 'Photography contact sheet';
+    plate.append(photoStudy(topic,page));
   } else if (format === 'layout') {
     caption.textContent = 'Layout proof';
     plate.append(layoutStudy(topic,page));

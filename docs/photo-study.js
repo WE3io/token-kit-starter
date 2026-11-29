@@ -1,0 +1,139 @@
+// Keep the original on the photographer's device. The exported book carries a display copy.
+async function photoPreview(file) {
+  if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 20_000_000)
+    throw new Error('Choose a JPEG, PNG or WebP file up to 20 MB.');
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image(); image.src = url;
+    await image.decode();
+    const scale = Math.min(1,1600 / Math.max(image.naturalWidth,image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1,Math.round(image.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/webp',.84);
+  } catch { throw new Error('This photo could not be opened. Try another image.'); }
+  finally { URL.revokeObjectURL(url); }
+}
+
+// Map greyscale luminance onto the two actual palette endpoints.
+function photoInkFilter(shadow,highlight) {
+  const svgNode = tag => document.createElementNS('http://www.w3.org/2000/svg',tag);
+  const svg = svgNode('svg'); svg.setAttribute('width','0'); svg.setAttribute('height','0');
+  svg.setAttribute('aria-hidden','true'); svg.style.position = 'absolute';
+  const filter = svgNode('filter'); filter.id = 'photo-inks'; filter.setAttribute('color-interpolation-filters','sRGB');
+  const grey = svgNode('feColorMatrix'); grey.setAttribute('type','saturate'); grey.setAttribute('values','0');
+  const transfer = svgNode('feComponentTransfer');
+  const channels = hex => (hex.length === 4 ? [...hex.slice(1)].map(n => n+n) : hex.slice(1).match(/../g)).map(n => parseInt(n,16)/255);
+  const from = channels(shadow), to = channels(highlight);
+  ['R','G','B'].forEach((key,i) => {
+    const channel = svgNode('feFunc' + key); channel.setAttribute('type','table');
+    channel.setAttribute('tableValues',from[i] + ' ' + to[i]); transfer.append(channel);
+  });
+  filter.append(grey,transfer); svg.append(filter); return svg;
+}
+
+function photoStudy(topic,page) {
+  const saved = page.photoStudy || {};
+  let source = safeImage(page.image) ? page.image : '';
+  const lab = el('section','','photo-study');
+  const roles = pageFor({id:'colour'})?.roles || {};
+  const tokens = getComputedStyle(document.documentElement);
+  function ink(role,fallback) {
+    return /^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(roles[role]) ? roles[role] : tokens.getPropertyValue('--sketch-palette-' + fallback).trim();
+  }
+  const primary = ink('primary','ink'), secondary = ink('secondary','wash');
+  const upload = el('input'); upload.type = 'file'; upload.id = 'photo-upload'; upload.accept = 'image/jpeg,image/png,image/webp';
+  const label = el('label','Choose your photograph'); label.htmlFor = upload.id;
+  const hint = el('small','JPEG, PNG or WebP, up to 20 MB. The book saves a smaller copy.');
+  hint.id = 'photo-file-hint'; upload.setAttribute('aria-describedby',hint.id);
+  const remove = el('button','Remove photo');
+  const fileRow = el('div','','photo-file'); fileRow.append(label,upload,remove,hint);
+
+  function field(title,input) {
+    const label = el('label',title); label.append(input); return label;
+  }
+  function textField(key,length) {
+    const input = el('input'); input.type = 'text'; input.id = 'photo-' + key;
+    input.maxLength = length; input.value = saved[key] || ''; return input;
+  }
+  function position(key) {
+    const input = el('input'); input.type = 'range'; input.id = 'photo-' + key;
+    input.min = '0'; input.max = '100'; input.value = saved[key] ?? 50; return input;
+  }
+  const treatment = el('select'); treatment.id = 'photo-treatment';
+  for (const [value,name] of [['original','Original colours'],['mono','Monochrome'],['duotone','Duotone · primary and secondary']])
+    treatment.add(new Option(name,value));
+  if ([...treatment.options].some(option => option.value === saved.treatment)) treatment.value = saved.treatment;
+  const x = position('x'), y = position('y');
+  const headline = textField('headline',100); headline.placeholder = 'At the repair table';
+  const scrim = el('input'); scrim.type = 'checkbox'; scrim.id = 'photo-scrim'; scrim.checked = saved.scrim !== false;
+  const scrimLabel = el('label','','photo-scrim-control'); scrimLabel.append(scrim,document.createTextNode('Shade behind headline'));
+  const controls = el('div','','photo-controls');
+  controls.append(field('Print treatment',treatment),field('Headline to test',headline),scrimLabel,
+    field('Frame left to right',x),field('Frame top to bottom',y));
+  const title = el('h4');
+  const sheet = el('div','','photo-sheet');
+  const crops = [['wide','Banner · 16:9'],['square','Tile · 1:1'],['portrait','Cover · 4:5']].map(([shape,label]) => {
+    const cell = el('div','','photo-cell');
+    const window = el('div','','photo-window photo-' + shape);
+    const picture = el('img'), line = el('span','','photo-line');
+    window.append(picture,line); cell.append(window,el('small',label)); sheet.append(cell);
+    return {picture,line};
+  });
+  const record = el('details','','photo-record');
+  record.append(el('summary','Photo credit and description'));
+  const credit = textField('credit',240), origin = textField('source',500), rights = textField('rights',600), alt = textField('alt',500);
+  record.append(field('Photographer or creator',credit),field('Original source or URL',origin),
+    field('Licence, credit line and permissions',rights),field('Alt text · what should a reader know?',alt));
+  const save = el('button','Save photo proof'); save.id = 'save-photo-proof';
+  const status = el('p'); status.id = 'photo-status'; status.setAttribute('role','status');
+  const receipt = el('span'); receipt.id = 'photo-receipt'; receipt.setAttribute('role','status');
+  const actions = el('div','','colour-controls'); actions.append(save,receipt);
+  function draw() {
+    headline.placeholder = source ? 'Your headline' : 'At the repair table';
+    title.textContent = source ? 'Your photograph in three crops' : 'Framing sketch · needle and thread';
+    for (const {picture,line} of crops) {
+      const src = source || 'crop-sketch.svg';
+      if (picture.getAttribute('src') !== src) picture.src = src;
+      picture.alt = source ? alt.value : 'Threaded needle beside a patch of woven cloth';
+      line.textContent = headline.value || headline.placeholder;
+    }
+    sheet.dataset.treatment = treatment.value;
+    sheet.classList.toggle('with-scrim',scrim.checked);
+    sheet.style.setProperty('--focus',x.value + '% ' + y.value + '%');
+    remove.hidden = record.hidden = !source;
+  }
+  function changeImage(src) {
+    source = src;
+    for (const input of [credit,origin,rights,alt]) input.value = '';
+    x.value = y.value = '50'; draw();
+  }
+  upload.onchange = async () => {
+    const file = upload.files[0]; upload.value = '';
+    if (!file) return;
+    upload.disabled = save.disabled = remove.disabled = true;
+    try {
+      changeImage(await photoPreview(file));
+      status.textContent = 'Photo ready. Check the crops and add the credit before saving.';
+    } catch (error) { status.textContent = error.message; }
+    finally { upload.disabled = save.disabled = remove.disabled = false; }
+  };
+  remove.onclick = () => { changeImage(''); status.textContent = 'Photo removed from this proof. Save to update your book.'; upload.focus(); };
+  for (const input of [treatment,scrim,x,y,headline,alt]) input.oninput = draw;
+  save.onclick = () => {
+    const updated = {...pageFor(topic)};
+    updated.photoStudy = {treatment:treatment.value,scrim:scrim.checked,x:Number(x.value),y:Number(y.value),headline:headline.value};
+    if (source) {
+      updated.image = source;
+      Object.assign(updated.photoStudy,{alt:alt.value,credit:credit.value,source:origin.value,rights:rights.value});
+    } else delete updated.image;
+    const stored = writePage(topic,updated);
+    render(); $('save-photo-proof').focus({preventScroll:true});
+    $('photo-receipt').textContent = stored ? 'Photography proof saved.' : 'Saved in this tab. Download your book to keep it.';
+  };
+  lab.append(photoInkFilter(primary,secondary),fileRow,status,title,
+    el('p','Shift the framing toward the detail you want to keep. Duotone maps shadows to your primary colour and highlights to your secondary. The shade behind the headline can be switched on with any treatment.'),
+    controls,sheet,record,actions);
+  draw(); return lab;
+}
