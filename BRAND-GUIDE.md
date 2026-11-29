@@ -63,8 +63,8 @@ Keep a row when you can name a consumer. Delete empty rows. A one-page site may 
 | Marks and imagery | Someone needs to choose a logo, photo, illustration or icon | Source asset, placement, minimum size, background, rights and text alternative: […] |
 | Type and layout | Articles, forms or tables need distinct hierarchy or density | A page specimen, type roles, grid, breakpoint and narrow-screen behaviour: […] |
 | Themes and variants | A second appearance, brand or density must work | Supported combination, default, override owner and specimen: […] |
-| Components and patterns | A second screen uses the same interaction | Purpose, covered states, semantic roles, accessibility behaviour and working example: […] |
-| Motion and data display | Animation or chart encoding carries meaning | Reduced-motion treatment, chart labels and a non-colour cue: […] |
+| Components and patterns | A second screen uses the same interaction | Purpose, covered states, semantic roles, accessibility behaviour and working example ([COMPONENTS.md](COMPONENTS.md)): […] |
+| Motion and data display | Animation or chart encoding carries meaning | Reduced-motion treatment, chart labels and a non-colour cue ([MOTION.md](MOTION.md), [DATA.md](DATA.md)): […] |
 | Channels and deliverables | The same identity appears in email, slides, print or an app | Recipient, format, font or colour constraints and proof in that medium: […] |
 | Ownership and releases | Other people or projects depend on the kit | Authoring source, generated output, reviewer, version and adoption steps: […] |
 

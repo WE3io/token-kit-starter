@@ -152,7 +152,7 @@ Its hit regions add about 12 points of padding around controls with a bezel, and
 - **Branded loaders:** build them from the motif, such as the brand dot, and keep a plain spinner for small inline waits.
 - **For screen readers:** expose progress with `<progress>` or `role="progressbar"` and `aria-busy`.
 
-**Tooltips, popovers and their pointers.** Define the arrow shape, the elevation and the maximum width. The [popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) has been in every current browser since January 2025. CSS anchor positioning, which ties a popover to its trigger, isn't in Firefox yet.
+**Tooltips, popovers and their pointers.** Define the arrow shape, the elevation and the maximum width. The [popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) has been in every current browser since January 2025. CSS anchor positioning, which ties a popover to its trigger, isn't in Firefox yet. Their keyboard and screen-reader behaviour is in [COMPONENTS.md](COMPONENTS.md).
 
 ## 3. Information graphics
 
@@ -163,7 +163,7 @@ Diagrams need a vocabulary as much as illustrations do:
 - annotation lines;
 - chart chrome such as gridlines and axes.
 
-Airbus keeps a graphic toolbox of “Charts, Data tables, Arrows, Quote boxes, Maps, Key line, Carbon grid, Silhouettes”, and asks for “only one highlight colour per chart or per page” ([Airbus graphic toolbox](https://brand.airbus.com/en/asset-library/graphic-toolbox)). Define arrowheads, line weights and their meanings, label styles and the highlight rule once. Chart palettes live in [COLOUR.md](COLOUR.md).
+Airbus keeps a graphic toolbox of “Charts, Data tables, Arrows, Quote boxes, Maps, Key line, Carbon grid, Silhouettes”, and asks for “only one highlight colour per chart or per page” ([Airbus graphic toolbox](https://brand.airbus.com/en/asset-library/graphic-toolbox)). Define arrowheads, line weights and their meanings, label styles and the highlight rule once. Chart palettes and chart rules live in [DATA.md](DATA.md).
 
 ## Graphic elements an agent can extend
 
