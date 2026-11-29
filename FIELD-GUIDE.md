@@ -40,7 +40,7 @@ This starter selects each theme's files by hand. When brand, theme, density or c
 
 - A theme can't see which brand is active, but a role's value depends on both. Give each brand file its value for every role in both themes, under the same names, and let the theme file pick a side.
 - Make the build refuse a combination the kit doesn't ship. If one brand has no dark theme, the build should say so rather than produce one.
-- The token format has no colour arithmetic. Type only the source colours by hand. Generate ramps and hover or pressed shades with a script, and record the rule each generated value came from. Mark generated files so nobody edits them by hand.
+- The token format has no colour arithmetic. Type only the source colours by hand. Generate ramps and hover or pressed shades with a script, and record the rule each generated value came from. Mark generated files so nobody edits them by hand. [Colour palettes](COLOUR.md) walks through the method.
 
 ## Test against a larger kit
 
