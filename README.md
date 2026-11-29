@@ -38,7 +38,8 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 
 - **Starting a site?** Fill in the first three sections of the [brand guide worksheet](BRAND-GUIDE.md) using a page you already like. Add optional sections when someone needs the decision.
 - **Already have tokens?** Try your released colours, type and spacing on both sample pages with the [existing-kit walkthrough](EXISTING-KIT.md).
-- **Growing the kit?** The [field guide](FIELD-GUIDE.md) covers naming roles, adopting one screen at a time, writing a start page for the people and agents who build with the kit, and checking releases for drift.
+- **Growing the kit?** The [field guide](FIELD-GUIDE.md) covers naming roles, adopting one screen at a time, writing a start page for the people and agents who build with the kit, the one loop every sheet follows, checking releases for drift and looking after the kit as more people use it.
+- **Making it beautiful, not just correct?** The [craft sheet](CRAFT.md) covers writing taste down so others can use it (an annotated mood board, tensions, one bold move, anti-references and the defaults generated work falls into), the details that make work look considered, critique, keeping agents from being formulaic, and where to find great work. Score directions with the [taste rubric](evals/taste-rubric.md).
 - **Choosing fonts?** The [font sheet](FONTS.md) leads with distinctive families rather than the usual defaults. It lists where to find them, what each licence lets you do, a checked shortlist and how to prepare web fonts.
 - **Setting up type?** The [typography sheet](TYPOGRAPHY.md) covers choosing families for an app or a website, taking stock of each family's styles, building a fixed or fluid scale that survives zoom, and turning it into text styles and tokens, plus specialist content: maths, chemistry, code and other scripts.
 - **Building a palette?** The [colour sheet](COLOUR.md) covers the layers of a palette, ramps built in OKLCH, roles and “on” colours, the colour wheel and tools, and works the starter's own colours through as an example.
@@ -52,7 +53,24 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 - **Laying out pages?** The [layout sheet](LAYOUT.md) covers why 12 columns divide so well, the frame around a page, one spacing scale, space inside and around components, and a 4-8-12 column grid checked in a browser.
 - **Choosing or extending icons?** The [icon sheet](ICONS.md) compares open libraries and their licences, shows how to write a style down as a seed an LLM can extend, and gives a token-driven pattern for one-colour, duotone and blended icons.
 - **Setting up a logo?** The [logo sheet](LOGOS.md) covers what a logo section decides, strong public examples, favicon and app icon specifications, tools an agent can run and how to explore marks with AI image models.
-- **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It covers bringing this approach into a project and the rules for building with a kit.
+- **Writing the words?** The [writing sheet](WRITING.md) covers voice and tone, plain language, buttons, links and error messages, inclusive language, and writing for translation and right-to-left scripts.
+- **Taking the kit beyond the website?** The [channels sheet](CHANNELS.md) covers email and dark mode, social and link-preview sizes, print colour, bleed and PDF/X, slides, video captions, signage and merchandise.
+- **Keeping it fast?** The [performance sheet](PERFORMANCE.md) covers Core Web Vitals, budgets, fonts, images, motion and the W3C's Web Sustainability Guidelines.
+- **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It covers bringing this approach into a project and the rules for building with a kit. The [cold-start test](evals/cold-start.md) checks whether a fresh agent can use your kit from that page alone.
+
+## How the sheets fit together
+
+```mermaid
+flowchart TB
+  M["Method<br>FIELD-GUIDE · BRAND-GUIDE · AGENTS"] --> F["Foundations<br>COLOUR · TYPOGRAPHY · FONTS · LAYOUT · LOGOS · ICONS"]
+  F --> E["Brand elements<br>GRAPHICS · ILLUSTRATION · PHOTOGRAPHY · MOTION"]
+  F --> P["Product<br>COMPONENTS · DATA"]
+  E --> CH["CHANNELS<br>email · social · print · slides · video · signage"]
+  P --> CH
+  X["Across everything<br>CRAFT · WRITING · ACCESSIBILITY · PERFORMANCE"] -.-> E & P & CH
+```
+
+Foundations hold the values. Brand elements and product components are built from them, and channels carry both into email, print, slides and beyond. Four sheets apply everywhere: craft and writing make the work good, and accessibility and performance make it work for everyone. The field guide, the worksheet and the agent guide explain the method behind all of it.
 
 ## Tools for checking what you build
 
@@ -66,6 +84,7 @@ Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anyt
 | `npm run palette -- "#hex,…" --surface "#hex"` | A chart palette's lightness, chroma and contrast, and how far apart neighbouring colours stay with colour blindness ([DATA.md](DATA.md)) |
 | `npm run icons -- icons/ [--sheet]` | Icons against the written style in `icons/style.json`, with an optional contact sheet ([ICONS.md](ICONS.md)) |
 | `npm run assets -- assets/` | A provenance record and an allowed licence beside every image, video and font, plus each font's Reserved Font Names ([FONTS.md](FONTS.md)) |
+| [evals/](evals/) | Not code: the [taste rubric](evals/taste-rubric.md) for judging expressive work and the [cold-start test](evals/cold-start.md) for the start page |
 | `npm run freshness` | Links and headings between files, and each sheet's “checked on” date. `--claims` lists dated claims to re-verify, `--external` requests outside links and `--baseline <feature>` looks up browser support |
 
 ## Specifications and implementation resources

@@ -59,13 +59,14 @@ Keep a row when you can name a consumer. Delete empty rows. A one-page site may 
 | --- | --- | --- |
 | Positioning | A visitor has to choose you over another option | Who is choosing, the alternative they use today, your promise and evidence for it: […] |
 | Brand source | A brand book, guidelines or an owner can settle a question | Where each value comes from (document and page), who rules on open questions, where rulings are recorded and which values still await one: […] |
-| Voice and writing | Several people write interface or editorial copy | A principle, a before/after line and the person who reviews it: […] |
+| Mood and craft | A team or an agent needs to know what “good” looks like | An annotated mood board, three to five tensions, the one bold move, signature details and anti-references ([CRAFT.md](CRAFT.md)): […] |
+| Voice and writing | Several people write interface or editorial copy | A principle, a before/after line, a vocabulary list and the person who reviews it ([WRITING.md](WRITING.md)): […] |
 | Marks and imagery | Someone needs to choose a logo, photo, illustration or icon | Source asset, placement, minimum size, background, rights and text alternative: […] |
 | Type and layout | Articles, forms or tables need distinct hierarchy or density | A page specimen, type roles, grid, breakpoint and narrow-screen behaviour: […] |
 | Themes and variants | A second appearance, brand or density must work | Supported combination, default, override owner and specimen: […] |
 | Components and patterns | A second screen uses the same interaction | Purpose, covered states, semantic roles, accessibility behaviour and working example ([COMPONENTS.md](COMPONENTS.md)): […] |
 | Motion and data display | Animation or chart encoding carries meaning | Reduced-motion treatment, chart labels and a non-colour cue ([MOTION.md](MOTION.md), [DATA.md](DATA.md)): […] |
-| Channels and deliverables | The same identity appears in email, slides, print or an app | Recipient, format, font or colour constraints and proof in that medium: […] |
+| Channels and deliverables | The same identity appears in email, slides, print or an app | Recipient, format, font or colour constraints and proof in that medium ([CHANNELS.md](CHANNELS.md)): […] |
 | Ownership and releases | Other people or projects depend on the kit | Authoring source, generated output, reviewer, version and adoption steps: […] |
 
 ## When a section is still taking shape

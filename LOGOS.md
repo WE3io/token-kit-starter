@@ -19,6 +19,23 @@ A logo section turns a few drawings into rules that people and agents can follow
 | Accessibility | Alt text, linked logos, contrast | [Accessibility](#accessibility), below |
 | Motion and legal | An animated version and its reduced-motion fallback. The ® and ™ symbols, and who may use them. | |
 
+## Brand architecture
+
+Once there's more than one brand, decide how they relate before drawing any lockups. David Aaker and Erich Joachimsthaler's *brand relationship spectrum* describes the common models:
+
+| Model | How it looks | What the kit does |
+| --- | --- | --- |
+| **Branded house** | One master brand. Products are described, not branded: “Field Notes Walks”. | One kit. Products differ by content, not tokens. |
+| **Endorsed brands** | Each product has its own name and mark, with “by” or “from” the parent. | Shared foundations and type. Each brand gets its own colour roles and mark, and an endorsement lockup. |
+| **Sub-brands** | The parent's name and mark lead, with a product name beside them. | Shared kit. The sub-brand gets an accent and a lockup, never its own type system. |
+| **House of brands** | Independent brands, and the parent is barely visible. | Separate kits, sharing only tooling and method. |
+
+Most organisations end up as a hybrid. Write down which model applies to each brand, and three rules that follow from it:
+
+- **Which name leads.** In each pairing, say which name comes first and which is smaller.
+- **What's shared and what's owned.** For example, a child brand can inherit the type scale and own its mark and accent ([BRAND-GUIDE.md](BRAND-GUIDE.md#work-from-a-conversation-to-a-brand-decision)). In the token files, every brand gives a value for every role under the same names ([FIELD-GUIDE.md](FIELD-GUIDE.md#grow-past-two-themes)).
+- **The lockups.** Draw each permitted combination once, as files, with clear space between the marks. Never let a combination be assembled by hand.
+
 ## Learn from these
 
 **Brand guidelines with strong logo pages**

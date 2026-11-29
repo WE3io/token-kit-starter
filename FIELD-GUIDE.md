@@ -59,6 +59,19 @@ Anyone building with the kit, including a coding agent, should find what they ne
 
 Test the page on someone with no context. Give a fresh agent one sentence, such as “Build a one-page event announcement with this kit, in dark theme.” Ask it to report which files it read, which one told it what to do, any colour or font it typed by hand and anything it almost used but shouldn't have. Repeat the test whenever the page or the kit's layout changes.
 
+## One loop for making new things
+
+Every sheet describes the same loop for making something new, whether it's an icon, a pattern, a palette, a component, a photograph or a page. People and agents follow it the same way:
+
+1. **Write the rules and a seed.** A style file and seed icons ([ICONS.md](ICONS.md)), a parts library ([ILLUSTRATION.md](ILLUSTRATION.md)), a recipe with a recorded seed ([GRAPHICS.md](GRAPHICS.md)), an art direction ([PHOTOGRAPHY.md](PHOTOGRAPHY.md)), a component contract ([COMPONENTS.md](COMPONENTS.md)), or a mood board with tensions ([CRAFT.md](CRAFT.md)).
+2. **Generate options,** usually three, that differ on purpose.
+3. **Render them side by side** at real sizes, in every theme and width: `npm run review`, or the sheet's own contact sheet.
+4. **Run the checks a script can run:** `npm run check`, `lint`, `palette`, `icons`, `assets`.
+5. **A person chooses.** Use the [taste rubric](evals/taste-rubric.md) for expressive work. An agent never marks a manual check or a taste decision as done.
+6. **Record the decision** and where the result came from: the provenance file, the taste log or the decision record. The chosen option becomes part of the seed for the next round.
+
+When something goes wrong, find the step it skipped. Most problems are a missing rule in step 1 or a skipped person in step 5.
+
 ## Adopt and release the kit
 
 1. **Move one complete surface.** Inventory its hard-coded values, migrate the repeated roles and document intentional exceptions. Sort each value by how close the nearest role is: identical, close or no role yet. A change meant to leave the page looking the same uses only identical swaps. Close matches are design decisions to review. Check the actual page before expanding to the next one.
@@ -66,3 +79,21 @@ Test the page on someone with no context. Give a fresh agent one sentence, such 
 3. **Check both generation and appearance.** Rebuild from a clean checkout. Fail a check when committed output is stale or a pair a visitor reads together lacks contrast. Inspect text against its background, visible focus, font fallback, touch targets, narrow layouts and any reduced-motion behaviour on real components. Passing a token check alone cannot tell you what is visible on a busy page. Before a release, compare the rendered pages with the previous release. A release that only renames tokens should change no pixels. When a defect gets past the checks, fix it and add the check that would have caught it.
 4. **Release intentionally.** For one site, commit source and generated output together. With several consumers, version the kit, pin each consumer to a release, and record changed roles and migration steps. A rename can break a page even when the replacement colour looks identical. Never change a release once others use it. A fix is a new release. Consumers copy the kit from a release, never from work in progress. Stamp the release into every output, so you can list which consumer uses which release from the stamps instead of a hand-kept list. Move each consumer up when it is next worked on, not all at once.
 5. **Keep a short decision record.** Record what changed, where it applies, what evidence was checked and what still needs review. For example, “Light-theme links use plum. Checked against the page and button label. The photography overlay still needs review.” Record the outcome with the kit so the next person can act on it.
+
+## Look after the kit
+
+A kit that many people use needs a way to accept changes, retire old parts and stay true as the web changes.
+
+- **Decide what gets in.** GOV.UK's design system asks two questions of a proposal: is it **useful** (“evidence that this component or pattern would be useful for many teams or services”) and **unique** (“It does not replicate something already in the Design System”)? Before publishing, it must also be **usable**, **consistent** with existing styles and components, and **versatile** enough for different services ([contribution criteria](https://design-system.service.gov.uk/community/contribution-criteria/)). The same test fits a role or a component: it joins when the need recurs.
+- **Keep experiments apart.** Carbon runs new work through “Carbon Labs”, “a dedicated environment for explorations, separate from the stable design system assets” ([Carbon](https://carbondesignsystem.com/contributing/overview/)). Label working and experimental tokens so nobody builds on them by mistake ([BRAND-GUIDE.md](BRAND-GUIDE.md#when-a-section-is-still-taking-shape)).
+- **Version by what breaks.** [Semantic Versioning](https://semver.org/) increments the major version “when you make incompatible API changes”, the minor version for backward-compatible additions and the patch version for backward-compatible fixes. For a kit:
+  - removing or renaming a role is **major**;
+  - adding a role or component is **minor**;
+  - correcting a value to match its source is a **patch**.
+- **Deprecate before removing.** SemVer's advice: document the change, then “issue a new minor release with the deprecation in place”, and remove it only in a later major release. DTCG has a `$deprecated` property for exactly this, so tools can warn.
+- **Name owners.** Give each part of the kit an owner, who rules on changes and on questions about the brand ([Know where each value comes from](#know-where-each-value-comes-from)).
+- **Keep the guidance fresh.**
+  - Every sheet records when its figures were checked.
+  - `npm run freshness` flags dates older than six months and broken links. `--claims` lists the browser-support dates, prices and licence terms to verify again.
+  - When you re-verify a sheet, update its date in the same commit.
+- **Pass work on in writing.** When work moves between people or agent sessions, leave a dated note in `handoffs/`: what changed, what the next person needs to do, and what not to start.

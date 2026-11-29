@@ -9,7 +9,7 @@
 //
 // A sheet records when its figures were checked with a line such as
 // "Figures were checked on 29 November 2026." Re-check the claims, then update that date.
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -79,6 +79,8 @@ for (const [file, text] of Object.entries(sources)) {
     const targetFile = path ? relative(root, resolve(root, dirname(file), path)) : file;
     let content = sources[targetFile];
     if (content === undefined && path) {
+      const isFolder = await stat(join(root, targetFile)).then(s => s.isDirectory()).catch(() => false);
+      if (isFolder) continue;
       content = await readFile(join(root, targetFile), 'utf8').catch(() => null);
       if (content === null) {
         problems.push(`${file}:${line}  missing file ${target}`);
