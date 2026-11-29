@@ -148,8 +148,8 @@ const chapters = [
       {
         "id": "typography",
         "name": "Typography",
-        "purpose": "The hierarchy that distinguishes a heading, paragraph, caption or control.",
-        "start": "Choose one text role from a real page. Record its size, weight and line spacing, and read a specimen at its intended size.",
+        "purpose": "A reader sees the headline first, settles into the paragraph and scans the small print for details. Give each of those jobs a text style you can use again.",
+        "start": "Proof the longest headline and a real paragraph from your project. Save a scale and line length, then use the page notes to record where this hierarchy belongs.",
         "label": "Text role",
         "detail": "Settings and sample text"
       },

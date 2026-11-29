@@ -92,7 +92,7 @@ const colourStudy = (() => {
     return card;
   }
 
-  function create(topic,page) {
+  function create(topic,page,draft = {}) {
     const lab = el('section','','colour-lab');
     const style = getComputedStyle(document.documentElement);
     const token = name => hex(style.getPropertyValue('--sketch-' + name));
@@ -100,7 +100,7 @@ const colourStudy = (() => {
     const darkPage = hex(page.roles?.darkPage) || token('palette-ink');
     const saved = paletteRoles.map(([key,name]) => ({name,hex:page.roles?.[key]})).concat(swatches(page.notes || ''));
     const colours = saved.filter(item => hex(item.hex));
-    const startingColour = hex(colours[0]?.hex) || token('study-secondary');
+    const startingColour = hex(draft.base) || hex(colours[0]?.hex) || token('study-secondary');
     let selected = startingColour;
     lab.append(el('h4','Mix a colour scale'),el('p','The scale varies perceptual lightness in OKLCH and keeps your starting hex at the nearest step. Choose a swatch to see where it reads well.'));
     const form = el('form','','colour-controls');
@@ -126,17 +126,25 @@ const colourStudy = (() => {
     const current = el('h5'); current.setAttribute('aria-live','polite');
     const role = el('select'); role.setAttribute('aria-label','Palette role to fill');
     for (const [key,name] of [...paletteRoles,...pageColourRoles]) role.add(new Option(name,key));
-    const keep = el('button','Use in my palette…');
+    const nextRole = paletteRoles.find(([key]) => !page.roles?.[key]);
+    role.value = nextRole?.[0] || draft.role || 'primary';
+    const keep = el('button','Save colour');
     keep.id = 'keep-study-colour';
+    const status = el('p',draft.notice,'colour-notice');
+    status.setAttribute('role','status');
     keep.onclick = () => {
-      edit(topic,keep.id);
-      const field = $('role-' + role.value);
-      field.value = selected;
-      field.dispatchEvent(new Event('input'));
-      field.focus();
+      const roles = {...page.roles,[role.value]:selected};
+      const name = role.selectedOptions[0].text;
+      const next = paletteRoles.find(([key]) => !roles[key]);
+      writePage(topic,{...page,roles});
+      render({base:pick.value, choice:lab.querySelector('[aria-pressed=true]')?.getAttribute('aria-label'),
+        role:role.value, notice:name + ' saved. ' + (next ? 'Pick a colour for ' + next[1].toLowerCase() + '.' : 'Your three identity colours are filled.')});
+      $('study-picker').focus();
     };
-    const actions = el('div','','colour-controls'); actions.append(role,keep);
-    lab.append(form,strip,el('h5','Colour-wheel partners'),wheel,current,proofs,actions);
+    const actions = el('div','','colour-controls');
+    const assign = el('label','Save as ');
+    assign.append(role); actions.append(assign,keep);
+    lab.append(form,status,strip,el('h5','Colour-wheel partners'),wheel,current,proofs,actions);
     function swatchButton(name,colour) {
       const button = el('button',name);
       button.style.setProperty('--swatch',colour);
@@ -175,6 +183,10 @@ const colourStudy = (() => {
     pick.oninput = () => setBase(pick.value);
     pick.onchange = () => { if (input.value !== pick.value) setBase(pick.value); };
     setBase(startingColour);
+    if (draft.choice) {
+      const choice = Array.from(lab.querySelectorAll('button[data-colour]')).find(button => button.getAttribute('aria-label') === draft.choice);
+      if (choice) preview(choice.dataset.colour,choice);
+    }
     return lab;
   }
   return {create};

@@ -91,7 +91,15 @@ function logoProof(page) {
   return pair;
 }
 
-function createPlate(topic, page) {
+function applyBookFace(sample,key,fonts) {
+  const name = fonts.roles?.[key];
+  if (name) sample.style.fontFamily = name;
+  else if (key === 'display' && fonts.title) sample.style.fontFamily = fonts.title;
+  const featured = fonts.roles?.display || fonts.title;
+  if (fonts.font && (key === 'display' || (name && name === featured))) renderFont(sample,fonts.font);
+}
+
+function createPlate(topic, page, colourDraft) {
   const [format,...copy] = lessons[topic.id];
   const plate = el('figure','','plate plate-' + format);
   const proof = copy.pop();
@@ -115,21 +123,20 @@ function createPlate(topic, page) {
     const demo = el('div','','ticket-demo');
     for (const [key] of paletteRoles) if (page.roles?.[key]) demo.style.setProperty('--' + key,page.roles[key]);
     demo.append(el('span','Saturday repair table'),el('span','Session A'),el('i','●'));
-    plate.append(demo,el('small','In use · masthead, session band and date marker'),colourStudy.create(topic,page));
-  } else if (format === 'faces' || format === 'hierarchy') {
-    caption.textContent = format === 'faces' ? 'Type specimen · three jobs' : 'Type hierarchy · one invitation';
+    plate.append(demo,el('small','In use · masthead, session band and date marker'),colourStudy.create(topic,page,colourDraft));
+  } else if (format === 'hierarchy') {
+    caption.textContent = 'Typesetter’s proof';
+    plate.append(typeStudy(topic,page));
+  } else if (format === 'faces') {
+    caption.textContent = 'Type specimen · three jobs';
     const fonts = pageFor({id:'fonts'}) || {};
     const samples = ['Mend a favourite thing.', 'Bring a broken household object. Work through one repair with a neighbour, then take the skill home.', 'SAT 10:30  /  TABLE 01'];
     typeRoles.forEach(([key,label,why],i) => {
       const line = el('div','','spec-line');
       const meta = el('div','','spec-meta');
-      meta.append(el('b',label),el('small', format === 'faces' ? why : ['Set the first reading stop. Try a bigger size and tighter leading.','Give the eye a comfortable line length and space between lines.','Keep small labels easy to distinguish from the copy around them.'][i]));
+      meta.append(el('b',label),el('small', why));
       const sample = el('div', samples[i], 'glyph glyph-' + key);
-      const name = fonts.roles?.[key];
-      if (name) sample.style.fontFamily = name;
-      else if (key === 'display' && fonts.title) sample.style.fontFamily = fonts.title;
-      const featured = fonts.roles?.display || fonts.title;
-      if (fonts.font && (key === 'display' || (name && name === featured))) renderFont(sample,fonts.font);
+      applyBookFace(sample,key,fonts);
       line.append(meta,sample); plate.append(line);
     });
   } else if (['contrast','statement','sequence','states','icons','layout'].includes(format)) {

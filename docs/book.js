@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || page.typeStudy || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -88,7 +88,7 @@ function progressLabel(started, total) {
   return started === 0 ? `Unstarted · ${total} ${pages}` : `${started} of ${total} ${pages} started`;
 }
 
-function render() {
+function render(colourDraft) {
   $('book-name').textContent = brand.name === 'My brand' ? 'Brand sketchbook' : brand.name;
   const [chapterId, topicId] = location.hash.slice(1).split('/');
   const chapter = chapters.find(item => item.id === chapterId);
@@ -137,7 +137,7 @@ function render() {
   lesson.dataset.topic = topic.id;
   const heading = el('h3',topic.name);
   heading.tabIndex = -1;
-  const {plate,proof} = createPlate(topic,page);
+  const {plate,proof} = createPlate(topic,page,colourDraft);
   const button = el('button',has(page)?'Edit your page':'Make it yours');
   if (topic.id === 'logos') button.textContent = has(page) ? 'Edit logo proof' : 'Add your logo';
   button.id = 'edit-' + topic.id;
@@ -253,12 +253,15 @@ function edit(topic,trigger) {
   $('clear').hidden = !has(page);
   $('editor').showModal(); ($('role-fields').querySelector('input:not([type=color])') || $('headline')).focus();
 }
-function save(page) {
-  edits[active.id] = page;
+function writePage(topic,page) {
+  edits[topic.id] = page;
   sessionEdits.set(brand.id, edits);
   try {
     localStorage.setItem(localKey(brand.id),JSON.stringify(edits));
   } catch { $('storage').textContent = 'Changes are only in this tab. Download your book to keep them.'; }
+}
+function save(page) {
+  writePage(active,page);
   $('editor').close(); render(); $(lastTrigger)?.focus();
 }
 async function readAttachment(input, isFont) {
@@ -288,6 +291,7 @@ $('form').onsubmit = async event => {
   }
   if (Object.keys(roles).length) page.roles = roles;
   const old = pageFor(active) || {};
+  if (active.id === 'typography' && old.typeStudy) page.typeStudy = old.typeStudy;
   if (old.image && !$('remove-art').checked) page.image = old.image;
   if (old.font && !$('remove-art').checked) page.font = old.font;
   const logo = active.id === 'logos';
