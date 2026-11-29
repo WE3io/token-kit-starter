@@ -1,0 +1,386 @@
+// Editorial prompts are separate from project-owned answers in content.js.
+const chapters = [
+  {
+    "id": "direction",
+    "name": "Direction",
+    "brief": "Define why you exist, what you do today and the future you want to help create.",
+    "art": "direction",
+    "topics": [
+      {
+        "id": "purpose",
+        "name": "Purpose",
+        "purpose": "The human need that makes your work worth doing. It gives you a reason to turn some opportunities down.",
+        "start": "Think of a time this work mattered to one person. What would still matter if your current offering disappeared?",
+        "label": "Why we exist",
+        "detail": "What that changes for someone"
+      },
+      {
+        "id": "mission",
+        "name": "Mission",
+        "purpose": "A plain account of your work today. It helps someone recognise what they can actually come to you for.",
+        "start": "Recall a recent delivery. Name who came to you, what you did together and the benefit they could see. Turn that into a sentence you could say aloud.",
+        "label": "What we do today",
+        "detail": "One real example"
+      },
+      {
+        "id": "vision",
+        "name": "Vision",
+        "purpose": "A picture of a future your audience could experience. Use it to decide which work moves you in the right direction.",
+        "start": "Imagine your work has succeeded over several years. Describe an ordinary moment that would feel different for the people you serve.",
+        "label": "The future we want",
+        "detail": "A sign we are getting closer"
+      },
+      {
+        "id": "values",
+        "name": "Values",
+        "purpose": "Principles that guide choices when two good options compete.",
+        "start": "Pick a difficult decision. Write what you chose, what it cost and the behaviour you would want someone to repeat.",
+        "label": "A principle we act on",
+        "detail": "What it looks like in a difficult choice"
+      },
+      {
+        "id": "about",
+        "name": "About us",
+        "purpose": "A short introduction others can repeat accurately.",
+        "start": "Name the project, explain how it began, and keep one detail that helps a newcomer understand the work.",
+        "label": "Brand or project name",
+        "detail": "Our introduction"
+      }
+    ]
+  },
+  {
+    "id": "position",
+    "name": "Position & message",
+    "brief": "Explain who is choosing you, what they need and how they can begin.",
+    "art": "voice",
+    "topics": [
+      {
+        "id": "audiences",
+        "name": "Audience",
+        "purpose": "A sketch of the person making a decision and the situation that brings them to you.",
+        "start": "Start with one recent conversation. What was that person trying to do? Record their words with identifying details removed.",
+        "label": "Who we serve first",
+        "detail": "What brings them here"
+      },
+      {
+        "id": "value",
+        "name": "Value & evidence",
+        "purpose": "A concrete benefit gives a promise meaning. Evidence helps a reader decide whether to trust it.",
+        "start": "Write one benefit a customer can observe. Put a real example or a source alongside it.",
+        "label": "What improves",
+        "detail": "What supports that claim"
+      },
+      {
+        "id": "positioning",
+        "name": "Positioning",
+        "purpose": "Your place among the alternatives someone already considers, including doing the job themselves.",
+        "start": "Put two plausible options side by side. Explain when your approach is the right fit and what makes it different.",
+        "label": "When to choose us",
+        "detail": "The alternative and the difference"
+      },
+      {
+        "id": "onramp",
+        "name": "On-ramps",
+        "purpose": "A first step someone can take from interest to action. Its job is to make the next move feel clear and manageable.",
+        "start": "Choose a visitor who is unsure where to begin. Write the exact link or button label and describe what happens immediately after they use it.",
+        "label": "First action in the visitor’s words",
+        "detail": "What happens next"
+      }
+    ]
+  },
+  {
+    "id": "writing",
+    "name": "Voice & writing",
+    "brief": "Give the brand words that sound like it, especially when someone needs help.",
+    "art": "type",
+    "topics": [
+      {
+        "id": "voice",
+        "name": "Tone of voice",
+        "purpose": "The way your brand sounds in a particular situation. Examples help the next writer apply it consistently.",
+        "start": "Take a real welcome, delay or mistake. Rewrite the message as you would say it to the person affected.",
+        "label": "A writing principle",
+        "detail": "The line we would publish"
+      },
+      {
+        "id": "vocabulary",
+        "name": "Vocabulary",
+        "purpose": "Shared terms make it easier for people to recognise the same thing in different places.",
+        "start": "Choose a term your team uses internally. Record the words a customer uses and show them in a sentence.",
+        "label": "Preferred wording",
+        "detail": "In a sentence"
+      }
+    ]
+  },
+  {
+    "id": "visual",
+    "name": "Visual identity",
+    "brief": "Collect the actual ingredients of the identity and show how they work together.",
+    "art": "colour",
+    "topics": [
+      {
+        "id": "logos",
+        "name": "Logos & marks",
+        "purpose": "The identifying artwork people should use when representing the brand.",
+        "start": "Add the actual mark, then note its approved background, clear space or minimum size. Keep the master artwork in your project.",
+        "label": "Name or variant",
+        "detail": "Usage and master file",
+        "kind": "image"
+      },
+      {
+        "id": "colour",
+        "name": "Colour palette",
+        "purpose": "Named colours carry jobs such as page background, text, link or action fill. A swatch alone cannot tell a builder which to pick.",
+        "start": "Start with one colour from your project. Give it a job and a hex value on the same line. Add another only when you know where it belongs.",
+        "label": "Palette notes",
+        "detail": "Role and hex, one per line",
+        "kind": "palette"
+      },
+      {
+        "id": "fonts",
+        "name": "Font families",
+        "purpose": "An inventory of the typefaces your project can actually load. It helps the next person reproduce the intended appearance.",
+        "start": "Enter a family available to your browser or bundled in your clone. Record where its files come from, permitted uses and a fallback.",
+        "label": "Font family",
+        "detail": "Source, weights and fallback",
+        "kind": "font"
+      },
+      {
+        "id": "typography",
+        "name": "Typography",
+        "purpose": "The hierarchy that distinguishes a heading, paragraph, caption or control.",
+        "start": "Choose one text role from a real page. Record its size, weight and line spacing, and read a specimen at its intended size.",
+        "label": "Text role",
+        "detail": "Settings and sample text"
+      },
+      {
+        "id": "icons",
+        "name": "Icons",
+        "purpose": "Small symbols that help people recognise actions or objects.",
+        "start": "Choose one recurring action. Add its icon and write the accessible label you would use beside it.",
+        "label": "Icon or family",
+        "detail": "Meaning and label",
+        "kind": "image"
+      },
+      {
+        "id": "photography",
+        "name": "Photography",
+        "purpose": "Reference images show how your brand represents real people and places.",
+        "start": "Choose a photograph you have permission to use. Describe its subject, framing and what another photographer should repeat.",
+        "label": "Photo direction",
+        "detail": "Framing, credit and rights",
+        "kind": "image"
+      },
+      {
+        "id": "motion",
+        "name": "Motion",
+        "purpose": "Movement explains a change or draws attention at a specific moment.",
+        "start": "Pick one transition. Describe its trigger, what the movement communicates and how the same information appears with reduced motion.",
+        "label": "Movement and trigger",
+        "detail": "Timing and reduced-motion treatment"
+      },
+      {
+        "id": "illustration",
+        "name": "Illustration",
+        "purpose": "A sample drawing sets expectations for line, shape and subject matter.",
+        "start": "Add one piece of original or licensed art. Describe two choices an illustrator should carry forward.",
+        "label": "Illustration style",
+        "detail": "Rules and source",
+        "kind": "image"
+      },
+      {
+        "id": "graphics",
+        "name": "Graphic elements",
+        "purpose": "Recurring patterns, textures or diagrams help separate and connect content.",
+        "start": "Add one element in context. Specify the surface where it belongs and where it would get in the way.",
+        "label": "Element",
+        "detail": "Placement and restraint",
+        "kind": "image"
+      },
+      {
+        "id": "layout",
+        "name": "Layout & geometry",
+        "purpose": "Spacing and alignment help people see what belongs together.",
+        "start": "Take one representative page. Identify its margins, gaps and reading order at phone and desktop widths.",
+        "label": "Layout pattern",
+        "detail": "Spacing and responsive behaviour",
+        "kind": "image"
+      }
+    ]
+  },
+  {
+    "id": "applications",
+    "name": "Applications",
+    "brief": "Follow the identity into a real format. Fill only the formats your team produces.",
+    "art": "applications",
+    "topics": [
+      {
+        "id": "website",
+        "name": "Website",
+        "purpose": "A working page lets you see whether words, type, colours and actions hold together.",
+        "start": "Choose a page people use. Add a screenshot and record its job and the first action it offers.",
+        "label": "Page or URL",
+        "detail": "Its job and first action",
+        "kind": "image"
+      },
+      {
+        "id": "business-cards",
+        "name": "Business cards",
+        "purpose": "A small printed introduction should make the next contact easy.",
+        "start": "Mock up one card at actual size. Check the essential details on a printed proof.",
+        "label": "Card format",
+        "detail": "Contact details and print notes",
+        "kind": "image"
+      },
+      {
+        "id": "profiles",
+        "name": "Profile pictures",
+        "purpose": "The smallest public expression of the identity has to survive cropping.",
+        "start": "Try an avatar in a circle and a square. Record which artwork stays recognisable at the smallest size.",
+        "label": "Avatar variant",
+        "detail": "Crop and size",
+        "kind": "image"
+      },
+      {
+        "id": "contact",
+        "name": "QR & contact cards",
+        "purpose": "A scannable link connects a physical encounter to a digital first step.",
+        "start": "Scan a printed proof on a phone. Record its destination and the readable alternative printed beside it.",
+        "label": "Destination",
+        "detail": "Printed fallback and scan test",
+        "kind": "image"
+      },
+      {
+        "id": "signatures",
+        "name": "Email signatures",
+        "purpose": "A compact sign-off helps a recipient identify the sender and respond.",
+        "start": "Send a sample to yourself. Check which details still work when images are blocked.",
+        "label": "Signature layout",
+        "detail": "Text-only version",
+        "kind": "image"
+      },
+      {
+        "id": "decks",
+        "name": "Slide decks",
+        "purpose": "A slide layout helps a presenter deliver one idea at a time.",
+        "start": "Add a title slide or content slide. Read it across a room and note which type and spacing choices held up.",
+        "label": "Slide type",
+        "detail": "Presentation and export notes",
+        "kind": "image"
+      },
+      {
+        "id": "letterhead",
+        "name": "Letterhead",
+        "purpose": "A document frame makes correspondence identifiable across several pages.",
+        "start": "Put a real paragraph in the template. Print or export it and check that the margins leave room for the message.",
+        "label": "Document format",
+        "detail": "Margins and required details",
+        "kind": "image"
+      },
+      {
+        "id": "social",
+        "name": "Social layouts",
+        "purpose": "A repeatable post format keeps the message legible as feeds crop it.",
+        "start": "Place a real headline in the most common crop. Record the safe area and the accompanying text.",
+        "label": "Channel and format",
+        "detail": "Safe area and caption",
+        "kind": "image"
+      },
+      {
+        "id": "posters",
+        "name": "Posters",
+        "purpose": "A poster needs a clear reading order from across a room.",
+        "start": "Place one headline and one action. Name the viewing distance and test the hierarchy there.",
+        "label": "Poster and location",
+        "detail": "Headline and next step",
+        "kind": "image"
+      },
+      {
+        "id": "stickers",
+        "name": "Stickers",
+        "purpose": "A small standalone mark must remain recognisable at its physical size.",
+        "start": "Choose a cut line and print a proof. Record the smallest useful version.",
+        "label": "Sticker format",
+        "detail": "Cut line and minimum size",
+        "kind": "image"
+      },
+      {
+        "id": "hoodie",
+        "name": "Apparel",
+        "purpose": "Clothing places artwork on fabric that moves and changes how colours appear.",
+        "start": "Choose one garment and production method. Review placement and the mark on the actual fabric.",
+        "label": "Garment and placement",
+        "detail": "Production notes",
+        "kind": "image"
+      },
+      {
+        "id": "bottle",
+        "name": "Bottles & objects",
+        "purpose": "A curved object changes how much of a mark can be seen at once.",
+        "start": "Place the artwork on a wrap or physical sample. Identify the visible area and supplier constraints.",
+        "label": "Object and artwork",
+        "detail": "Wrap and finish",
+        "kind": "image"
+      },
+      {
+        "id": "journals",
+        "name": "Journals",
+        "purpose": "A cover identifies the object while the interior supports writing.",
+        "start": "Add a cover or spread. Check the gutter, line spacing and material against intended use.",
+        "label": "Journal or spread",
+        "detail": "Paper and binding notes",
+        "kind": "image"
+      }
+    ]
+  },
+  {
+    "id": "product",
+    "name": "Product system · optional",
+    "brief": "Document the behaviours and specialist content a product team actually ships.",
+    "art": "marks",
+    "topics": [
+      {
+        "id": "components",
+        "name": "Components & recipes",
+        "purpose": "A reusable control combines roles, layout and behaviour in one place.",
+        "start": "Choose a repeating control. Record the design roles it consumes and show it in a real screen.",
+        "label": "Component",
+        "detail": "Roles and behaviour",
+        "kind": "image"
+      },
+      {
+        "id": "interaction",
+        "name": "Interaction states",
+        "purpose": "A control needs to communicate what can happen and what just changed.",
+        "start": "Walk through one control by keyboard. Describe its resting, focused, active and unavailable states.",
+        "label": "Control",
+        "detail": "States and feedback"
+      },
+      {
+        "id": "evidence",
+        "name": "Data & evidence",
+        "purpose": "A chart or evidence display needs an honest way to show uncertainty and missing values.",
+        "start": "Take one real data question. Label its units and explain what an absent value means.",
+        "label": "Data question",
+        "detail": "Encoding, labels and limitations",
+        "kind": "image"
+      },
+      {
+        "id": "science",
+        "name": "Specialist content",
+        "purpose": "Technical text may require symbols, notation or scripts your default font cannot cover.",
+        "start": "Try one representative equation, name or multilingual phrase. Check it in the supported fonts and layouts.",
+        "label": "Content requirement",
+        "detail": "Specimen and fallback"
+      },
+      {
+        "id": "accessibility",
+        "name": "Accessibility",
+        "purpose": "A record of checks tells the next builder what has been verified on a real surface.",
+        "start": "Pick one task. Try it by keyboard, enlarge the text, and inspect the contrast of text and focus on their actual backgrounds.",
+        "label": "Task and surface",
+        "detail": "Checks, results and open issues"
+      }
+    ]
+  }
+];

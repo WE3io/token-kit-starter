@@ -23,7 +23,7 @@ A project's own start page carries these rules.
 ## Changing this starter
 
 - Edit `tokens/`, run `npm run build` and `npm run check`, and commit source and generated output together.
-- Keep the example small: ten roles, two themes, two pages. Lessons go in FIELD-GUIDE.md and fill-in questions in BRAND-GUIDE.md.
-- The brand sketchbook in `docs/` is published with GitHub Pages and reads its own tokens from `tokens/sketchbook.tokens.json`. `npm run build` writes its stylesheet too.
+- Keep the example small: ten roles, two themes, two pages. Lessons go in FIELD-GUIDE.md, worksheet questions in BRAND-GUIDE.md, and the interactive manual’s prompts in docs/manual.js.
+- The brand sketchbook in `docs/` is published on Vercel under WE3 and reads its own tokens from `tokens/sketchbook.tokens.json`. `npm run build` writes its stylesheet too.
 - When a new role is read on, or drawn over, another, add the pair to `contrast.mjs`.
 - Link a specification or source for any claim about a standard.

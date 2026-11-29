@@ -1,2 +1,6 @@
-// Published starting content. Download a filled book to replace this file in your own copy.
-window.sketchbookContent = {};
+// Clone with one brand. The stable id keeps the book's local edits separate from other brands.
+window.sketchbookContent = {
+  version: 2,
+  shared: {},
+  brands: [{ id: 'main', name: 'My brand', pages: {} }]
+};

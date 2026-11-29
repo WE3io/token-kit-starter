@@ -4,9 +4,9 @@ Give recurring design decisions a name and keep their values in one place. A but
 
 ## Colour in your brand book
 
-[Open the interactive brand sketchbook](https://we3io.github.io/token-kit-starter/), or open `docs/index.html` in the downloaded repository. The grayscale paper uses a dot matrix, with a denser dot pattern inside the comic panels. Pick a panel, add a real brand decision and an example, then choose its ink colour. Saved panels show your content and a text status. The count tracks which sections have content.
+[Open the interactive brand sketchbook](https://token-kit-starter.vercel.app/), or open `docs/index.html` from your clone. Each dot matrix page explains a brand decision, why it matters and one way to begin. Write your mission, try two palette swatches, preview a typeface or place your mark. Untouched pages keep their prompts. The optional product chapter goes deeper into interaction, evidence and accessibility.
 
-Edits stay in your browser. **Download book** exports `content.js`. Place it at `docs/content.js` in your own checkout to supply starting content for other readers. Use a fresh browser profile to see the published starting point without your local edits. The [sketchbook tokens](tokens/sketchbook.tokens.json) control paper, ink, dot matrix spacing and dot size, type families, outlines and the six default panel colours. Run `npm run build` after changing the tokens. The [worksheet](BRAND-GUIDE.md) has prompts for deeper decisions and optional sections.
+**Download book** saves your local answers and attachments as `content.js` for your clone. One brand works immediately; a family can share selected pages. [Editing and sharing a book](docs/README.md) · [Sketchbook design tokens](tokens/sketchbook.tokens.json) · [Brand guide worksheet](BRAND-GUIDE.md).
 
 ## Try it in five minutes
 
