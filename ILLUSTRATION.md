@@ -48,7 +48,7 @@ Draw illustrations from named layers and colour each layer from an illustration 
 ```css
 :root {
   --ill-ink: var(--palette-carbon);
-  --ill-paper: #fff;
+  --ill-paper: var(--palette-paper);
   --ill-land: var(--palette-seafoam);
   --ill-accent: var(--palette-plum);
 }

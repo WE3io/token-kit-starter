@@ -127,6 +127,8 @@ The record says what was checked, how and by whom. It also says what wasn't chec
 
 An agent can run the automated and emulated layers on every change, render state sheets and contact sheets for a person to review, and keep the records. It must never mark a keyboard, screen reader or user check as done itself.
 
+This starter's `npm run review` does the first part. For each page, it takes screenshots in light and dark at phone and desktop widths, with forced colours, more contrast, reduced motion, reflow at 320px and the text-spacing override. It runs axe-core in both themes, tabs through the page and records each stop's focus indicator, and flags small targets. It writes a contact sheet and a record in the format above, with the keyboard, zoom and screen-reader rows left as “Not checked” for a person.
+
 **Prompt for a coding assistant**
 
 ```text

@@ -54,7 +54,7 @@ Treatments make photos from many sources look like one family, and they draw the
   --duotone-highlight: var(--palette-seafoam);
   --tint: var(--palette-plum);
   --tint-opacity: .55;
-  --scrim: rgb(33 38 41 / .75);
+  --scrim: color-mix(in oklab, var(--palette-carbon) 75%, transparent);
 }
 .photo { position: relative; overflow: hidden; aspect-ratio: 3 / 2; isolation: isolate; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -77,7 +77,7 @@ Treatments make photos from many sources look like one family, and they draw the
   mask-image: linear-gradient(to bottom, #000, transparent 40%, transparent 58%, #000); }
 
 /* Glass: a frosted panel over the photo */
-.glass .panel { background: rgb(33 38 41 / .35); backdrop-filter: blur(12px) saturate(1.2); }
+.glass .panel { background: color-mix(in oklab, var(--scrim), transparent 50%); backdrop-filter: blur(12px) saturate(1.2); }
 ```
 
 A grain layer, a monochrome version and shape masks such as a circle worked the same way.
@@ -186,7 +186,7 @@ Image models can make abstract backgrounds, textures, concepts and scenes you ca
 - **Ratios:** `image.ratio`, for example 1:1, 4:5, 3:2 and 16:9. Also image radii.
 - **Treatment colours,** pointing at palette roles and set per theme: `image.duotone.shadow`, `image.duotone.highlight`, `image.tint` with its opacity, and `image.scrim`.
 - **Effect strengths:** `image.grain.opacity`, and `image.blur` for glass and tilt-shift.
-- **Style cards and provenance files** stay in the asset folder. Tokens hold only the values that CSS needs.
+- **Style cards and provenance files** stay in the asset folder. Tokens hold only the values that CSS needs. `npm run assets -- assets/` fails any image without a record, or whose record names no licence the project allows.
 
 ## Lessons from building a kit
 

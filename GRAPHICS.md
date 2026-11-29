@@ -262,12 +262,13 @@ input, textarea { caret-color: var(--color-action); }
 - a quote mark and step numbers.
 
 ```css
+:root { --gradient-from: var(--palette-pine); --gradient-to: var(--palette-plum); --highlight: var(--palette-seafoam); }
 .motif::before { content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -70px;
   border-radius: 50%; border: 14px solid color-mix(in oklab, var(--color-on-action), transparent 70%); }
 .dots { background-image: radial-gradient(circle, var(--color-action) 2.2px, transparent 2.6px); background-size: 14px 14px; }
-.blend { background: linear-gradient(90deg in oklab, var(--palette-pine), var(--palette-plum)); }
+.blend { background: linear-gradient(90deg in oklab, var(--gradient-from), var(--gradient-to)); }
 .glass { background: color-mix(in oklab, var(--color-surface), transparent 45%); backdrop-filter: blur(14px) saturate(1.2); }
-mark { background: linear-gradient(transparent 55%, var(--palette-seafoam) 55%); }
+mark { background: linear-gradient(transparent 55%, var(--highlight) 55%); }
 .steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%;
   background: var(--color-action); color: var(--color-on-action); display: grid; place-items: center; }
 ```

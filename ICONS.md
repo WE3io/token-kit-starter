@@ -91,7 +91,7 @@ Icons in a style like this are short lists of coordinates on a 24-unit grid. A l
    - the concept and its metaphor;
    - a strict output contract: one SVG with the root attributes from the style file, only the allowed elements, and the classes `line` and `tone`.
 3. **Ask for three variants,** with different compositions or metaphors.
-4. **Check them with a script.** It should confirm:
+4. **Check them with a script.** This starter's `npm run icons -- icons/` reads `icons/style.json` and confirms each rule below. Add `--sheet` for the contact sheet in step 5. It should confirm:
    - the root attributes and viewBox;
    - that only the allowed elements are used, with no transforms or colours;
    - that every coordinate sits inside the padding, between 1 and 23;

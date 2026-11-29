@@ -42,7 +42,7 @@ The palette and the worked chart were built and checked on 29 November 2026.
 - **Datawrapper's rules:** “Choose 3-10 different colors”, give them “different lightnesses”, and make them “distinguishable for colorblind readers” ([colours for data vis style guides](https://www.datawrapper.de/blog/colors-for-data-vis-style-guides)).
 - **A tested reference set:** the Okabe–Ito palette is designed to be told apart with colour blindness: `#E69F00`, `#56B4E9`, `#009E73`, `#F0E442`, `#0072B2`, `#D55E00`, `#CC79A7` and `#000000`. Its authors add: “Do not convey information in color only.”
 
-**Compute the palette; don't eyeball it.** We built a three-colour categorical palette from this starter's hues (pine, plum and a warm amber). We checked it with a validator that measures:
+**Compute the palette; don't eyeball it.** We built a three-colour categorical palette from this starter's hues (pine, plum and a warm amber). We checked it with a validator that measures (this starter's `npm run palette -- "#hex,#hex" --surface "#hex"` runs the same checks):
 
 - each colour's lightness band and chroma;
 - the colour difference between neighbouring colours, under simulated protanopia and deuteranopia and under normal vision;

@@ -11,7 +11,8 @@ for (const theme of ['light', 'dark']) {
 
 const css = '/* Generated from tokens/. Run npm run build to refresh. */\n' + outputs.join('\n\n') + '\n';
 const bookCss = await themeCss('light', { source: ['tokens/sketchbook.tokens.json'] });
-const files = { 'example/tokens.css': css, 'docs/tokens.css': bookCss.trim() + '\n' };
+const bookHeader = '/* Generated from tokens/sketchbook.tokens.json. Run npm run build to refresh. */\n';
+const files = { 'example/tokens.css': css, 'docs/tokens.css': bookHeader + bookCss.trim() + '\n' };
 for (const [path, content] of Object.entries(files)) {
   if (check) {
     if (await readFile(path, 'utf8') !== content) {

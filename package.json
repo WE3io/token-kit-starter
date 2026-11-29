@@ -9,10 +9,17 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "check": "node build.mjs --check && node contrast.mjs",
+    "check": "node build.mjs --check && node contrast.mjs && node tools/lint.mjs",
+    "lint": "node tools/lint.mjs",
+    "review": "node tools/review.mjs",
+    "palette": "node tools/palette.mjs",
+    "icons": "node tools/icons.mjs",
+    "assets": "node tools/assets.mjs",
+    "freshness": "node tools/freshness.mjs",
     "preview:kit": "node preview-kit.mjs"
   },
   "devDependencies": {
+    "axe-core": "4.14.0",
     "style-dictionary": "5.8.0"
   }
 }

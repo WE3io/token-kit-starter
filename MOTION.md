@@ -239,7 +239,7 @@ The same contact sheet is a good way to review motion with a team or a brand own
 
 ## Keep motion safe
 
-- **Honour reduced motion.** [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion), widely supported since January 2020, tells you someone has asked for less movement. Reduced doesn't mean nothing: replace travel, zoom and parallax with a fade, and keep colour and opacity changes.
+- **Honour reduced motion.** [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion), widely supported since January 2020, tells you someone has asked for less movement. Reduced doesn't mean nothing: replace travel, zoom and parallax with a fade, and keep colour and opacity changes. `npm run lint` warns when stylesheets move things and none of them has a reduced-motion rule, and when a duration is typed in rather than taken from a token.
 - **Know the triggers.** Val Head lists movement across large distances, layers moving at different speeds or against the scroll (exaggerated parallax and scroll-jacking), and 3D zooms. In contrast, “animation that involves only non-moving properties, like opacity, color, and blurs, are unlikely to be problematic” ([Designing Safer Web Animation](https://alistapart.com/article/designing-safer-web-animation-for-motion-sensitivity/)). Apple warns against sustained oscillation, especially around 0.2 Hz.
 - **Meet WCAG:**
   - motion that starts by itself and lasts more than five seconds needs a pause, stop or hide control ([2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), level A);
@@ -284,7 +284,7 @@ token files until I agree.
 - **Durations:** DTCG has a `duration` type, a number with a unit of `ms` or `s`. Name durations by job (fast, moderate, slow) rather than by number.
 - **Easings:** `cubicBezier` takes four numbers, `[x1, y1, x2, y2]`, with the x values between 0 and 1.
 - **Transitions:** the `transition` composite bundles a duration, a delay and a timing function.
-- **Springs:** the format has no spring type. Store damping and stiffness as an extension, and let the build generate the `linear()` curve and its duration, as in the example above.
+- **Springs:** the format has no spring type. Store damping and stiffness under `$extensions` with a reverse-domain key, such as `com.example.spring`, and let the build generate the `linear()` curve and its duration, as in the example above.
 - **Distances and depth:** travel for reveals and each parallax layer, staggers, and perspective.
 - **Reduced motion as a context:** build a reduced version of every moving token, with no travel and fades in place of movement, rather than patching components one by one.
 
