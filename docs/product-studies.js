@@ -48,8 +48,8 @@ function productStudy(topic,page) {
 function applyProductRecipe(card,palette,fonts) {
   const fill = colourStudy.hex(palette.primary);
   if (fill) {
-    card.style.setProperty('--action-fill',fill);
-    card.style.setProperty('--action-text',colourStudy.readableInk(fill));
+    card.style.setProperty('--color-action',fill);
+    card.style.setProperty('--color-on-action',colourStudy.readableInk(fill));
   }
   applyBookFace(card,'body',fonts);
 }
@@ -73,7 +73,7 @@ function componentProof({field,proof,fonts,palette,name}) {
     card.append(label,context,active,result,el('small','Unavailable'),disabled,why);
     sheet.append(card); specimens.push({active,disabled,context,why,result});
   }
-  proof.append(el('p','Tab to the available action and press Enter or Space. The same label appears when capacity runs out, with the reason beside it.'));
+  proof.append(el('p','The fill uses color.action and the label uses color.on-action. This proof tries your primary swatch as the fill and chooses readable lettering.'),el('p','Tab to the available action and press Enter or Space. The same label appears when capacity runs out, with the reason beside it.'));
   return {saveLabel:'Save component recipe',paint() {
     sheet.dataset.density = compact.value;
     for (const s of specimens) {
