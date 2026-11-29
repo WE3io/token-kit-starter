@@ -13,7 +13,7 @@ Trace one choice from its source to something a visitor sees. In this starter th
 | A raw material used by several roles | Foundation | A palette entry, a font family, a spacing step |
 | A job that has meaning across screens | Semantic role | Text on a page, a focus indicator, a selected item |
 | A stable detail specific to a repeated control | Component recipe, with a component token if consumers need to vary it | A compact field's inset or a navigation item's selected fill, referring to existing roles |
-| A composition or calculation | Layout or application code | A grid's column count at one breakpoint or the width of a progress bar |
+| A composition or calculation | Layout or application code | A grid's column count at one breakpoint or the width of a progress bar. [Layout](LAYOUT.md) |
 | Artwork or a font file | Asset library with provenance and usage terms | A wordmark SVG, an icon family, a licensed font. A font-family token still needs a loaded or installed font. [Finding fonts](FONTS.md) · [Logos](LOGOS.md) |
 
 References point one way. Roles refer to foundations, and component tokens refer to roles. A button that refers to `palette.pine` directly skips the role each theme uses to change it, so the dark theme can't reach that button. Once a kit has component tokens, make the build fail when one refers to a foundation.
