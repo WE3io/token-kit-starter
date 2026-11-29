@@ -27,6 +27,7 @@ A project's own start page carries these rules.
 - The brand sketchbook in `docs/` is published on Vercel under WE3 and reads its own tokens from `tokens/sketchbook.tokens.json`. `npm run build` writes its stylesheet too.
 - When a new role is read on, or drawn over, another, add the pair to `contrast.mjs`.
 - Link a specification or source for any claim about a standard.
+- When work passes between agent sessions, write a dated note in `handoffs/`, named `YYYY-MM-DD-<from>-to-<to>.md`: what changed, with commits, what the next session needs to do, and what not to start. Read the newest one addressed to you before starting.
 
 ## Publishing the upstream starter
 

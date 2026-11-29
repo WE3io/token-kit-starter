@@ -44,7 +44,8 @@ const root = resolve('.');
 const files = [
   ...(await readdir(root)).filter(f => f.endsWith('.md')),
   ...(await readdir(join(root, 'docs'))).filter(f => f.endsWith('.md')).map(f => 'docs/' + f),
-  ...(await readdir(join(root, 'evals')).catch(() => [])).filter(f => f.endsWith('.md')).map(f => 'evals/' + f)
+  ...(await readdir(join(root, 'evals')).catch(() => [])).filter(f => f.endsWith('.md')).map(f => 'evals/' + f),
+  ...(await readdir(join(root, 'handoffs')).catch(() => [])).filter(f => f.endsWith('.md')).map(f => 'handoffs/' + f)
 ];
 const problems = [];
 
