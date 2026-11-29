@@ -69,6 +69,14 @@ function photoLayerExamples() {
   }};
 }
 
+// Source and reuse details are beside the teaching image in assets/.
+const samplePhoto = {
+  file:'assets/erwin-bosman-unsplash-mending.webp',
+  credit:'Erwin Bosman',
+  url:'https://unsplash.com/photos/a-person-sewing-fabric-with-a-needle-and-thread-5RQARpcmWmo',
+  alt:'Hands draw a needle and thread through pale fabric, with sewing tools spread across the table.'
+};
+
 function photoStudy(topic,page) {
   const saved = page.photoStudy || {};
   let source = safeImage(page.image) ? page.image : '';
@@ -109,6 +117,9 @@ function photoStudy(topic,page) {
   controls.append(field('Print treatment',treatment),field('Headline to test',headline),scrimLabel,
     field('Frame left to right',x),field('Frame top to bottom',y));
   const title = el('h4');
+  const sampleCredit = el('small');
+  const photoLink = el('a',samplePhoto.credit); photoLink.href = samplePhoto.url;
+  sampleCredit.append('Example photograph by ',photoLink,' on Unsplash.');
   const sheet = el('div','','photo-sheet');
   const crops = [['wide','Banner · 16:9'],['square','Tile · 1:1'],['portrait','Cover · 4:5']].map(([shape,label]) => {
     const cell = el('div','','photo-cell');
@@ -130,12 +141,13 @@ function photoStudy(topic,page) {
   const actions = el('div','','colour-controls'); actions.append(save,receipt);
   function draw() {
     headline.placeholder = source ? 'Your headline' : 'At the repair table';
-    title.textContent = source ? 'Your photograph in three crops' : 'Framing sketch · needle and thread';
-    const src = source || 'crop-sketch.svg';
+    title.textContent = source ? 'Your photograph in three crops' : 'At the repair table · crop study';
+    sampleCredit.hidden = Boolean(source);
+    const src = source || samplePhoto.file;
     examples.update(src,headline.value || headline.placeholder);
     for (const {picture,line} of crops) {
       if (picture.getAttribute('src') !== src) picture.src = src;
-      picture.alt = source ? alt.value : 'Threaded needle beside a patch of woven cloth';
+      picture.alt = source ? alt.value : samplePhoto.alt;
       line.textContent = headline.value || headline.placeholder;
     }
     sheet.dataset.treatment = treatment.value;
@@ -171,7 +183,7 @@ function photoStudy(topic,page) {
     render(); $('save-photo-proof').focus({preventScroll:true});
     $('photo-receipt').textContent = stored ? 'Photography proof saved.' : 'Saved in this tab. Download your book to keep it.';
   };
-  lab.append(photoInkFilter(primary,secondary),fileRow,status,title,
+  lab.append(photoInkFilter(primary,secondary),fileRow,status,title,sampleCredit,
     el('p','Shift the framing toward the detail you want to keep. Duotone maps shadows to your primary colour and highlights to your secondary. The shade behind the headline can be switched on with any treatment.'),
     controls,sheet,record,actions,examples.section);
   draw(); return lab;
