@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -141,13 +141,14 @@ function render(colourDraft) {
   const button = el('button',has(page)?'Edit your page':'Make it yours');
   if (topic.id === 'logos') button.textContent = has(page) ? 'Edit logo proof' : 'Add your logo';
   if (topic.id === 'photography') button.textContent = 'Edit style card';
+  if (topic.id === 'illustration') button.textContent = has(page) ? 'Edit illustration card' : 'Add your illustration';
   if (topic.id === 'motion') button.textContent = 'Edit motion brief';
   if (topic.id === 'layout') button.textContent = 'Edit layout notes';
   if (topic.id === 'icons') button.textContent = 'Edit family notes';
   button.id = 'edit-' + topic.id;
   button.onclick = () => edit(topic,button.id);
   lesson.replaceChildren(heading,el('p',topic.purpose,'lesson-intro'));
-  if (topic.id !== 'logos' && topic.id !== 'photography' && safeImage(page.image)) {
+  if (topic.id !== 'logos' && topic.id !== 'photography' && topic.id !== 'illustration' && safeImage(page.image)) {
     const art = el('img','','own-art'); art.src = page.image; art.alt = page.title || topic.name;
     lesson.append(art);
   }
@@ -250,8 +251,11 @@ function edit(topic,trigger) {
   const art = $('art');
   const favicon = $('favicon');
   document.querySelector('label[for=art]').textContent = logo ? 'Header logo' : font ? 'Display font file (optional)' : 'Artwork or specimen';
-  art.accept = logo ? favicon.accept : font ? '.woff2' : 'image/png,image/jpeg,image/webp';
-  const formats = logo ? 'SVG, PNG, JPEG or WebP' : font ? 'WOFF2' : 'PNG, JPEG or WebP';
+  const drawing = topic.id === 'illustration';
+  $('drawing-alt-field').hidden = !drawing;
+  $('drawing-alt').value = page.illustrationAlt || '';
+  art.accept = logo || drawing ? favicon.accept : font ? '.woff2' : 'image/png,image/jpeg,image/webp';
+  const formats = logo || drawing ? 'SVG, PNG, JPEG or WebP' : font ? 'WOFF2' : 'PNG, JPEG or WebP';
   $('file-hint').textContent = formats + ', up to 1 MB. Use files you have permission to share.';
   $('favicon-field').hidden = !logo;
   for (const input of [art,favicon]) {
@@ -299,6 +303,7 @@ async function readAttachment(file, isFont, accept) {
 $('form').onsubmit = async event => {
   event.preventDefault();
   const page = {title:$('headline').value.trim(), notes:$('notes').value.trim()};
+  if (active.id === 'illustration' && $('drawing-alt').value.trim()) page.illustrationAlt = $('drawing-alt').value.trim();
   const rationale = $('photo-reason').value.trim();
   if (active.id === 'photography' && rationale) page.photoRationale = rationale;
   const roles = {};

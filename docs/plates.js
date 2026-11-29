@@ -33,7 +33,7 @@ const lessons = {
   icons: ['icons','Cover the labels and ask someone what each icon does. Look again at 16 px. Which interior gaps disappear? At 48 px, does one symbol look heavier than its neighbours?'],
   photography: ['photo','Give a teammate your brief and three candidate photos. Can they choose one and point to the detail that expresses your principle? Check that the detail survives the portrait crop.'],
   motion: ['motion','Try the action twice in quick succession. Can you change course immediately? Turn movement off and ask a teammate what changed using only the final words.'],
-  illustration: ['frame','Line study','Draw a familiar object with one line weight.','Detail budget','Keep the silhouette legible before adding texture.','Shrink the drawing to its smallest use. Which details survive?'],
+  illustration: ['drawing','At thumbnail size, which part still tells the story? On dark paper, do the thread and the silhouette still read?'],
   graphics: ['frame','Pattern study','A ruled repair ticket','Where it belongs','Use texture in the margin; give instructions a quiet ground.','Place a real paragraph on the pattern and check readability.'],
   layout: ['layout','Hide the guides and read the narrow proof from top to bottom. Does the most important information still come first? Which details belong together?'],
   website: ['web','Mend a favourite thing.','Bring one broken object to a Saturday repair table.','Choose a session','Can a first-time visitor find the main action without scrolling?'],
@@ -127,6 +127,9 @@ function createPlate(topic, page, colourDraft) {
   } else if (format === 'icons') {
     caption.textContent = 'Icon contact sheet';
     plate.append(iconStudy(topic,page));
+  } else if (format === 'drawing') {
+    caption.textContent = 'Illustration proof · The Mend Club';
+    plate.append(illustrationStudy(page));
   } else if (format === 'motion') {
     caption.textContent = 'Motion proof · The Mend Club';
     plate.append(motionStudy(topic,page));

@@ -283,6 +283,11 @@
         "$value": 0.23
       }
     },
+    "illustrationSize": {
+      "$type": "dimension",
+      "regular": { "$value": { "value": 144, "unit": "px" } },
+      "small": { "$value": { "value": 36, "unit": "px" } }
+    },
     "motionProof": {
       "duration": {
         "$type": "duration",

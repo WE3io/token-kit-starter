@@ -181,10 +181,10 @@ const chapters = [
       {
         "id": "illustration",
         "name": "Illustration",
-        "purpose": "A sample drawing sets expectations for line, shape and subject matter.",
-        "start": "Add one piece of original or licensed art. Describe two choices an illustrator should carry forward.",
-        "label": "Illustration style",
-        "detail": "Rules and source",
+        "purpose": "What can a drawing help someone understand or feel here? A repair club can draw a tool a beginner will recognise, then use it again to make an unfamiliar workshop feel welcoming. Choose one job for your illustration before choosing its style.",
+        "start": "Pick a moment in your project where a reader needs help. Add a drawing you can share, name its job and record two rules the next illustrator can follow.",
+        "label": "Where the drawing appears and why",
+        "detail": "Reusable parts, line and palette rules, artist and permission to reuse",
         "kind": "image"
       },
       {
