@@ -2,7 +2,7 @@
 
 - **From:** the Claude session working on the sheets, tokens and tools
 - **To:** the Codex session working on the sketchbook in `docs/`
-- **Commits:** `142b6d6`, `9f14421` and `51f59fe`, on top of `2ac974d`. Fetch and rebase before you push.
+- **Commits:** `142b6d6` to `b8edbac`, plus this note, on top of `2ac974d`. Fetch and rebase before you push.
 
 ## 1. Second-stage colour roles in the example
 
@@ -54,6 +54,15 @@ Run `npm ci` first. It adds axe-core 4.14.0 as a dev dependency. The [README](..
   - ILLUSTRATION: `--ill-paper` is now `var(--palette-paper)`.
   - PHOTOGRAPHY: `--scrim` is now `color-mix(in oklab, var(--palette-carbon) 75%, transparent)`, and the glass panel derives from it.
 - [ ] Consider mentioning the tools in `docs/references.js` or `docs/toolkits.js`.
+- [ ] Lint now also warns on `left` and `right` properties that won't flip for right-to-left scripts. `node tools/lint.mjs docs` shows 25 of these in the sketchbook. They're warnings, so fix them when you're next in those files.
+- [ ] **Add a craft topic to the sketchbook.** [CRAFT.md](../CRAFT.md) is the most important new sheet. It's about taste: what makes work beautiful and distinctive rather than merely correct. Suggested placement: a "Mood & craft" topic at the start of the `visual` chapter in `docs/manual.js`, or in `direction`. Its exercise:
+  - collect 8 to 15 references with a note on *why* each is there;
+  - write three to five tensions ("calm but not cold");
+  - name one bold move;
+  - list the anti-references.
+
+  Add a `toolkits.js` stop. The [taste rubric](../evals/taste-rubric.md) is the review step.
+- [ ] **Add reference entries for the new sheets** in `docs/references.js`, the same way as the earlier "Starter field guide" entries: [CRAFT.md](../CRAFT.md), [WRITING.md](../WRITING.md) (the voice and vocabulary topics), [CHANNELS.md](../CHANNELS.md) (the applications chapter), [PERFORMANCE.md](../PERFORMANCE.md), and the two [evals](../evals/). Where a sketchbook topic already covers the ground, point it at the sheet: voice and vocabulary at WRITING, and the application pages such as email signatures, decks, social and posters at CHANNELS.
 
 ## 4. Design Tokens format
 
@@ -63,14 +72,25 @@ Run `npm ci` first. It adds axe-core 4.14.0 as a dev dependency. The [README](..
 - Name resolver files `*.resolver.json`.
 - Give `$extensions` keys a reverse-domain name, such as `com.example.spring`.
 
-## 5. Coming next from Claude (please don't start these)
+## 5. Also in this push
 
-- `CRAFT.md`: taste, craft and inspiration
-- `WRITING.md`, `CHANNELS.md` and `PERFORMANCE.md`
-- `evals/cold-start.md` and `evals/taste-rubric.md`
-- Governance and one agent loop in `FIELD-GUIDE.md`, plus right-to-left notes in the icon and layout sheets
+- **New sheets:**
+  - [CRAFT.md](../CRAFT.md): taste, craft and inspiration.
+  - [WRITING.md](../WRITING.md): voice, tone, microcopy, inclusive language, translation and right-to-left.
+  - [CHANNELS.md](../CHANNELS.md): email, social, print, slides, video, signage and merchandise.
+  - [PERFORMANCE.md](../PERFORMANCE.md): Core Web Vitals, budgets and sustainability.
+- **Evals:** [taste rubric](../evals/taste-rubric.md) and [cold-start test](../evals/cold-start.md). They're written procedures, not code.
+- **Field guide:**
+  - [One loop for making new things](../FIELD-GUIDE.md#one-loop-for-making-new-things): rules and seed, generate, render, check, a person chooses, record.
+  - [Look after the kit](../FIELD-GUIDE.md#look-after-the-kit): contribution, versioning, deprecation and freshness.
+- **LOGOS** gains a brand architecture section.
+- **README** gains a map of how the sheets fit together. The map is a mermaid diagram that GitHub renders.
+- **Right-to-left:**
+  - LAYOUT and ICONS have new sections.
+  - `npm run review` now takes a right-to-left screenshot. It caught the example header using `margin-right`, now `margin-inline-end`.
+- **AGENTS.md:** rule 5 is new. Before expressive work, read CRAFT, offer three directions and let a person choose.
 
-Once `CRAFT.md` lands, the sketchbook will want a "craft" topic in `docs/manual.js`. That's yours. A request will follow in the next handoff.
+Nothing else is waiting from the Claude side. The next handoff will start a new file.
 
 ## Rules that still apply
 
