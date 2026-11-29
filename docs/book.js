@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -56,7 +56,7 @@ function swatches(value = '') {
   });
 }
 function safeImage(url) {
-  return typeof url === 'string' && (/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(url) ||
+  return typeof url === 'string' && (/^data:image\/(png|jpeg|webp|svg\+xml);base64,[a-z0-9+/=]+$/i.test(url) ||
     /^[\w-]+(?:\/[\w.-]+)+\.(?:png|jpe?g|webp|svg)$/i.test(url));
 }
 const faces = new Map();
@@ -139,10 +139,11 @@ function render() {
   heading.tabIndex = -1;
   const {plate,proof} = createPlate(topic,page);
   const button = el('button',has(page)?'Edit your page':'Make it yours');
+  if (topic.id === 'logos') button.textContent = has(page) ? 'Edit logo proof' : 'Add your logo';
   button.id = 'edit-' + topic.id;
   button.onclick = () => edit(topic,button.id);
   lesson.replaceChildren(heading,el('p',topic.purpose,'lesson-intro'));
-  if (safeImage(page.image)) {
+  if (topic.id !== 'logos' && safeImage(page.image)) {
     const art = el('img','','own-art'); art.src = page.image; art.alt = page.title || topic.name;
     lesson.append(art);
   }
@@ -219,7 +220,9 @@ function editRoleFields(topic,page) {
     group.append(hint); fields.append(group);
   }
 }
+let editSession = 0;
 function edit(topic,trigger) {
+  editSession++;
   active = topic; lastTrigger = trigger;
   const page = pageFor(topic) || {};
   editRoleFields(topic,page);
@@ -230,11 +233,22 @@ function edit(topic,trigger) {
   $('headline').value = page.title || ''; $('notes').value = page.notes || '';
   const font = topic.kind === 'font';
   $('art-field').hidden = !font && topic.kind !== 'image';
-  document.querySelector('label[for=art]').textContent = font ? 'Display font file (optional)' : 'Artwork or specimen';
-  $('art').accept = font ? '.woff2' : 'image/png,image/jpeg,image/webp';
-  $('file-hint').textContent = (font ? 'WOFF2' : 'PNG, JPEG or WebP') + ', up to 1 MB. Use files you have permission to share.';
-  $('art').value = ''; $('art').setCustomValidity(''); $('remove-art').checked = false;
+  const logo = topic.id === 'logos';
+  const art = $('art');
+  const favicon = $('favicon');
+  document.querySelector('label[for=art]').textContent = logo ? 'Header logo' : font ? 'Display font file (optional)' : 'Artwork or specimen';
+  art.accept = logo ? favicon.accept : font ? '.woff2' : 'image/png,image/jpeg,image/webp';
+  const formats = logo ? 'SVG, PNG, JPEG or WebP' : font ? 'WOFF2' : 'PNG, JPEG or WebP';
+  $('file-hint').textContent = formats + ', up to 1 MB. Use files you have permission to share.';
+  $('favicon-field').hidden = !logo;
+  for (const input of [art,favicon]) {
+    input.value = '';
+    input.setCustomValidity('');
+  }
+  $('remove-art').checked = false;
   $('remove-art').parentElement.hidden = !page.image && !page.font;
+  $('remove-favicon').checked = false;
+  $('remove-favicon').parentElement.hidden = !page.favicon;
   $('clear').hidden = !has(page);
   $('editor').showModal(); ($('role-fields').querySelector('input:not([type=color])') || $('headline')).focus();
 }
@@ -245,6 +259,23 @@ function save(page) {
     localStorage.setItem(localKey(brand.id),JSON.stringify(edits));
   } catch { $('storage').textContent = 'Changes are only in this tab. Download your book to keep them.'; }
   $('editor').close(); render(); $(lastTrigger)?.focus();
+}
+async function readAttachment(input, isFont) {
+  const file = input.files[0];
+  const allowed = isFont ? /\.woff2$/i.test(file.name) : input.accept.split(',').includes(file.type);
+  if (!allowed || file.size > 1_000_000) throw new Error('Choose a supported file of 1 MB or less.');
+  const reader = new FileReader();
+  const data = await new Promise((resolve,reject) => {
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('This file could not be read. Choose it again.'));
+    reader.readAsDataURL(file);
+  });
+  if (isFont) return 'data:font/woff2;base64,' + data.split(',')[1];
+  const image = new Image();
+  image.src = data;
+  try { await image.decode(); }
+  catch { throw new Error('This image could not be opened. Choose another file.'); }
+  return data;
 }
 $('form').onsubmit = async event => {
   event.preventDefault();
@@ -258,28 +289,31 @@ $('form').onsubmit = async event => {
   const old = pageFor(active) || {};
   if (old.image && !$('remove-art').checked) page.image = old.image;
   if (old.font && !$('remove-art').checked) page.font = old.font;
-  const file = $('art').files[0];
-  if (file) {
-    const isFont = active.kind === 'font';
-    const allowed = isFont ? /\.woff2$/i.test(file.name) : ['image/png','image/jpeg','image/webp'].includes(file.type);
-    if (!allowed || file.size > 1_000_000) {
-      $('art').setCustomValidity('Choose a supported file of 1 MB or less.'); $('art').reportValidity(); return;
+  const logo = active.id === 'logos';
+  if (logo && old.favicon && !$('remove-favicon').checked) page.favicon = old.favicon;
+  const artKey = active.kind === 'font' ? 'font' : 'image';
+  const uploads = [[$('art'),artKey]];
+  if (logo) uploads.push([$('favicon'),'favicon']);
+  const session = editSession;
+  const submit = event.submitter;
+  if (submit) submit.disabled = true;
+  try {
+    for (const [input,key] of uploads) {
+      if (!input.files.length) continue;
+      try { page[key] = await readAttachment(input,key === 'font'); }
+      catch (error) {
+        if (session === editSession && $('editor').open) {
+          input.setCustomValidity(error.message);
+          input.reportValidity();
+        }
+        return;
+      }
+      if (session !== editSession || !$('editor').open) return;
     }
-    const reader = new FileReader();
-    const dialogTopic = active;
-    const submit = event.submitter;
-    if (submit) submit.disabled = true;
-    try {
-      const data = await new Promise((ok,fail)=>{reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(file);});
-      if (isFont) page.font = 'data:font/woff2;base64,' + data.split(',')[1];
-      else page.image = data;
-      if (!$('editor').open || active !== dialogTopic) return;
-    } catch { $('art').setCustomValidity('This file could not be read. Choose it again.'); $('art').reportValidity(); return; }
-    finally { if (submit) submit.disabled = false; }
-  }
+  } finally { if (submit) submit.disabled = false; }
   save(has(page)?page:null);
 };
-$('art').onchange = () => $('art').setCustomValidity('');
+for (const input of [$('art'),$('favicon')]) input.onchange = () => input.setCustomValidity('');
 $('cancel').onclick = () => $('editor').close();
 $('clear').onclick = () => { if (confirm('Clear this page in your book?')) save(null); };
 $('export').onclick = () => {

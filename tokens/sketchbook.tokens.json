@@ -207,6 +207,27 @@
       "tertiary": {
         "$value": "{sketch.palette.grid}"
       }
+    },
+    "logoProof": {
+      "$type": "dimension",
+      "headerHeight": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "headerWidth": {
+        "$value": {
+          "value": 144,
+          "unit": "px"
+        }
+      },
+      "faviconSize": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
     }
   }
 }

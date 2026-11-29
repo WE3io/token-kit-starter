@@ -60,7 +60,13 @@
       <label for="notes" id="notes-label"></label><textarea id="notes" rows="4" maxlength="5000"></textarea>
       <div id="art-field" hidden><label for="art">Artwork or specimen</label><input id="art" type="file" accept="image/png,image/jpeg,image/webp">
       <p id="file-hint"></p>
-      <label><input id="remove-art" type="checkbox"> Remove attached file</label></div>
+      <label><input id="remove-art" type="checkbox"> Remove attached file</label>
+      <div id="favicon-field" hidden>
+        <label for="favicon">Separate favicon artwork (optional)</label>
+        <input id="favicon" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-describedby="favicon-hint">
+        <p id="favicon-hint">The tab uses your header logo until you add a separate symbol. Same formats and size limit as the header.</p>
+        <label><input id="remove-favicon" type="checkbox"> Remove separate favicon</label>
+      </div></div>
       <div class="actions"><button type="submit">Save to book</button><button id="cancel" type="button">Cancel</button></div>
       <button id="clear" class="quiet" type="button">Return to sketch</button>
     </form>

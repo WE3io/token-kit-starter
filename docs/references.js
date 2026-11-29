@@ -36,6 +36,12 @@ const referenceGroups = [
       topics: ["about", "voice", "vocabulary"], note: "Editorial guidance for writing information that people can find and use." },
   ] },
   { name: "Marks, colour and imagery", entries: [
+    { publisher: "Inkscape", title: "Prepare a vector master",
+      url: "https://inkscape.org/",
+      topics: ["logos"], note: "Use the vector editor to tidy your master artwork, fit the page to the drawing and export a clean logo." },
+    { publisher: "Maskable.app", title: "Preview icon crops",
+      url: "https://maskable.app/",
+      topics: ["logos", "profiles"], note: "Open your icon and compare the safe area with circular, rounded and other app-icon masks." },
     { publisher: "IBM Design Language", title: "Logo usage",
       url: "https://www.ibm.com/design/language/ibm-logos/8-bar/",
       topics: ["logos", "profiles", "stickers", "hoodie"], note: "A worked example of mark variants, clear space and placement." },

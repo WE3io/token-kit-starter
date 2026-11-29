@@ -121,8 +121,8 @@ const chapters = [
       {
         "id": "logos",
         "name": "Logos & marks",
-        "purpose": "The identifying artwork people should use when representing the brand.",
-        "start": "Add the actual mark, then note its approved background, clear space or minimum size. Keep the master artwork in your project.",
+        "purpose": "Can you recognise your brand in a browser tab? Compare the same artwork in a page header and a 16-pixel favicon on two backgrounds.",
+        "start": "Start with your full logo in both places. If the lettering disappears at tab size, try a separate symbol. Record which file works at each size and on which background.",
         "label": "Name or variant",
         "detail": "Usage and master file",
         "kind": "image"

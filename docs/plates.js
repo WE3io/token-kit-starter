@@ -22,7 +22,7 @@ const lessons = {
   onramp: ['sequence','Hesitation','Will anyone know how to fix my lamp?','First action','Ask about an item','What follows','A volunteer replies with the tools and session to try.','Read the action aloud. Does it predict what the visitor gets?'],
   voice: ['contrast','First draft','Your submission has been processed.','In our voice','We saved you a seat. Bring the lamp on Saturday.','Keep the fact the same and change how it sounds.'],
   vocabulary: ['contrast','Team shorthand','Intake triage','Visitor wording','Tell us what broke','Use the chosen words on a real sign or form.'],
-  logos: ['mark','Clear space','Keep one mark-width between the symbol and neighbouring text.','Small-size proof','Compare a sign-sized mark with its avatar-sized version.','Check your own artwork at the smallest size where people will see it.'],
+  logos: ['mark','At normal zoom, look at the tab first. Which detail survives at 16 pixels? Check the edges of the header logo against both backgrounds.'],
   colour: ['palette','Try the three colours together on one surface. Name a separate text or action role when legibility or interaction calls for it.'],
   fonts: ['faces','Try one family in all three jobs first. Add a second family only when it solves a visible problem.'],
   typography: ['hierarchy','Read the headline, paragraph and time at phone width. The order should be clear even when they share a family.'],
@@ -52,13 +52,51 @@ const lessons = {
   accessibility: ['sequence','Keyboard task','Reach the booking control','Visible cue','See which control has focus','Outcome','Reserve a seat and hear or read confirmation.','Record the device, the task and the observed result.']
 };
 
+function logoSpecimen(src, label, size) {
+  if (!safeImage(src)) {
+    const sketch = el('span',size === 'header' ? 'Your logo' : '', 'logo-placeholder logo-' + size);
+    sketch.setAttribute('aria-label','Empty ' + size + ' artwork');
+    return sketch;
+  }
+  const image = el('img','','logo-' + size);
+  image.alt = label;
+  image.src = src;
+  return image;
+}
+
+function logoProof(page) {
+  const pair = el('div','','logo-pair');
+  const favicon = safeImage(page.favicon) ? page.favicon : page.image;
+  for (const theme of ['Light','Dark']) {
+    const proof = el('section','','logo-proof');
+    proof.append(el('h4',theme + ' background'));
+    const window = el('div','','logo-window logo-' + theme.toLowerCase());
+    const tab = el('div','','logo-tab');
+    tab.append(logoSpecimen(favicon,'Favicon on ' + theme.toLowerCase(),'favicon'),
+      el('span', 'Home'), el('i','×'));
+    const rail = el('div','','logo-rail');
+    rail.append(tab);
+    const header = el('div','','logo-mast');
+    const menu = el('span','☰');
+    menu.setAttribute('aria-hidden','true');
+    header.append(logoSpecimen(page.image,(page.title || 'Logo') + ' on ' + theme.toLowerCase(),'header'),menu);
+    window.append(rail,header);
+    proof.append(window);
+    pair.append(proof);
+  }
+  return pair;
+}
+
 function createPlate(topic, page) {
   const [format,...copy] = lessons[topic.id];
   const plate = el('figure','','plate plate-' + format);
   const proof = copy.pop();
   const caption = el('figcaption', 'Worked example · The Mend Club');
   plate.append(caption);
-  if (format === 'palette') {
+  if (format === 'mark') {
+    caption.textContent = 'Size test · page header and 16 px tab icon';
+    plate.append(logoProof(page));
+  } else if (format === 'palette') {
     caption.textContent = 'Palette study · identity colours';
     const strip = el('div','','palette-strip');
     for (const [key,label,reason] of paletteRoles) {
@@ -101,7 +139,7 @@ function createPlate(topic, page) {
   } else {
     const stage = el('div','','proof-stage');
     const mock = el('div','','mock mock-' + format);
-    if (format === 'mark' || format === 'frame') {
+    if (format === 'frame') {
       const sketch = el('div','','sketch-object sketch-' + topic.id);
       sketch.setAttribute('aria-hidden','true'); stage.append(sketch);
       mock.append(el('b',copy[0]),el('p',copy[1]),el('b',copy[2]),el('p',copy[3]));

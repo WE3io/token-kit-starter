@@ -18,6 +18,9 @@
   --sketch-dot-matrix-panel-pitch: 5px;
   --sketch-dot-matrix-dot-radius: 0.8px;
   --sketch-study-secondary: #919191;
+  --sketch-logo-proof-header-height: 40px;
+  --sketch-logo-proof-header-width: 144px;
+  --sketch-logo-proof-favicon-size: 16px;
   --sketch-section-direction: var(--sketch-palette-mint);
   --sketch-section-voice: var(--sketch-palette-melon);
   --sketch-section-colour: var(--sketch-palette-gold);

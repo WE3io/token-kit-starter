@@ -63,8 +63,17 @@
 .mock-notation strong { font-family:Georgia,serif; }
 .mock-contact::before { content:''; width:2.3rem; height:2.3rem; background:repeating-conic-gradient(var(--ink) 0% 25%,var(--sheet) 0% 50%) 0 0/.7rem .7rem; }
 .sketch-object { flex:0 1 7rem; aspect-ratio:1; border:3px dashed var(--ink); background:var(--sheet); }
-.sketch-logos { background:var(--sketch-palette-wash); position:relative; }
-.sketch-logos::after { content:'M'; position:absolute; inset:15%; display:grid; place-items:center; border:2px solid; font:italic bold 2rem Georgia,serif; }
+.logo-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; }
+.logo-proof h4 { margin:0 0 .55rem; }
+.logo-window { background:var(--sheet); color:var(--ink); border:var(--line); border-radius:.5rem .5rem 0 0; overflow:hidden; }
+.logo-dark { background:var(--ink); color:var(--sheet); }
+.logo-rail { padding:.5rem .6rem 0; border-bottom:1px solid currentColor; }
+.logo-tab { width:fit-content; display:flex; gap:.55rem; align-items:center; padding:.3rem .6rem; border:1px solid currentColor; border-bottom:0; border-radius:.35rem .35rem 0 0; font:.8rem var(--mono); }
+.logo-tab i { margin-left:.6rem; font-style:normal; }
+.logo-mast { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem; }
+.logo-header { width:var(--sketch-logo-proof-header-width); max-width:80%; height:var(--sketch-logo-proof-header-height); object-fit:contain; object-position:left center; }
+.logo-favicon { display:block; width:var(--sketch-logo-proof-favicon-size); height:var(--sketch-logo-proof-favicon-size); object-fit:contain; }
+.logo-placeholder { display:grid; place-items:center; border:1px dashed currentColor; font:italic 1rem Georgia,serif; }
 .sketch-photography { background:linear-gradient(155deg,transparent 50%,var(--ink) 51% 57%,transparent 58%),linear-gradient(30deg,var(--sketch-palette-grid) 50%,var(--sheet) 51%); border:5px double var(--ink); }
 .sketch-graphics { background:repeating-linear-gradient(0deg,var(--sheet) 0 6px,var(--ink) 6px 8px); }
 .sketch-illustration { transform:rotate(-14deg); border:4px double; border-radius:50% 50% 25% 35%; }
