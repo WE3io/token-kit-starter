@@ -28,12 +28,24 @@
 <body>
   <header class="mast"><div class="wrap bar">
     <a class="wordmark" href="#top"><span class="brandmark" aria-hidden="true">▧</span> <span id="book-name">Brand sketchbook</span></a>
-    <nav aria-label="Book navigation"><a id="read-link" href="#book">Read brand book</a> <a href="https://github.com/WE3io/token-kit-starter">Repository ↗</a></nav>
+    <nav aria-label="Book navigation">
+      <a class="repo-link" href="https://github.com/WE3io/token-kit-starter">GitHub repository <span aria-hidden="true">↗</span></a>
+      <a id="read-link" href="#book">Read brand book</a>
+    </nav>
   </div></header>
   <main id="top" class="wrap">
     <div class="hero">
       <div><h1>Brand<br><em>sketchbook.</em></h1>
         <p>Start with one conversation about who you serve. Each decision fills a page of your brand book and gives the next person something to build with.</p>
+        <details class="book-drawer conversation kickoff">
+          <summary>Start a brand with your LLM</summary>
+          <textarea id="kickoff-prompt" aria-label="New project conversation starter" readonly rows="7">Help me build a brand book and token kit for my project. Use https://github.com/WE3io/token-kit-starter for the guides and https://token-kit-starter.vercel.app/ to show me the pages we’re filling in.
+
+Start by asking who I’m building for and what I already have. Ask one question at a time. Begin with purpose if we’re starting from scratch. If I bring a logo, a draft page or a decision I need to make today, jump there and return to earlier questions when they matter.
+
+When I choose something, tell me where it belongs, why it fits and what it changes on a real page. If you can edit my project copy, record the choice there. Otherwise give me the exact sketchbook page and entry to save. When we pause, tell me what we decided, what’s open and where to resume.</textarea>
+          <div class="colour-controls"><button id="copy-kickoff" type="button">Copy kickoff prompt</button><span id="kickoff-status" role="status"></span></div>
+        </details>
         <a class="start-conversation" href="#direction/purpose">Start with your purpose →</a>
       </div>
       <div class="illustration" aria-hidden="true"><div class="print-disc"></div><div class="notebook"><i></i><i></i><i></i></div><div class="pencil"></div></div>

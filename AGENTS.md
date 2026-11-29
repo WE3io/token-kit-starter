@@ -2,6 +2,14 @@
 
 This repository teaches a way to build a design-token kit and includes a small working example. Read this page first. People start at [README.md](README.md). The lessons behind these rules are in [FIELD-GUIDE.md](FIELD-GUIDE.md).
 
+## Starting or resuming a brand conversation
+
+When someone brings the repository and sketchbook links into a chat, use the six chapters as a map. Open with “Who are you building for, and what have you already decided?” If the project is blank, start with Purpose. Follow any material or immediate decision the owner brings. For example, an existing logo can lead to a small-size proof today and a question about audience tomorrow. Ask one question at a time. Read the guide for the current topic and offer its sketchbook link.
+
+After a choice, capture the agreed wording or asset, its reason and a place to try it. With edit access to the owner’s project, merge the entry into the appropriate brand and topic in its `docs/content.js`, preserving other entries. Browser edits live on the owner’s device; use their latest **Download book** export when reconciling with a checkout. In a chat without file access, supply the exact page link and paste-ready fields. Keep the public starter generic. Assign a production token when a design decision has a named job and a consumer.
+
+On a pause, leave a short recap of decisions, open questions and the next useful page. To resume, use the project’s saved book or the owner’s recap and continue from their most pressing question.
+
 ## Bringing the approach into a project
 
 1. Start from a page the person already likes. Inventory its recurring values, propose role names based on their jobs and show them before changing anything. If the project already has a styling system or CSS variables, map the roles into it.

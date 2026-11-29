@@ -402,6 +402,7 @@ $('export').onclick = () => {
   const link = el('a'); link.href = url; link.download = 'content.js'; link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
+bindPromptCopy($('copy-kickoff'),$('kickoff-prompt'),$('kickoff-status'));
 selectBrand(brands); render();
 window.addEventListener('hashchange',() => {
   render();

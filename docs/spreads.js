@@ -149,10 +149,7 @@ function topicGuidance(topic,page) {
   ].filter(Boolean).join('\n\n');
   const box = el('textarea'); box.value = content; box.readOnly = true; box.rows = 7; box.setAttribute('aria-label','Conversation starter for '+topic.name);
   const copy = el('button','Copy conversation starter'), receipt = el('span'); receipt.setAttribute('role','status');
-  copy.onclick = async () => {
-    try {await navigator.clipboard.writeText(content); receipt.textContent = 'Copied.';}
-    catch {box.focus(); box.select(); receipt.textContent = 'Prompt selected. Use your device’s copy command.';}
-  };
+  bindPromptCopy(copy,box,receipt);
   const actions = el('div','','colour-controls'); actions.append(copy,receipt);
   prompt.append(box,actions);
 
@@ -170,4 +167,11 @@ function topicGuidance(topic,page) {
   const filtered = el('a','References for '+topic.name.toLowerCase()); filtered.href = '#references/'+topic.id;
   const links = el('div','','product-links'); links.append(filtered,index);
   sources.append(list,links); return {prompt,sources};
+}
+
+function bindPromptCopy(button,box,receipt) {
+  button.onclick = async () => {
+    try {await navigator.clipboard.writeText(box.value); receipt.textContent = 'Copied.';}
+    catch {box.focus(); box.select(); receipt.textContent = 'Prompt selected. Use your device’s copy command.';}
+  };
 }

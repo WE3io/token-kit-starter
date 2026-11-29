@@ -8,7 +8,7 @@ Give recurring design decisions a name and keep their values in one place. A but
 
 **Download book** saves your local answers and attachments as `content.js` for your clone. One brand works immediately; a family can share selected pages. [Editing and sharing a book](docs/README.md) · [Sketchbook design tokens](tokens/sketchbook.tokens.json) · [Brand guide worksheet](BRAND-GUIDE.md).
 
-**Starting with a blank page?** Open Purpose and choose **Discuss purpose with your LLM**. Paste the prompt into your preferred chat and bring back one sentence you would actually use. Each topic leads with the page you are making. Its tools, worked example and sources open underneath. **Read brand book** gathers the included entries from this browser or clone into a reading edition. [Review the whole system with an LLM](REVIEW-PROMPT.md)
+**Starting a new project with an LLM?** Hand your agent [this repository](https://github.com/WE3io/token-kit-starter) and [the sketchbook](https://token-kit-starter.vercel.app/). Open **Start a brand with your LLM** on the front page for a copyable kickoff. Begin with your audience and purpose, or bring the material you already have. Move between topics as decisions arise. The agent can record choices in your own project copy or give you the exact page and wording to save. Each topic leads with the page you are making. Its tools, worked example and sources open underneath. **Read brand book** gathers the included entries from this browser or clone into a reading edition. [Review the whole system with an LLM](REVIEW-PROMPT.md)
 
 ## Try it in five minutes
 
