@@ -190,10 +190,10 @@ const chapters = [
       {
         "id": "graphics",
         "name": "Graphic elements",
-        "purpose": "Recurring patterns, textures or diagrams help separate and connect content.",
-        "start": "Add one element in context. Specify the surface where it belongs and where it would get in the way.",
-        "label": "Element",
-        "detail": "Placement and restraint",
+        "purpose": "Which detail would still feel like your brand if you covered the logo? A repeated shape can make two pieces feel related. A line can tell a reader where to look or what has changed. Give each a specific job.",
+        "start": "Try a shape from your own brand in the header or margin. Save a recipe you would use again. In the motif notes, record where others may repeat or crop it and which areas need to stay quiet.",
+        "label": "Motif name and purpose",
+        "detail": "Source, permitted uses, and rules for repetition and cropping",
         "kind": "image"
       },
       {

@@ -283,6 +283,9 @@
         "$value": 0.23
       }
     },
+    "graphicProof": {
+      "cell": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } }
+    },
     "illustrationSize": {
       "$type": "dimension",
       "regular": { "$value": { "value": 144, "unit": "px" } },

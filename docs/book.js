@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.graphicStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -142,13 +142,14 @@ function render(colourDraft) {
   if (topic.id === 'logos') button.textContent = has(page) ? 'Edit logo proof' : 'Add your logo';
   if (topic.id === 'photography') button.textContent = 'Edit style card';
   if (topic.id === 'illustration') button.textContent = has(page) ? 'Edit illustration card' : 'Add your illustration';
+  if (topic.id === 'graphics') button.textContent = 'Edit motif notes and artwork';
   if (topic.id === 'motion') button.textContent = 'Edit motion brief';
   if (topic.id === 'layout') button.textContent = 'Edit layout notes';
   if (topic.id === 'icons') button.textContent = 'Edit family notes';
   button.id = 'edit-' + topic.id;
   button.onclick = () => edit(topic,button.id);
   lesson.replaceChildren(heading,el('p',topic.purpose,'lesson-intro'));
-  if (topic.id !== 'logos' && topic.id !== 'photography' && topic.id !== 'illustration' && safeImage(page.image)) {
+  if (topic.id !== 'logos' && topic.id !== 'photography' && topic.id !== 'illustration' && topic.id !== 'graphics' && safeImage(page.image)) {
     const art = el('img','','own-art'); art.src = page.image; art.alt = page.title || topic.name;
     lesson.append(art);
   }
@@ -254,8 +255,9 @@ function edit(topic,trigger) {
   const drawing = topic.id === 'illustration';
   $('drawing-alt-field').hidden = !drawing;
   $('drawing-alt').value = page.illustrationAlt || '';
-  art.accept = logo || drawing ? favicon.accept : font ? '.woff2' : 'image/png,image/jpeg,image/webp';
-  const formats = logo || drawing ? 'SVG, PNG, JPEG or WebP' : font ? 'WOFF2' : 'PNG, JPEG or WebP';
+  const vectorArt = logo || drawing || topic.id === 'graphics';
+  art.accept = vectorArt ? favicon.accept : font ? '.woff2' : 'image/png,image/jpeg,image/webp';
+  const formats = vectorArt ? 'SVG, PNG, JPEG or WebP' : font ? 'WOFF2' : 'PNG, JPEG or WebP';
   $('file-hint').textContent = formats + ', up to 1 MB. Use files you have permission to share.';
   $('favicon-field').hidden = !logo;
   for (const input of [art,favicon]) {
@@ -314,6 +316,7 @@ $('form').onsubmit = async event => {
   if (Object.keys(roles).length) page.roles = roles;
   const old = pageFor(active) || {};
   if (active.id === 'icons' && old.iconSet?.length) page.iconSet = old.iconSet;
+  if (active.id === 'graphics' && old.graphicStudy) page.graphicStudy = {...old.graphicStudy};
   if (active.id === 'motion' && old.motionStudy) page.motionStudy = old.motionStudy;
   if (active.id === 'layout' && old.layoutStudy) page.layoutStudy = old.layoutStudy;
   if (active.id === 'photography' && old.photoStudy) page.photoStudy = old.photoStudy;
@@ -342,6 +345,10 @@ $('form').onsubmit = async event => {
       if (session !== editSession || !$('editor').open) return;
     }
   } finally { if (submit) submit.disabled = false; }
+  if (active.id === 'graphics' && page.graphicStudy) {
+    if (page.image && page.image !== old.image) page.graphicStudy.motif = 'own';
+    if (!page.image && page.graphicStudy.motif === 'own') page.graphicStudy.motif = 'stitch';
+  }
   save(has(page)?page:null);
 };
 for (const input of [$('art'),$('favicon')]) input.onchange = () => input.setCustomValidity('');

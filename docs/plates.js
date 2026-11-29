@@ -34,7 +34,7 @@ const lessons = {
   photography: ['photo','Give a teammate your brief and three candidate photos. Can they choose one and point to the detail that expresses your principle? Check that the detail survives the portrait crop.'],
   motion: ['motion','Try the action twice in quick succession. Can you change course immediately? Turn movement off and ask a teammate what changed using only the final words.'],
   illustration: ['drawing','At thumbnail size, which part still tells the story? On dark paper, do the thread and the silhouette still read?'],
-  graphics: ['frame','Pattern study','A ruled repair ticket','Where it belongs','Use texture in the margin; give instructions a quiet ground.','Place a real paragraph on the pattern and check readability.'],
+  graphics: ['graphic','Try both papers. Can you read your heading, find the keyboard focus and tell the repair status with the colour covered?'],
   layout: ['layout','Hide the guides and read the narrow proof from top to bottom. Does the most important information still come first? Which details belong together?'],
   website: ['web','Mend a favourite thing.','Bring one broken object to a Saturday repair table.','Choose a session','Can a first-time visitor find the main action without scrolling?'],
   'business-cards': ['card','The Mend Club','Repair table · Saturdays','hello@example.org','Print at actual size and see whether the contact line is still readable.'],
@@ -127,6 +127,9 @@ function createPlate(topic, page, colourDraft) {
   } else if (format === 'icons') {
     caption.textContent = 'Icon contact sheet';
     plate.append(iconStudy(topic,page));
+  } else if (format === 'graphic') {
+    caption.textContent = 'Pattern and line study · The Mend Club';
+    plate.append(graphicStudy(topic,page));
   } else if (format === 'drawing') {
     caption.textContent = 'Illustration proof · The Mend Club';
     plate.append(illustrationStudy(page));
@@ -164,11 +167,7 @@ function createPlate(topic, page, colourDraft) {
   } else {
     const stage = el('div','','proof-stage');
     const mock = el('div','','mock mock-' + format);
-    if (format === 'frame') {
-      const sketch = el('div','','sketch-object sketch-' + topic.id);
-      sketch.setAttribute('aria-hidden','true'); stage.append(sketch);
-      mock.append(el('b',copy[0]),el('p',copy[1]),el('b',copy[2]),el('p',copy[3]));
-    } else if (format === 'chart') {
+    if (format === 'chart') {
       mock.append(el('strong',copy[0]));
       for (const value of copy.slice(1)) mock.append(el('span',value,'chart-bar'));
     } else {

@@ -29,6 +29,7 @@
   --sketch-photo-proof-glass-blur: 12px;
   --sketch-photo-proof-tint-opacity: 0.55;
   --sketch-photo-proof-grain-opacity: 0.23;
+  --sketch-graphic-proof-cell: 24px;
   --sketch-illustration-size-regular: 144px;
   --sketch-illustration-size-small: 36px;
   --sketch-motion-proof-duration-quick: 0.12s;
