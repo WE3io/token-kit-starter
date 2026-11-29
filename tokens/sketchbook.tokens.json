@@ -167,6 +167,27 @@
         "Courier New",
         "monospace"
       ]
+    },
+    "dotMatrix": {
+      "$type": "dimension",
+      "paperPitch": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "panelPitch": {
+        "$value": {
+          "value": 5,
+          "unit": "px"
+        }
+      },
+      "dotRadius": {
+        "$value": {
+          "value": 0.8,
+          "unit": "px"
+        }
+      }
     }
   }
 }

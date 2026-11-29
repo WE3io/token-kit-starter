@@ -4,9 +4,9 @@ Give recurring design decisions a name and keep their values in one place. A but
 
 ## Colour in your brand book
 
-[Open the interactive brand sketchbook](https://we3io.github.io/token-kit-starter/), or open `docs/index.html` in the downloaded repository. Pick a grayscale panel, add a real brand decision and an example, then choose its ink colour. Saved panels show your content and a text status. The count tracks which sections have content.
+[Open the interactive brand sketchbook](https://we3io.github.io/token-kit-starter/), or open `docs/index.html` in the downloaded repository. The grayscale paper uses a dot matrix, with a denser dot pattern inside the comic panels. Pick a panel, add a real brand decision and an example, then choose its ink colour. Saved panels show your content and a text status. The count tracks which sections have content.
 
-Edits stay in your browser. **Download book** exports `content.js`. Place it at `docs/content.js` in your own checkout to supply starting content for other readers. Use a fresh browser profile to see the published starting point without your local edits. The [sketchbook tokens](tokens/sketchbook.tokens.json) control paper, ink, halftone colours, type families, outlines and the six default panel colours. Run `npm run build` after changing the tokens. The [worksheet](BRAND-GUIDE.md) has prompts for deeper decisions and optional sections.
+Edits stay in your browser. **Download book** exports `content.js`. Place it at `docs/content.js` in your own checkout to supply starting content for other readers. Use a fresh browser profile to see the published starting point without your local edits. The [sketchbook tokens](tokens/sketchbook.tokens.json) control paper, ink, dot matrix spacing and dot size, type families, outlines and the six default panel colours. Run `npm run build` after changing the tokens. The [worksheet](BRAND-GUIDE.md) has prompts for deeper decisions and optional sections.
 
 ## Try it in five minutes
 

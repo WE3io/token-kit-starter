@@ -14,6 +14,9 @@
   --sketch-stroke: 2px;
   --sketch-display: 'Archivo Black', Impact, 'DejaVu Sans', sans-serif;
   --sketch-typewriter: 'Courier Prime', 'Courier New', monospace;
+  --sketch-dot-matrix-paper-pitch: 8px;
+  --sketch-dot-matrix-panel-pitch: 5px;
+  --sketch-dot-matrix-dot-radius: 0.8px;
   --sketch-section-direction: var(--sketch-palette-mint);
   --sketch-section-voice: var(--sketch-palette-melon);
   --sketch-section-colour: var(--sketch-palette-gold);
