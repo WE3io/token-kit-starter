@@ -4,6 +4,10 @@ const paletteRoles = [
   ['secondary','Secondary','A supporting colour. Use it to group related information or give a quieter section its own identity.'],
   ['tertiary','Tertiary','An optional accent for a small moment of emphasis. Try a date marker or a single illustration detail.']
 ];
+const pageColourRoles = [
+  ['lightPage','Light page','The background on which you want to test light-theme lettering and icons.'],
+  ['darkPage','Dark page','The background on which you want to test dark-theme lettering and icons.']
+];
 const typeRoles = [
   ['display','Display','Give a short headline a recognisable voice. Try your longest title and see where it wraps.'],
   ['body','Body','Carry a whole paragraph comfortably. Compare several lines at reading size and check the spacing.'],
@@ -111,7 +115,7 @@ function createPlate(topic, page) {
     const demo = el('div','','ticket-demo');
     for (const [key] of paletteRoles) if (page.roles?.[key]) demo.style.setProperty('--' + key,page.roles[key]);
     demo.append(el('span','Saturday repair table'),el('span','Session A'),el('i','●'));
-    plate.append(demo,el('small','In use · masthead, session band and date marker'));
+    plate.append(demo,el('small','In use · masthead, session band and date marker'),colourStudy.create(topic,page));
   } else if (format === 'faces' || format === 'hierarchy') {
     caption.textContent = format === 'faces' ? 'Type specimen · three jobs' : 'Type hierarchy · one invitation';
     const fonts = pageFor({id:'fonts'}) || {};

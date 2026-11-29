@@ -185,7 +185,7 @@ function render() {
   }
 }
 function roleDefinitions(topic) {
-  if (topic.kind === 'palette') return paletteRoles;
+  if (topic.kind === 'palette') return [...paletteRoles,...pageColourRoles];
   if (topic.kind === 'font') return typeRoles;
   return [];
 }
@@ -205,7 +205,8 @@ function editRoleFields(topic,page) {
       input.title = 'Use a 3- or 6-digit hex colour, or leave blank.';
       const picker = el('input'); picker.type = 'color';
       picker.setAttribute('aria-label','Choose ' + name.toLowerCase() + ' colour');
-      const fallback = getComputedStyle(fields).getPropertyValue('--sketch-study-' + key).trim();
+      const token = {lightPage:'palette-sheet', darkPage:'palette-ink'}[key] || 'study-' + key;
+      const fallback = getComputedStyle(fields).getPropertyValue('--sketch-' + token).trim();
       const sync = () => {
         let hex = input.value || fallback;
         if (/^#[0-9a-f]{3}$/i.test(hex)) hex = '#' + [...hex.slice(1)].map(c => c+c).join('');

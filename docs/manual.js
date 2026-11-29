@@ -131,7 +131,7 @@ const chapters = [
         "id": "colour",
         "name": "Colour palette",
         "purpose": "Primary, secondary and tertiary colours give an identity its range. Try them on the ticket below to see which colour leads, which supports it and where a small accent helps.",
-        "start": "Choose your primary colour and add it to the book. Look at the ticket again. Add a supporting colour or accent when you know where it belongs.",
+        "start": "Mix a scale from your primary colour. Try a darker step as lettering on the light page, then try a lighter step on the dark page. Save a shade or colour-wheel partner when you know its job.",
         "label": "Palette notes",
         "detail": "Additional colour roles and hex values, one per line",
         "kind": "palette"

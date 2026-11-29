@@ -140,3 +140,26 @@
 #reference-list small { display:block; margin-bottom:.25rem; font:.82rem var(--mono); }
 #reference-list a { font-weight:700; text-underline-offset:.2em; }
 #reference-list p { margin:.4rem 0 0; }
+
+.colour-lab { margin-top:1.5rem; border-top:var(--line); padding-top:1rem; }
+.colour-lab h4 { font-size:1.55rem; }
+.colour-lab h5 { margin:1.1rem 0 .5rem; font:bold .92rem var(--mono); }
+.colour-controls,.harmony-strip { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; }
+.colour-controls :is(button,select),.colour-lab button[data-colour] { font:600 .85rem var(--mono); background:var(--sheet); color:var(--ink); border:1px solid var(--ink); padding:.45rem; cursor:pointer; }
+.colour-controls select { max-width:100%; }
+.colour-controls input[type=text] { width:8ch; box-sizing:content-box; font:1rem var(--mono); }
+.scale-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(3rem,1fr)); gap:.25rem; margin-top:1rem; }
+.colour-lab button[data-colour] { position:relative; display:grid; align-content:start; gap:.25rem; }
+.colour-lab button[data-colour]::before { content:''; display:block; height:2.35rem; background:var(--swatch); border:1px solid var(--sketch-palette-grid); }
+.colour-lab button[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:0; }
+.colour-lab button:focus-visible { outline:3px dashed var(--ink); outline-offset:2px; z-index:1; }
+.scale-strip small { font:.65rem var(--mono); }
+.harmony-strip button[data-colour] { grid-template-columns:1.4rem 1fr; align-items:center; gap:.5rem; }
+.harmony-strip button[data-colour]::before { height:1.4rem; }
+.colour-proofs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem; }
+.colour-proof { border:1px solid var(--ink); min-width:0; }
+.colour-proof h5 { margin:.6rem .8rem; }
+.colour-proof-sample,.colour-findings { display:grid; justify-items:start; gap:.4rem; padding:.8rem; }
+.colour-proof-sample { border-block:1px solid var(--sketch-palette-grid); font:500 1rem/1.5 Georgia,serif; }
+.colour-action { padding:.3rem .6rem; font:600 .85rem/1.4 system-ui,sans-serif; }
+.colour-findings { font:.8rem/1.4 var(--mono); }
