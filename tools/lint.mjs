@@ -15,6 +15,8 @@
 //   component-alias    a component token pointing at a foundation instead of a role
 //   raw-duration       a transition or animation time typed in instead of a duration token
 //   reduced-motion     motion with no prefers-reduced-motion rule anywhere in the files checked
+//   physical-direction left or right where a logical property (inline-start, inline-end) would flip
+//                      for right-to-left scripts
 // Generated stylesheets (first line mentions "Generated") are skipped. To keep a deliberate exception,
 // such as a type specimen that must name its family, add /* lint-allow font-literal */ on that line.
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -113,6 +115,10 @@ function lintCss(file, source) {
       report('error', file, line, 'raw-colour', `${property}: ${value.slice(0, 50)} names a colour. Use a role.`);
     }
     if (/var\(--palette-/.test(value)) report('error', file, line, 'palette-reference', `${property} reads the palette directly, so a theme can't change it. Use a role.`);
+    const logical = { 'margin-left': 'margin-inline-start', 'margin-right': 'margin-inline-end', 'padding-left': 'padding-inline-start',
+      'padding-right': 'padding-inline-end', 'border-left': 'border-inline-start', 'border-right': 'border-inline-end', left: 'inset-inline-start', right: 'inset-inline-end' };
+    if (logical[property]) report('warn', file, line, 'physical-direction', `${property} won't flip for right-to-left scripts. Use ${logical[property]}.`);
+    if (/^(?:text-align|float|clear)$/.test(property) && /^(?:left|right)$/.test(value)) report('warn', file, line, 'physical-direction', `${property}: ${value} won't flip for right-to-left scripts. Use ${value === 'left' ? 'start' : 'end'}${property === 'text-align' ? '' : ' (inline-' + (value === 'left' ? 'start' : 'end') + ')'}.`);
     if (property === 'font-family' && !/var\(/.test(value) && !fontKeywords.test(value)) {
       report('error', file, line, 'font-literal', `font-family: ${value.slice(0, 40)} names a family. Use var(--font-…).`);
     }

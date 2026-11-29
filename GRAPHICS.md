@@ -263,7 +263,7 @@ input, textarea { caret-color: var(--color-action); }
 
 ```css
 :root { --gradient-from: var(--palette-pine); --gradient-to: var(--palette-plum); --highlight: var(--palette-seafoam); }
-.motif::before { content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -70px;
+.motif::before { content: ""; position: absolute; width: 220px; height: 220px; inset-inline-end: -90px; top: -70px;
   border-radius: 50%; border: 14px solid color-mix(in oklab, var(--color-on-action), transparent 70%); }
 .dots { background-image: radial-gradient(circle, var(--color-action) 2.2px, transparent 2.6px); background-size: 14px 14px; }
 .blend { background: linear-gradient(90deg in oklab, var(--gradient-from), var(--gradient-to)); }

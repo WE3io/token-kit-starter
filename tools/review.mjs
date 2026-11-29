@@ -4,7 +4,7 @@
 //   npm run review -- docs/index.html    any local file or http(s) URL
 //
 // Writes a new folder under review/ (ignored by Git) with screenshots in each theme and
-// width, forced colours and text spacing, a contact sheet (index.html) and record.md.
+// width, forced colours, text spacing and right to left, a contact sheet (index.html) and record.md.
 // The record fills in the automated and emulated rows only. Keyboard paths, zoom by eye,
 // screen readers and testing with people stay "not checked" until a person does them.
 //
@@ -232,6 +232,11 @@ try {
     result.textSpacing = await evaluate(page, checks.textSpacing);
     await shoot(page, join(out, `${name}-text-spacing.png`));
     result.shots.push({ file: `${name}-text-spacing.png`, caption: 'text spacing (1.4.12)' });
+
+    await open(page, url, { width: widths.desktop, theme: 'light' });
+    await evaluate(page, `document.documentElement.dir = 'rtl'`);
+    await shoot(page, join(out, `${name}-rtl.png`));
+    result.shots.push({ file: `${name}-rtl.png`, caption: 'right to left' });
 
     for (const [media, caption] of [
       [[{ name: 'forced-colors', value: 'active' }], 'forced colours'],

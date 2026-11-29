@@ -10,7 +10,7 @@ body {
   color: var(--color-text);
 }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inset); }
-header > a { margin-right: auto; font-weight: bold; }
+header > a { margin-inline-end: auto; font-weight: bold; }
 a { color: var(--color-link); text-underline-offset: 0.2em; }
 button { font: inherit; color: inherit; background: transparent; border: 1px solid; cursor: pointer; padding: 0.3em 0.7em; }
 main, section { margin-block-start: var(--space-section); }

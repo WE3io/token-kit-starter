@@ -188,6 +188,16 @@ What we saw:
 
 The spacing follows the inside-and-outside rule. Card padding (s) is no larger than the gap between cards (m), the gap between sections is larger again, and the page margin frames it all.
 
+## Right-to-left and longer text
+
+A layout built from logical properties and grid flips for right-to-left scripts by itself. One built from left and right needs a second stylesheet.
+
+- **Set the direction in the markup,** with `dir="rtl"` on the `html` element, never in CSS ([W3C](https://www.w3.org/International/questions/qa-html-dir)). Grid columns and flex rows then run from the right.
+- **Use logical properties throughout:** `margin-inline-start` rather than `margin-left`, `inset-inline-end` rather than `right`, and `text-align: start`. Android's guidance makes the same point: convert “left” and “right” to “start” and “end”.
+- **Style by direction with `:dir(rtl)`,** widely available since December 2023. It matches the direction an element inherits, which `[dir=rtl]` doesn't ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/:dir)).
+- **Let text grow.** Translated strings can be two or three times longer than short English ones ([WRITING.md](WRITING.md#writing-for-translation-and-other-scripts)). Give buttons, tabs and navigation a minimum width rather than a fixed one, and let them wrap.
+- **Test both.** `npm run review` adds a right-to-left screenshot of every page. To test longer text, make a copy of a page with each string padded by about half its length.
+
 ## Tools
 
 - **Fluid space:** [Utopia space calculator](https://utopia.fyi/space/calculator/)

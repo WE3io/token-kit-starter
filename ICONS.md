@@ -253,6 +253,16 @@ Pin the version, for example `@phosphor-icons/core@2.1.1`, and move every consum
 - **Make targets at least 24 by 24 CSS pixels** ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)). Pad the button, not the icon.
 - **Don't rely on an icon alone.** Pair unfamiliar metaphors with a visible label.
 
+## Right-to-left
+
+In right-to-left scripts, icons that point along the reading direction should flip: back and forward arrows, chevrons in navigation, indent, and “send” or “reply” arrows. Icons that show a physical object, or something that runs the same way in every script, stay as drawn. Clocks, media playback controls, check marks and logos usually stay. Android's rule covers the rest: if reflecting an icon “changes its interpretation”, draw a mirrored version yourself rather than flipping it ([Android](https://developer.android.com/training/basics/supporting-devices/languages#MirroringGuidelines)). Material's [bidirectionality guidance](https://m2.material.io/design/usability/bidirectionality.html) lists the cases.
+
+Mark directional icons in the set's tags, and flip them in CSS. The SVG itself stays free of transforms:
+
+```css
+.icon.is-directional:dir(rtl) { transform: scaleX(-1); }
+```
+
 ## Delivery
 
 - **Use inline SVG** or a sprite of `<symbol>` elements referenced with `<use>`, or a library's components in a framework. Avoid icon fonts: they render less crisply, work worse with screen readers and lose control of the stroke.
