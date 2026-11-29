@@ -173,10 +173,10 @@ const chapters = [
       {
         "id": "motion",
         "name": "Motion",
-        "purpose": "Movement explains a change or draws attention at a specific moment.",
-        "start": "Pick one transition. Describe its trigger, what the movement communicates and how the same information appears with reduced motion.",
+        "purpose": "What question does the reader have after they act? A quick confirmation can reassure someone that their place is booked. A measured change of scene can help them keep their bearings. Choose the cue your brand would give in that moment.",
+        "start": "Choose one action from your project. Write the question someone might ask afterwards, the outcome they need to see and why this timing suits your brand. Record when to use the cue again.",
         "label": "Movement and trigger",
-        "detail": "Timing and reduced-motion treatment"
+        "detail": "Why this cue fits the brand and how the outcome reads without movement"
       },
       {
         "id": "illustration",

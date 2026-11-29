@@ -352,3 +352,39 @@ span.icon-sample { background:currentColor; mask-repeat:no-repeat; mask-position
 .photo-direction dt { margin-block-start:.6rem; font-weight:bold; }
 .photo-direction dd { margin:.2rem 0 .75rem; max-width:65ch; }
 .photo-direction button { justify-self:start; border:var(--line); color:var(--sheet); background:var(--ink); font:bold .9rem var(--mono); padding:.65rem .9rem; cursor:pointer; }
+
+.motion-study { display:grid; gap:.9rem; }
+.motion-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem 1rem; }
+.motion-study label { display:grid; gap:.3rem; font:600 .85rem/1.4 var(--mono); }
+.motion-study :is(select,input[type=text]) { min-width:0; max-width:100%; padding:.45rem; border:1px solid var(--ink); background:var(--sheet); color:var(--ink); font:1rem/1.4 system-ui,sans-serif; }
+.motion-study .motion-still { display:flex; align-items:center; gap:.4rem; padding-block:.45rem; }
+.motion-brief { max-width:65ch; }
+.motion-stage { display:grid; place-items:center; padding:clamp(.75rem,3vw,2rem); border:var(--line); background:var(--sketch-palette-wash); overflow:hidden; }
+.motion-ticket { display:grid; gap:.6rem; align-content:center; width:100%; min-width:0; padding:1rem; border:1px solid var(--ink); border-inline-start:.45rem solid var(--motion-accent,var(--ink)); background:var(--sheet); overflow-wrap:anywhere; }
+.motion-stage .motion-ticket { max-width:23rem; min-height:7rem; box-shadow:3px 3px var(--ink); }
+.motion-message { font:700 1.3rem/1.15 var(--sketch-display); }
+.motion-study[data-scene=confirm] .motion-ticket[data-done=true] .motion-message::before { content:'✓ '; }
+.motion-seam { display:none; }
+.motion-study[data-scene=finish] .motion-seam { display:block; height:.45rem; border-bottom:1px solid var(--sketch-palette-grid); }
+.motion-ticket[data-done=true] .motion-seam::after { content:''; display:block; width:100%; border-top:2px dashed var(--motion-accent,var(--ink)); }
+.motion-study summary { cursor:pointer; width:fit-content; font-weight:bold; }
+.motion-study details p { margin:.5rem 0; }
+.motion-frames { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; }
+.motion-frames .motion-ticket { padding:.6rem; min-height:6rem; }
+.motion-frames .motion-message { font-size:1rem; }
+.motion-preference { display:none; }
+@media (prefers-reduced-motion:reduce) { .motion-preference { display:block; } }
+@keyframes motion-confirm { from { transform:scale(.92); opacity:.6; } }
+@keyframes motion-step { from { transform:translateX(var(--step-offset)); opacity:.65; } }
+@keyframes motion-stitch { from { transform:scaleX(0); } }
+@media (prefers-reduced-motion:no-preference) {
+  .motion-study[data-still=false] .motion-ticket { --step-offset:var(--sketch-motion-proof-travel); }
+  .motion-study .motion-ticket[data-play=back] { --step-offset:calc(-1 * var(--sketch-motion-proof-travel)); }
+  .motion-study[data-still=false][data-scene=confirm] .motion-ticket:is([data-play=forward],[data-play=frozen]) .motion-message { animation:motion-confirm var(--motion-time) var(--motion-ease) both; transform-origin:left; }
+  .motion-study[data-still=false][data-scene=step] .motion-ticket:not([data-play=none]) { animation:motion-step var(--motion-time) var(--motion-ease) both; }
+  .motion-study[data-still=false][data-scene=finish] .motion-ticket:is([data-play=forward],[data-play=frozen]) .motion-seam { animation:motion-stitch var(--motion-time) var(--motion-ease) both; transform-origin:left; }
+  .motion-study[data-still=false] .motion-frames .motion-ticket[data-play=frozen],
+  .motion-study[data-still=false] .motion-frames .motion-ticket[data-play=frozen] :is(.motion-message,.motion-seam) {
+    animation-delay:calc(-.5 * var(--motion-time)); animation-play-state:paused;
+  }
+}
