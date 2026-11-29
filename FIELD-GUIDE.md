@@ -1,7 +1,5 @@
 # What we learned building a token kit
 
-The [Embers brand book](https://brand.embers.education/) and its [Kindling colour reference](https://brand.embers.education/brands/kindling/colour/) grew out of the same work as this guide. The decisions below are transferable. The colours, typefaces and interaction details belong to each project.
-
 ## Start from a real screen
 
 Take a screenshot of one page that already feels right. Inventory the values that recur and identify the job each does. Two identical colours can mean different things. A selected tab and a warning may coincide in today's palette but need to change independently tomorrow.
@@ -28,6 +26,12 @@ A brand expresses identity. A theme adapts that identity to a context such as li
 - Review hover, selection, focus, disabled, read-only and error states in context. A visitor must be able to see keyboard focus on an already-selected item. Give errors text or another cue in addition to colour.
 - Keep chart or evidence scales separate from status and action roles. An attractive midpoint on a chart has no inherent meaning as a warning or button.
 - For several brands, share decisions with demonstrated reuse. Keep a product-specific control or specialist typography role in the product that needs it. Label experiments and working assets so readers know which values are ready to consume.
+
+## Test against a larger kit
+
+A compact specimen is useful because it forces you to name exactly what the page consumes. Start with a released pair of themes. Map the existing roles into the specimen and inspect the rendered elements. A link on the page needs contrast against the page background. A label inside an action needs contrast against the action fill. The two pairs can require different colours.
+
+When density, brand or channel varies independently, change one at a time. Keep a list of combinations the kit actually ships. Include a second density only if the page uses a density-dependent value. Otherwise two identical screenshots tell you little. Record the scope of each check so someone reviewing a chart or a print layout knows which specimen to open next. [Try an existing kit](EXISTING-KIT.md)
 
 ## Adopt and release the kit
 

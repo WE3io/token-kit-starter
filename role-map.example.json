@@ -1,0 +1,12 @@
+{
+  "color.page": "surface.page",
+  "color.text": "text.body",
+  "color.link": "text.link",
+  "color.action": "action.fill",
+  "color.onAction": "action.label",
+  "color.focus": "outline.focus",
+  "space.inset": "spacing.medium",
+  "space.section": "spacing.large",
+  "font.body": "type.body",
+  "font.display": "type.heading"
+}

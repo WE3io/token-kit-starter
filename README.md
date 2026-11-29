@@ -12,7 +12,7 @@ Give recurring design decisions a name and keep their values in one place. A but
 | Where to look | What you own there |
 | --- | --- |
 | [Foundations](tokens/foundations.tokens.json) | Palette, font families and spacing values that may serve several roles. |
-| [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names for page, text, action, on-action and focus. Each theme assigns values by reference. |
+| [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names for page, text, action, on-action, link and focus. Each theme assigns values by reference. |
 | [Build](build.mjs) | Style Dictionary reads one theme with the shared foundations and emits CSS variables. Repeat for the second theme. This build selects the themes explicitly. |
 | [Page styles](example/site.css) | Layout and recipes. The same primary action uses `var(--color-action)` and `var(--color-on-action)` everywhere. |
 | [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the [generated stylesheet](example/tokens.css). Edit their content independently. |
@@ -27,9 +27,11 @@ Start with a page whose design you want to keep. Pick one repeated decision you 
 Use the page I selected as the visual reference. Identify its recurring text, background, action, spacing and typography decisions. Show me the existing values and propose names based on their jobs. Use my site's existing styling system and keep my current appearance. Apply the roles to one page and a small style guide with the same button or link. Tell me which source to edit and show that one change updates both places. Check keyboard focus and text contrast in each theme we actually support.
 ```
 
-## What we learned in practice
+## Make it yours
 
-Read the [field guide](FIELD-GUIDE.md) for lessons from taking a token kit into a brand book and product interface. It covers what deserves a token, what stays in a component, how to adopt a kit one screen at a time, and what to verify before releasing changes. See the public [Embers brand reference](https://brand.embers.education/) and [Kindling colour reference](https://brand.embers.education/brands/kindling/colour/) for the project context. The example in this repository uses an original palette and system fonts.
+- **Starting a site?** Fill in the first three sections of the [brand guide worksheet](BRAND-GUIDE.md) using a page you already like. Add optional sections when someone needs the decision.
+- **Already have tokens?** Try your released colours, type and spacing on both sample pages with the [existing-kit walkthrough](EXISTING-KIT.md).
+- **Growing the kit?** The [field guide](FIELD-GUIDE.md) covers naming roles, adopting one screen at a time and checking releases for drift.
 
 ## Specifications and implementation resources
 

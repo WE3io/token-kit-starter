@@ -1,28 +1,12 @@
-import StyleDictionary from 'style-dictionary';
+import { themeCss } from './theme-css.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const check = process.argv.includes('--check');
 const outputs = [];
 for (const theme of ['light', 'dark']) {
-  const dictionary = new StyleDictionary({
-    source: ['tokens/foundations.tokens.json', `tokens/${theme}.tokens.json`],
-    platforms: {
-      web: {
-        transformGroup: 'css',
-        files: [{
-          destination: 'tokens.css',
-          format: 'css/variables',
-          options: {
-            selector: theme === 'light' ? ':root' : '[data-theme="dark"]',
-            showFileHeader: false,
-            outputReferences: true
-          }
-        }]
-      }
-    }
-  });
-  const [file] = await dictionary.formatPlatform('web');
-  outputs.push(file.output.trim());
+  outputs.push(await themeCss(theme, {
+    source: ['tokens/foundations.tokens.json', `tokens/${theme}.tokens.json`]
+  }));
 }
 
 const css = '/* Generated from tokens/. Run npm run build to refresh. */\n' + outputs.join('\n\n') + '\n';

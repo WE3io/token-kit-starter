@@ -15,6 +15,9 @@
     },
     "focus": {
       "$value": "{color.text}"
+    },
+    "link": {
+      "$value": "{color.action}"
     }
   }
 }
