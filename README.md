@@ -42,6 +42,7 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 - **Choosing fonts?** The [font sheet](FONTS.md) leads with distinctive families rather than the usual defaults. It lists where to find them, what each licence lets you do, a checked shortlist and how to prepare web fonts.
 - **Setting up type?** The [typography sheet](TYPOGRAPHY.md) covers choosing families for an app or a website, taking stock of each family's styles, building a fixed or fluid scale that survives zoom, and turning it into text styles and tokens.
 - **Building a palette?** The [colour sheet](COLOUR.md) covers the layers of a palette, ramps built in OKLCH, roles and “on” colours, the colour wheel and tools, and works the starter's own colours through as an example.
+- **Choosing or extending icons?** The [icon sheet](ICONS.md) compares open libraries and their licences, shows how to write a style down as a seed an LLM can extend, and gives a token-driven pattern for one-colour, duotone and blended icons.
 - **Setting up a logo?** The [logo sheet](LOGOS.md) covers what a logo section decides, strong public examples, favicon and app icon specifications, tools an agent can run and how to explore marks with AI image models.
 - **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It covers bringing this approach into a project and the rules for building with a kit.
 
