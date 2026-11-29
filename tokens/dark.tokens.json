@@ -1,0 +1,20 @@
+{
+  "color": {
+    "$type": "color",
+    "page": {
+      "$value": "{palette.carbon}"
+    },
+    "text": {
+      "$value": "{palette.porcelain}"
+    },
+    "action": {
+      "$value": "{palette.seafoam}"
+    },
+    "onAction": {
+      "$value": "{palette.carbon}"
+    },
+    "focus": {
+      "$value": "{color.text}"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "palette": {
+    "$type": "color",
+    "porcelain": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.98,
+          0.97,
+          0.94
+        ]
+      }
+    },
+    "carbon": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.13,
+          0.15,
+          0.16
+        ]
+      }
+    },
+    "pine": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12,
+          0.34,
+          0.28
+        ]
+      }
+    },
+    "seafoam": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.67,
+          0.88,
+          0.76
+        ]
+      }
+    },
+    "plum": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.45,
+          0.2,
+          0.39
+        ]
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "section": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": [
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$value": [
+        "Georgia",
+        "serif"
+      ]
+    }
+  }
+}
