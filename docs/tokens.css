@@ -25,6 +25,10 @@
   --sketch-icon-proof-regular: 24px;
   --sketch-icon-proof-large: 48px;
   --sketch-layout-proof-unit: 4px;
+  --sketch-photo-proof-focus-blur: 4px;
+  --sketch-photo-proof-glass-blur: 12px;
+  --sketch-photo-proof-tint-opacity: 0.55;
+  --sketch-photo-proof-grain-opacity: 0.23;
   --sketch-section-direction: var(--sketch-palette-mint);
   --sketch-section-voice: var(--sketch-palette-melon);
   --sketch-section-colour: var(--sketch-palette-gold);

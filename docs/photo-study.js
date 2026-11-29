@@ -33,6 +33,42 @@ function photoInkFilter(shadow,highlight) {
   filter.append(grey,transfer); svg.append(filter); return svg;
 }
 
+function photoLayerExamples() {
+  const section = el('section','','photo-examples');
+  const title = el('h4','Compare photo layers');
+  const intro = el('p','Each frame uses the same crop. Look at what happens to the fine detail, the edges and the space behind the headline.');
+  const plain = el('input'); plain.type = 'checkbox';
+  const toggle = el('label','','photo-compare'); toggle.append(plain,document.createTextNode('Show all without effects'));
+  const grid = el('div','','photo-example-grid');
+  const pictures = [];
+  function image() {
+    const picture = el('img'); picture.alt = ''; pictures.push(picture); return picture;
+  }
+  let glassHeadline;
+  for (const [key,label,note] of [
+    ['original','Original','Find a sharp edge and a patch of even tone. Use those same spots to judge the other frames.'],
+    ['tilt','Simulated tilt-shift','A sharp band across the middle draws the eye while the foreground and distance soften. Try a street scene shot from above.'],
+    ['glass','Frosted glass','A translucent panel blurs the detail directly behind the headline. Check that the letters stay readable over both bright and busy areas.'],
+    ['tint','Palette tint','One wash of your primary colour ties a set together. Check whether skin and product colours still read as intended.'],
+    ['grain','Film grain','Fine noise breaks up smooth areas. Inspect a quiet patch of sky, then check whether small details still hold up.'],
+    ['mask','Circle mask','A round crop gives a portrait a clear silhouette. Look for faces or hands lost at the corners.']
+  ]) {
+    const card = el('div','','photo-example');
+    const frame = el('div','','photo-layer'); frame.dataset.layer = key;
+    frame.append(image());
+    if (key === 'tilt') frame.append(image());
+    if (key === 'glass') { glassHeadline = el('span','','photo-glass-line'); frame.append(glassHeadline); }
+    card.append(el('h5',label),frame,el('p',note)); grid.append(card);
+  }
+  plain.onchange = () => grid.classList.toggle('show-originals',plain.checked);
+  const references = el('a','Treatment recipes in References →'); references.href = '#references/photography';
+  section.append(title,intro,toggle,grid,references);
+  return {section,update(src,headline) {
+    for (const picture of pictures) if (picture.getAttribute('src') !== src) picture.src = src;
+    glassHeadline.textContent = headline;
+  }};
+}
+
 function photoStudy(topic,page) {
   const saved = page.photoStudy || {};
   let source = safeImage(page.image) ? page.image : '';
@@ -81,6 +117,8 @@ function photoStudy(topic,page) {
     window.append(picture,line); cell.append(window,el('small',label)); sheet.append(cell);
     return {picture,line};
   });
+  const examples = photoLayerExamples();
+  lab.style.setProperty('--photo-tint',primary);
   const record = el('details','','photo-record');
   record.append(el('summary','Photo credit and description'));
   const credit = textField('credit',240), origin = textField('source',500), rights = textField('rights',600), alt = textField('alt',500);
@@ -93,15 +131,16 @@ function photoStudy(topic,page) {
   function draw() {
     headline.placeholder = source ? 'Your headline' : 'At the repair table';
     title.textContent = source ? 'Your photograph in three crops' : 'Framing sketch · needle and thread';
+    const src = source || 'crop-sketch.svg';
+    examples.update(src,headline.value || headline.placeholder);
     for (const {picture,line} of crops) {
-      const src = source || 'crop-sketch.svg';
       if (picture.getAttribute('src') !== src) picture.src = src;
       picture.alt = source ? alt.value : 'Threaded needle beside a patch of woven cloth';
       line.textContent = headline.value || headline.placeholder;
     }
     sheet.dataset.treatment = treatment.value;
     sheet.classList.toggle('with-scrim',scrim.checked);
-    sheet.style.setProperty('--focus',x.value + '% ' + y.value + '%');
+    lab.style.setProperty('--focus',x.value + '% ' + y.value + '%');
     remove.hidden = record.hidden = !source;
   }
   function changeImage(src) {
@@ -134,6 +173,6 @@ function photoStudy(topic,page) {
   };
   lab.append(photoInkFilter(primary,secondary),fileRow,status,title,
     el('p','Shift the framing toward the detail you want to keep. Duotone maps shadows to your primary colour and highlights to your secondary. The shade behind the headline can be switched on with any treatment.'),
-    controls,sheet,record,actions);
+    controls,sheet,record,actions,examples.section);
   draw(); return lab;
 }
