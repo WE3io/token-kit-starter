@@ -38,6 +38,7 @@ Keep a row when you can name a consumer. Delete empty rows. A one-page site may 
 | Section | When it earns a place | Fill in |
 | --- | --- | --- |
 | Positioning | A visitor has to choose you over another option | Who is choosing, the alternative they use today, your promise and evidence for it: […] |
+| Brand source | A brand book, guidelines or an owner can settle a question | Where each value comes from (document and page), who rules on open questions, where rulings are recorded and which values still await one: […] |
 | Voice and writing | Several people write interface or editorial copy | A principle, a before/after line and the person who reviews it: […] |
 | Marks and imagery | Someone needs to choose a logo, photo, illustration or icon | Source asset, placement, minimum size, background, rights and text alternative: […] |
 | Type and layout | Articles, forms or tables need distinct hierarchy or density | A page specimen, type roles, grid, breakpoint and narrow-screen behaviour: […] |

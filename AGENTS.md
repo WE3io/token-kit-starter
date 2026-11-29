@@ -1,0 +1,29 @@
+# Agent guide
+
+This repository teaches a way to build a design-token kit and includes a small working example. Read this page first. People start at [README.md](README.md). The lessons behind these rules are in [FIELD-GUIDE.md](FIELD-GUIDE.md).
+
+## Bringing the approach into a project
+
+1. Start from a page the person already likes. Inventory its recurring values, propose role names based on their jobs and show them before changing anything. If the project already has a styling system or CSS variables, map the roles into it.
+2. Give the project a JSON source and a build only when it needs generated outputs or exchange with other tools. Then copy `tokens/`, `build.mjs`, `theme-css.mjs` and `contrast.mjs`, rename the roles to the project's own and keep the shape: shared foundations, then one role file per theme.
+3. Move one complete page onto the roles. Check it in each supported theme before starting the next.
+4. Write the project's own start page, with the rules below at its core, and keep it next to the kit.
+5. Leave the Field Notes values and pages behind. They demonstrate the approach and aren't a brand.
+
+## Building with a kit made this way
+
+A project's own start page carries these rules.
+
+1. **Build with the generated output, never the source.** Here that is `example/tokens.css`. The `tokens/` folder is what it's generated from.
+2. **Name a role, never a value.** Write `var(--color-action)`, `var(--space-inset)` and `var(--font-display)`. Don't type a hex code, a pixel size or a font name.
+3. **Take marks from files.** Logos, icons and font files come from the project's asset folder, with their usage terms. Never redraw or retype them.
+4. **If a role is missing, use the nearest one and say so** in your handover. A role joins the kit when the need recurs.
+5. **Check what a visitor sees.** After a token change, run `npm run check`. Then look at text, links, the primary action and keyboard focus in each supported theme.
+
+## Changing this starter
+
+- Edit `tokens/`, run `npm run build` and `npm run check`, and commit source and generated output together.
+- Keep the example small: ten roles, two themes, two pages. Lessons go in FIELD-GUIDE.md and fill-in questions in BRAND-GUIDE.md.
+- The brand sketchbook in `docs/` is published with GitHub Pages and reads its own tokens from `tokens/sketchbook.tokens.json`. `npm run build` writes its stylesheet too.
+- When a new role is read on, or drawn over, another, add the pair to `contrast.mjs`.
+- Link a specification or source for any claim about a standard.

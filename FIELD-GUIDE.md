@@ -16,16 +16,31 @@ Trace one choice from its source to something a visitor sees. In this starter th
 | A composition or calculation | Layout or application code | A grid's column count at one breakpoint or the width of a progress bar |
 | Artwork or a font file | Asset library with provenance and usage terms | A wordmark SVG, an icon family, a licensed font. A font-family token still needs a loaded or installed font. |
 
+References point one way. Roles refer to foundations, and component tokens refer to roles. A button that refers to `palette.pine` directly skips the role each theme uses to change it, so the dark theme can't reach that button. Once a kit has component tokens, make the build fail when one refers to a foundation.
+
 Bring a wireframe in for its content, structure and behaviour. Render it with existing components and roles first. Create a new variant after identifying a recurring need. This keeps a pasted prototype from becoming a second styling system.
+
+## Know where each value comes from
+
+When a brand book or a brand owner exists, it is the authority. Check it before deciding, and measure a value from its source file rather than estimating it from a screenshot. Record where each hand-typed value came from, such as the document and page or the decision that set it. Record an owner's ruling in their own words, next to the kit. Mark values that still await a ruling so nobody treats them as final.
 
 ## Separate brand, theme and state
 
 A brand expresses identity. A theme adapts that identity to a context such as light or dark. A state communicates something about a control. Give each a clear owner.
 
 - Keep a role name stable across themes. Inspect the action and label together on their actual background. A palette that works on light surfaces may need a different action colour on dark surfaces.
+- Decide each surface's starting theme. A website can follow the visitor's device setting until they choose. A slide, poster or social image is designed in one theme and sets it.
 - Review hover, selection, focus, disabled, read-only and error states in context. A visitor must be able to see keyboard focus on an already-selected item. Give errors text or another cue in addition to colour.
 - Keep chart or evidence scales separate from status and action roles. An attractive midpoint on a chart has no inherent meaning as a warning or button.
 - For several brands, share decisions with demonstrated reuse. Keep a product-specific control or specialist typography role in the product that needs it. Label experiments and working assets so readers know which values are ready to consume.
+
+## Grow past two themes
+
+This starter selects each theme's files by hand. When brand, theme, density or channel combine, describe the combinations in a resolver file (see the [Resolver Module](https://www.designtokens.org/TR/2025.10/resolver/)) and let the build produce each one.
+
+- A theme can't see which brand is active, but a role's value depends on both. Give each brand file its value for every role in both themes, under the same names, and let the theme file pick a side.
+- Make the build refuse a combination the kit doesn't ship. If one brand has no dark theme, the build should say so rather than produce one.
+- The token format has no colour arithmetic. Type only the source colours by hand. Generate ramps and hover or pressed shades with a script, and record the rule each generated value came from. Mark generated files so nobody edits them by hand.
 
 ## Test against a larger kit
 
@@ -33,10 +48,20 @@ A compact specimen is useful because it forces you to name exactly what the page
 
 When density, brand or channel varies independently, change one at a time. Keep a list of combinations the kit actually ships. Include a second density only if the page uses a density-dependent value. Otherwise two identical screenshots tell you little. Record the scope of each check so someone reviewing a chart or a print layout knows which specimen to open next. [Try an existing kit](EXISTING-KIT.md)
 
+## Write one start page for people and agents
+
+Anyone building with the kit, including a coding agent, should find what they need to start on one page. [AGENTS.md](AGENTS.md) is this starter's. Keep it to:
+
+- **What to use.** Build with the generated output, never the source tokens. Name a role, never a value: `var(--color-action)`, not a hex code. Take logos, icons and fonts from files, never redraw or retype them.
+- **What to do when a role is missing.** Use the nearest role and say so in the handover. Add a role when the need recurs.
+- **Which file serves which surface,** the supported combinations and the current release. Let the build write these parts and fail when the page is out of date, so the page can't drift from the kit.
+
+Test the page on someone with no context. Give a fresh agent one sentence, such as “Build a one-page event announcement with this kit, in dark theme.” Ask it to report which files it read, which one told it what to do, any colour or font it typed by hand and anything it almost used but shouldn't have. Repeat the test whenever the page or the kit's layout changes.
+
 ## Adopt and release the kit
 
-1. **Move one complete surface.** Inventory its hard-coded values, migrate the repeated roles and document intentional exceptions. Check the actual page before expanding to the next one.
-2. **Use the same output in the guide and the product.** Keep editable aliases in source. Generate CSS for websites and resolved JSON if a receiving tool needs literal values. Test the import in that tool. A static export needs refreshing after source changes.
-3. **Check both generation and appearance.** Rebuild from a clean checkout. Fail a check when committed output is stale. Inspect text against its background, visible focus, font fallback, touch targets, narrow layouts and any reduced-motion behaviour on real components. Passing a token check alone cannot tell you what is visible on a busy page.
-4. **Release intentionally.** For one site, commit source and generated output together. With several consumers, version the kit, pin each consumer to a release, and record changed roles and migration steps. A rename can break a page even when the replacement colour looks identical.
+1. **Move one complete surface.** Inventory its hard-coded values, migrate the repeated roles and document intentional exceptions. Sort each value by how close the nearest role is: identical, close or no role yet. A change meant to leave the page looking the same uses only identical swaps. Close matches are design decisions to review. Check the actual page before expanding to the next one.
+2. **Use the same output in the guide and the product.** Keep editable aliases in source. Generate CSS for websites and resolved JSON if a receiving tool needs literal values. Test the import in that tool. A static export needs refreshing after source changes. Some channels need their own packaging. Email clients need literal values rather than variables. A deck or page sent as an attachment carries the kit inside the one file. A live page links a fixed release.
+3. **Check both generation and appearance.** Rebuild from a clean checkout. Fail a check when committed output is stale or a pair a visitor reads together lacks contrast. Inspect text against its background, visible focus, font fallback, touch targets, narrow layouts and any reduced-motion behaviour on real components. Passing a token check alone cannot tell you what is visible on a busy page. Before a release, compare the rendered pages with the previous release. A release that only renames tokens should change no pixels. When a defect gets past the checks, fix it and add the check that would have caught it.
+4. **Release intentionally.** For one site, commit source and generated output together. With several consumers, version the kit, pin each consumer to a release, and record changed roles and migration steps. A rename can break a page even when the replacement colour looks identical. Never change a release once others use it. A fix is a new release. Consumers copy the kit from a release, never from work in progress. Stamp the release into every output, so you can list which consumer uses which release from the stamps instead of a hand-kept list. Move each consumer up when it is next worked on, not all at once.
 5. **Keep a short decision record.** Record what changed, where it applies, what evidence was checked and what still needs review. For example, “Light-theme links use plum. Checked against the page and button label. The photography overlay still needs review.” Record the outcome with the kit so the next person can act on it.
