@@ -239,11 +239,11 @@ and record each pattern's seed. Don't change the token files until I agree.
 - pills, and a tooltip with its pointer.
 
 ```css
-:root { accent-color: var(--action); }
+:root { accent-color: var(--color-action); }
 ::selection { background: var(--selection-bg); color: var(--selection-text); }
-input, textarea { caret-color: var(--action); }
-.btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
-.scroll { scrollbar-color: var(--action) transparent; scrollbar-width: thin; }
+input, textarea { caret-color: var(--color-action); }
+.btn:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: var(--focus-offset); }
+.scroll { scrollbar-color: var(--color-action) transparent; scrollbar-width: thin; }
 .card { border-radius: 22px; corner-shape: squircle; }   /* squircle where supported, round elsewhere */
 :root {
   --shadow-color: 160deg 30% 20%;
@@ -263,13 +263,13 @@ input, textarea { caret-color: var(--action); }
 
 ```css
 .motif::before { content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -70px;
-  border-radius: 50%; border: 14px solid color-mix(in oklab, var(--on-action), transparent 70%); }
-.dots { background-image: radial-gradient(circle, var(--action) 2.2px, transparent 2.6px); background-size: 14px 14px; }
+  border-radius: 50%; border: 14px solid color-mix(in oklab, var(--color-on-action), transparent 70%); }
+.dots { background-image: radial-gradient(circle, var(--color-action) 2.2px, transparent 2.6px); background-size: 14px 14px; }
 .blend { background: linear-gradient(90deg in oklab, var(--palette-pine), var(--palette-plum)); }
-.glass { background: color-mix(in oklab, var(--surface), transparent 45%); backdrop-filter: blur(14px) saturate(1.2); }
+.glass { background: color-mix(in oklab, var(--color-surface), transparent 45%); backdrop-filter: blur(14px) saturate(1.2); }
 mark { background: linear-gradient(transparent 55%, var(--palette-seafoam) 55%); }
 .steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%;
-  background: var(--action); color: var(--on-action); display: grid; place-items: center; }
+  background: var(--color-action); color: var(--color-on-action); display: grid; place-items: center; }
 ```
 
 ## Learn from these

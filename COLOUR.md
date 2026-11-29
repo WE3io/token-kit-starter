@@ -22,7 +22,7 @@ Material Design names three brand roles, primary, secondary and tertiary. Each c
 Grow a palette in stages, as the [field guide](FIELD-GUIDE.md) grows a kit.
 
 1. **One brand colour, a neutral ramp and the core roles:** page, text, link, action, on-action and focus. That's this starter's example.
-2. **Status colours**, plus raised and sunken surfaces, borders and muted text.
+2. **Status colours**, plus raised and sunken surfaces, borders and muted text. The other sheets use these names, which become `--color-…` variables in CSS: `color.surface`, `color.surface-raised`, `color.surface-sunken`, `color.border`, `color.text-muted`, `color.error`, `color.warning`, `color.success` and `color.info`.
 3. **Secondary and tertiary colours** when a real surface needs them, such as illustration, a marketing section or a chart.
 4. **Chart palettes, dark-theme tuning and further brands.** With several brands, each brand file gives its value for every role in both themes.
 
