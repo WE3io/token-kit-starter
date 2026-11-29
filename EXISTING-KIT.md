@@ -1,6 +1,6 @@
 # Try an existing kit on a small website
 
-Use the two example pages as a test surface for a kit you already maintain. Supply two **resolved** DTCG JSON exports and map ten website roles to your names. The preview uses the selected values on a page and its style guide. You can run it locally with private inputs.
+Use the two example pages as a test surface for a kit you already maintain. Supply two **resolved** DTCG JSON exports and map ten website roles to your names, plus any of nine optional ones. The preview uses the selected values on a page and its style guide. You can run it locally with private inputs.
 
 1. From the starter checkout, install Node.js 22 or newer and run `npm ci`.
 2. Export a light and dark combination from your own build. Hold brand, density and medium constant. For a single-theme project, pass the same export twice. To compare densities, repeat the exercise with a second pair.
@@ -22,6 +22,7 @@ The default output parent is the Git-ignored `local-preview/` directory. An opti
 | Keyboard focus | Colour | Tab onto the switch and links. Inspect the outline against its surroundings. |
 | Inset and section gap | Two dimensions | Inspect the page padding and section spacing on a phone-sized viewport. |
 | Body and display font families | Two font families | Check the fallback stack. To review a custom font, load your own licensed font locally. |
+| Optional: surfaces, border, muted text and status | Up to nine colours: `color.surface`, `color.surfaceRaised`, `color.surfaceSunken`, `color.border`, `color.textMuted`, `color.error`, `color.warning`, `color.success`, `color.info` | Add a key to your map only for roles your kit has. Each one you leave out falls back to a core role. The style guide shows a card, a field, a sunken well and four status notes. |
 
 The preview reads `color`, `dimension` and `fontFamily` leaves with literal `$value` data and explicit or inherited `$type`. Resolve aliases, theme modifiers and file composition with the kit's own build before import. The mapping deliberately selects a small slice of the released kit. Charts, motion, other media and specialist components each need their own specimen if you depend on them.
 

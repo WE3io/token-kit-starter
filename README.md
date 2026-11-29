@@ -13,14 +13,14 @@ Give recurring design decisions a name and keep their values in one place. A but
 1. Download this repository from **Code → Download ZIP** and extract it, or clone it. Open `example/index.html` in your browser. The example works offline with the included stylesheet.
 2. Open **Style guide**. Compare its primary link with the one on the example page. Try **Dark theme** on each page and use Tab to see keyboard focus.
 3. To change the design, install Node.js 22 or newer. In the repository directory, run `npm ci`. In [the light theme](tokens/light.tokens.json), change the action alias from `{palette.pine}` to `{palette.plum}`.
-4. Run `npm run build` and refresh both pages. Their light-theme links and primary actions turn plum together. Switch to dark and the action still uses seafoam. Run `npm run check` to check that the committed stylesheet matches the sources and that text, links, the action label and focus have enough contrast in both themes. Try `{palette.seafoam}` in the light theme to see the check fail.
+4. Run `npm run build` and refresh both pages. Their light-theme links and primary actions turn plum together. Switch to dark and the action still uses seafoam. Run `npm run check` to check that the committed stylesheet matches the sources and that text, links, status colours, borders, the action label and focus have enough contrast on every surface in both themes. Try `{palette.seafoam}` in the light theme to see the check fail.
 
 | Where to look | What you own there |
 | --- | --- |
 | [Foundations](tokens/foundations.tokens.json) | Palette, font families and spacing values that may serve several roles. |
-| [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names for page, text, action, on-action, link and focus. Each theme assigns values by reference. |
+| [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names. The core six are page, text, action, on-action, link and focus. The second stage adds surfaces (plain, raised and sunken), border, muted text and four status colours. Each theme assigns values by reference. |
 | [Build](build.mjs) | Style Dictionary reads one theme with the shared foundations and emits CSS variables. Repeat for the second theme. This build selects the themes explicitly. |
-| [Contrast check](contrast.mjs) | The colour pairs a visitor reads together and the contrast each pair needs. |
+| [Contrast check](contrast.mjs) | The colour pairs a visitor reads together and the contrast each pair needs: every text and status colour on every surface, focus and borders at 3:1, and the action label on its fill. |
 | [Page styles](example/site.css) | Layout and recipes. The same primary action uses `var(--color-action)` and `var(--color-on-action)` everywhere. |
 | [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the [generated stylesheet](example/tokens.css). Edit their content independently. |
 

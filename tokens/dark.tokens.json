@@ -18,6 +18,33 @@
     },
     "link": {
       "$value": "{color.action}"
+    },
+    "surface": {
+      "$value": "{palette.graphite}"
+    },
+    "surfaceRaised": {
+      "$value": "{palette.iron}"
+    },
+    "surfaceSunken": {
+      "$value": "{palette.ink}"
+    },
+    "border": {
+      "$value": "{palette.pewter}"
+    },
+    "textMuted": {
+      "$value": "{palette.mist}"
+    },
+    "error": {
+      "$value": "{palette.coral}"
+    },
+    "warning": {
+      "$value": "{palette.honey}"
+    },
+    "success": {
+      "$value": "{palette.leaf}"
+    },
+    "info": {
+      "$value": "{palette.sky}"
     }
   }
 }

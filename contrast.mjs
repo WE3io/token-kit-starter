@@ -1,13 +1,15 @@
 import { readFile } from 'node:fs/promises';
 
 // Colours a visitor reads together, and the contrast each pair needs (WCAG 2.2).
-// Text and links need 4.5:1 (1.4.3). A focus ring needs 3:1 against the page (1.4.11).
+// Text, links and status messages need 4.5:1 (1.4.3) on every surface they sit on.
+// Focus rings and the borders that identify a control need 3:1 (1.4.11).
 // Add a pair whenever a new role is read on, or drawn over, another.
+const surfaces = ['color.page', 'color.surface', 'color.surfaceRaised', 'color.surfaceSunken'];
+const on = (roles, min) => roles.flatMap(fg => surfaces.map(bg => [fg, bg, min]));
 const pairs = [
-  ['color.text', 'color.page', 4.5],
-  ['color.link', 'color.page', 4.5],
-  ['color.onAction', 'color.action', 4.5],
-  ['color.focus', 'color.page', 3]
+  ...on(['color.text', 'color.textMuted', 'color.link', 'color.error', 'color.warning', 'color.success', 'color.info'], 4.5),
+  ...on(['color.focus', 'color.border'], 3),
+  ['color.onAction', 'color.action', 4.5]
 ];
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
@@ -34,10 +36,15 @@ function ratio(a, b) {
 const foundations = await read('tokens/foundations.tokens.json');
 for (const theme of ['light', 'dark']) {
   const sources = [foundations, await read(`tokens/${theme}.tokens.json`)];
+  let lowest;
   for (const [fg, bg, min] of pairs) {
     const value = ratio(resolve(sources, fg), resolve(sources, bg));
-    const pass = value >= min;
-    if (!pass) process.exitCode = 1;
-    console.log(`${pass ? 'pass' : 'FAIL'}  ${theme}: ${fg} on ${bg} ${value.toFixed(2)}:1 (needs ${min}:1)`);
+    const line = `${theme}: ${fg} on ${bg} ${value.toFixed(2)}:1 (needs ${min}:1)`;
+    if (value < min) {
+      process.exitCode = 1;
+      console.log('FAIL  ' + line);
+    }
+    if (!lowest || value / min < lowest.margin) lowest = { margin: value / min, line };
   }
+  console.log(`${theme}: ${pairs.length} pairs checked. Closest to its minimum: ${lowest.line.slice(theme.length + 2)}`);
 }

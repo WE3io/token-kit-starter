@@ -21,8 +21,8 @@ Material Design names three brand roles, primary, secondary and tertiary. Each c
 
 Grow a palette in stages, as the [field guide](FIELD-GUIDE.md) grows a kit.
 
-1. **One brand colour, a neutral ramp and the core roles:** page, text, link, action, on-action and focus. That's this starter's example.
-2. **Status colours**, plus raised and sunken surfaces, borders and muted text. The other sheets use these names, which become `--color-…` variables in CSS: `color.surface`, `color.surface-raised`, `color.surface-sunken`, `color.border`, `color.text-muted`, `color.error`, `color.warning`, `color.success` and `color.info`.
+1. **One brand colour, a neutral ramp and the core roles:** page, text, link, action, on-action and focus.
+2. **Status colours**, plus raised and sunken surfaces, borders and muted text. The other sheets use these names, which become `--color-…` variables in CSS: `color.surface`, `color.surface-raised`, `color.surface-sunken`, `color.border`, `color.text-muted`, `color.error`, `color.warning`, `color.success` and `color.info`. This starter's example has stages 1 and 2. Its JSON writes the longer names in camel case, like `onAction`, so `surfaceRaised` becomes `--color-surface-raised`.
 3. **Secondary and tertiary colours** when a real surface needs them, such as illustration, a marketing section or a chart.
 4. **Chart palettes, dark-theme tuning and further brands.** With several brands, each brand file gives its value for every role in both themes.
 
@@ -127,6 +127,22 @@ Harmonies placed at pine's own lightness and chroma (L 0.414, C 0.064) all carry
 | Complementary | 352.1 | `#663c4f` |
 | Split-complementary | 22.1 / 322.1 | `#6a3d3b` / `#5c3f60` |
 | Triadic | 52.1 / 292.1 | `#674129` / `#4c456c` |
+
+**The second stage.** The example then grew surfaces, a border, muted text and status colours. Each value was placed in OKLCH and checked against every surface it sits on before it went into [the foundations](tokens/foundations.tokens.json):
+
+| Role | Light | Dark | How it was placed |
+| --- | --- | --- | --- |
+| Surface | paper `#fffcfa` | graphite `#2b3036` | L 0.99 near white. L 0.31, a step above carbon |
+| Raised surface | the surface, plus a shadow | iron `#383d42` | Dark themes show height with lighter steps, L 0.36 |
+| Sunken surface | linen `#edebe3` | ink `#141a1c` | L 0.94 at porcelain's hue. L 0.21 |
+| Border | stone `#7a8285` | pewter `#8c9496` | L 0.60 and 0.66, for 3:1 on every surface |
+| Muted text | slate `#575e63` | mist `#b5bdbf` | L 0.48 and 0.79, for 4.5:1 on every surface |
+| Error | brick `#ab3326` | coral `#f79687` | Hue 30. L 0.50 on light, 0.77 on dark |
+| Warning | ochre `#915c08` | honey `#f5c761` | Hue 70–85. Yellow needs a dark, brownish step to work as text on light |
+| Success | fern `#2e7536` | leaf `#96d987` | Hue 140–145, kept 27° or more from pine so success never reads as the action |
+| Info | harbour `#2166a3` | sky `#82c2f7` | Hue 245–250 |
+
+One border couldn't serve both themes. A border needs 3:1 on the lightest surface it meets in light (linen) and on the lightest in dark (iron). Stone at L 0.60 passes on linen but reaches only 2.8:1 on iron. Pewter at L 0.66 passes on iron but not on linen. So each theme got its own value under the same role name, which is what roles are for. Run `npm run check` to see the closest pair in each theme.
 
 ## Tools
 

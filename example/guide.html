@@ -28,6 +28,27 @@
         <dt>Focus</dt><dd>The outline shown when you reach a link or button with the keyboard.</dd>
       </dl>
     </section>
+    <section>
+      <h2>Surfaces, borders and status</h2>
+      <p>These roles arrive in a kit's second stage. Each sits on the page or on one of the surfaces below, and <code>npm run check</code> tests every pair.</p>
+      <div class="card">
+        <p><strong>Surface and border.</strong> Cards and fields sit on the surface. The border needs 3:1 against both, because it shows where a field begins.</p>
+        <label for="walk">Walk name</label>
+        <input id="walk" name="walk" autocomplete="off" value="Ridge path">
+        <p class="muted">Muted text is for secondary details, and still needs 4.5:1.</p>
+      </div>
+      <div class="raised">
+        <p><strong>Raised surface.</strong> Dialogs and popovers. In the light theme it has the same value as the surface and a shadow sets it apart. In the dark theme it is a step lighter.</p>
+      </div>
+      <div class="well">
+        <p><strong>Sunken surface.</strong> Wells, code samples and inset panels.</p>
+      </div>
+      <p class="note error"><strong>Error:</strong> enter a walk name.</p>
+      <p class="note warning"><strong>Warning:</strong> the lower path floods after heavy rain.</p>
+      <p class="note success"><strong>Done:</strong> your checklist is saved.</p>
+      <p class="note info"><strong>Note:</strong> walks start at the car park.</p>
+      <p class="muted">Each status note starts with a word, so its meaning never depends on colour alone.</p>
+    </section>
   </main>
 </body>
 </html>

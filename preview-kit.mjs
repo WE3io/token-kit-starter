@@ -2,9 +2,14 @@ import { copyFile, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path';
 import { themeCss } from './theme-css.mjs';
 
-// These are the ten roles read by the example's CSS.
+// The ten core roles the example's CSS needs. The optional roles are mapped when
+// the map names them. Without them, the example's CSS falls back to a core role.
 const groups = {
-  color: { type: 'color', roles: ['page', 'text', 'link', 'action', 'onAction', 'focus'] },
+  color: {
+    type: 'color',
+    roles: ['page', 'text', 'link', 'action', 'onAction', 'focus'],
+    optional: ['surface', 'surfaceRaised', 'surfaceSunken', 'border', 'textMuted', 'error', 'warning', 'success', 'info']
+  },
   space: { type: 'dimension', roles: ['inset', 'section'] },
   font: { type: 'fontFamily', roles: ['body', 'display'] }
 };
@@ -15,9 +20,9 @@ async function readJson(path) {
 
 function mappedTokens(source, mapping, theme) {
   const result = {};
-  for (const [group, { type, roles }] of Object.entries(groups)) {
+  for (const [group, { type, roles, optional = [] }] of Object.entries(groups)) {
     result[group] = { $type: type };
-    for (const role of roles) {
+    for (const role of [...roles, ...optional.filter(role => (group + '.' + role) in mapping)]) {
       const name = group + '.' + role;
       const path = mapping[name];
       if (typeof path !== 'string' || !path.length) throw new Error('Missing path for ' + name);

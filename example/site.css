@@ -29,3 +29,43 @@ main > p { max-width: 55ch; }
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 dt { font-weight: bold; }
 dd { margin: 0 0 var(--space-inset); }
+
+/* Stage-2 roles. Each falls back to a core role, so a kit mapped to the ten core roles still previews. */
+.card {
+  background: var(--color-surface, var(--color-page));
+  border: 1px solid var(--color-border, currentColor);
+  border-radius: 0.5rem;
+  padding: var(--space-inset);
+}
+.raised {
+  background: var(--color-surface-raised, var(--color-page));
+  border-radius: 0.5rem;
+  padding: var(--space-inset);
+  box-shadow: 0 0.25rem 1rem color-mix(in oklab, var(--color-text) 18%, transparent);
+}
+.well { background: var(--color-surface-sunken, var(--color-page)); border-radius: 0.5rem; padding: var(--space-inset); }
+.muted { color: var(--color-text-muted, var(--color-text)); }
+:is(.card, .raised, .well) + :is(.card, .raised, .well) { margin-block-start: var(--space-inset); }
+.card > :first-child, .raised > :first-child, .well > :first-child { margin-block-start: 0; }
+.card > :last-child, .raised > :last-child, .well > :last-child { margin-block-end: 0; }
+label { display: block; font-weight: bold; }
+input {
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface, var(--color-page));
+  border: 1px solid var(--color-border, currentColor);
+  border-radius: 0.25rem;
+  padding: 0.4em 0.6em;
+  margin-block: 0.25rem var(--space-inset);
+}
+.note {
+  border-inline-start: 0.3rem solid var(--note, var(--color-border, currentColor));
+  background: var(--color-surface, var(--color-page));
+  padding: 0.5em var(--space-inset);
+  margin-block: 0.5rem;
+}
+.note strong { color: var(--note, var(--color-text)); }
+.note.error { --note: var(--color-error); }
+.note.warning { --note: var(--color-warning); }
+.note.success { --note: var(--color-success); }
+.note.info { --note: var(--color-info); }
