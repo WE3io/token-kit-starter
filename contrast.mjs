@@ -22,9 +22,33 @@ function resolve(sources, path, seen = []) {
   return alias ? resolve(sources, alias[1], [...seen, path]) : node.$value;
 }
 
-function luminance({ colorSpace, components }) {
-  if (colorSpace !== 'srgb') throw new Error('This check reads sRGB colours only, not ' + colorSpace);
-  const [r, g, b] = components.map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+// Linear sRGB from a DTCG colour (Color Module 2025.10). Reads srgb and oklch components,
+// treats the "none" keyword as 0, and falls back to the optional hex for other spaces.
+function linearRgb({ colorSpace, components, hex }) {
+  const c = components?.map(v => (v === 'none' ? 0 : v));
+  const decode = v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  if (colorSpace === 'srgb') return c.map(decode);
+  if (colorSpace === 'oklch') {
+    const [L, C, H] = c;
+    const a = C * Math.cos((H * Math.PI) / 180);
+    const b = C * Math.sin((H * Math.PI) / 180);
+    const [l, m, s] = [
+      L + 0.3963377774 * a + 0.2158037573 * b,
+      L - 0.1055613458 * a - 0.0638541728 * b,
+      L - 0.0894841775 * a - 1.2914855480 * b
+    ].map(v => v ** 3);
+    return [
+      4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+    ].map(v => Math.min(1, Math.max(0, v)));
+  }
+  if (hex) return [1, 3, 5].map(i => decode(parseInt(hex.slice(i, i + 2), 16) / 255));
+  throw new Error(`This check reads srgb and oklch colours, or any colour with a hex fallback, not ${colorSpace}`);
+}
+
+function luminance(colour) {
+  const [r, g, b] = linearRgb(colour);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 

@@ -54,14 +54,28 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 - **Setting up a logo?** The [logo sheet](LOGOS.md) covers what a logo section decides, strong public examples, favicon and app icon specifications, tools an agent can run and how to explore marks with AI image models.
 - **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It covers bringing this approach into a project and the rules for building with a kit.
 
+## Tools for checking what you build
+
+Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anything it renders to the Git-ignored `review/` folder, in a new dated folder each run.
+
+| Command | What it checks |
+| --- | --- |
+| `npm run check` | The committed stylesheet matches the tokens, every colour pair has enough contrast, and lint passes |
+| `npm run lint -- <files>` | Typed colours and font names, components reading the palette, fluid type that breaks zoom, typed durations and motion with no reduced-motion rule. Add `*.md` to check the sheets' own CSS examples |
+| `npm run review -- <pages>` | Screenshots in each theme and width, with forced colours, reflow, text spacing and reduced motion. Also runs axe-core, records each Tab stop's focus and writes an [accessibility record](ACCESSIBILITY.md#record-what-was-checked) that leaves the manual checks to a person. Uses your installed Chrome |
+| `npm run palette -- "#hex,…" --surface "#hex"` | A chart palette's lightness, chroma and contrast, and how far apart neighbouring colours stay with colour blindness ([DATA.md](DATA.md)) |
+| `npm run icons -- icons/ [--sheet]` | Icons against the written style in `icons/style.json`, with an optional contact sheet ([ICONS.md](ICONS.md)) |
+| `npm run assets -- assets/` | A provenance record and an allowed licence beside every image, video and font, plus each font's Reserved Font Names ([FONTS.md](FONTS.md)) |
+| `npm run freshness` | Links and headings between files, and each sheet's “checked on” date. `--claims` lists dated claims to re-verify, `--external` requests outside links and `--baseline <feature>` looks up browser support |
+
 ## Specifications and implementation resources
 
-The Design Tokens Community Group (DTCG) publishes its work through the W3C Community Groups programme. The dated documents below are Final Community Group Reports. They have a different status from a W3C Recommendation.
+The Design Tokens Community Group (DTCG) publishes its work through the W3C Community Groups programme. The dated documents below are Final Community Group Reports, published on 28 October 2025. They have a different status from a W3C Recommendation. The starter follows 2025.10. A living draft, dated 8 September 2026 when we last checked, is marked as a preview that tools shouldn't implement yet. Check the [technical reports index](https://www.designtokens.org/technical-reports/) for a newer stable version.
 
 - **Follow the work and open issues.** [Official GitHub repository](https://github.com/design-tokens/community-group) · [W3C group and report index](https://www.w3.org/community/design-tokens/)
-- **Write portable token data.** The Format Module covers groups, types, values and aliases such as `{palette.pine}`. [Format Module 2025.10](https://www.designtokens.org/TR/2025.10/format/)
-- **Represent colour explicitly.** The starter uses sRGB components from 0 to 1. [Color Module 2025.10](https://www.designtokens.org/TR/2025.10/color/)
-- **Learn how to combine sets for different contexts.** Consult the Resolver Module when theme or brand combinations outgrow the starter’s explicit file selection. [Resolver Module 2025.10](https://www.designtokens.org/TR/2025.10/resolver/)
+- **Write portable token data.** The Format Module covers groups, types, values and aliases such as `{palette.pine}`. It recommends the `.tokens.json` extension used here, and the media type `application/design-tokens+json`. Names can't start with `$` or contain `{`, `}` or `.`. [Format Module 2025.10](https://www.designtokens.org/TR/2025.10/format/)
+- **Represent colour explicitly.** The starter uses sRGB components from 0 to 1. The build and `contrast.mjs` also read OKLCH, the `none` keyword, and other colour spaces that give the optional `hex` fallback. [Color Module 2025.10](https://www.designtokens.org/TR/2025.10/color/)
+- **Learn how to combine sets for different contexts.** Consult the Resolver Module when theme or brand combinations outgrow the starter’s explicit file selection. Its documents list sets and modifiers, plus a resolution order where later entries win, and use the `.resolver.json` extension. [Resolver Module 2025.10](https://www.designtokens.org/TR/2025.10/resolver/)
 - **Generate outputs for another platform.** Style Dictionary’s examples show token inputs and build configuration. [Basic GitHub example](https://github.com/style-dictionary/style-dictionary/tree/main/examples/basic) · [Getting started](https://styledictionary.com/getting-started/installation/)
 
 ## Licence

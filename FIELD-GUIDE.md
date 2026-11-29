@@ -36,10 +36,11 @@ A brand expresses identity. A theme adapts that identity to a context such as li
 
 ## Grow past two themes
 
-This starter selects each theme's files by hand. When brand, theme, density or channel combine, describe the combinations in a resolver file (see the [Resolver Module](https://www.designtokens.org/TR/2025.10/resolver/)) and let the build produce each one.
+This starter selects each theme's files by hand. When brand, theme, density or channel combine, describe the combinations in a resolver file, named `*.resolver.json` (see the [Resolver Module](https://www.designtokens.org/TR/2025.10/resolver/)), and let the build produce each one.
 
 - A theme can't see which brand is active, but a role's value depends on both. Give each brand file its value for every role in both themes, under the same names, and let the theme file pick a side.
 - Make the build refuse a combination the kit doesn't ship. If one brand has no dark theme, the build should say so rather than produce one.
+- Keep anything the format has no type for, such as springs or pattern recipes, under `$extensions`, with a reverse-domain key such as `com.example.spring` so it can't clash with another tool's data (Format Module 5.2.3).
 - The token format has no colour arithmetic. Type only the source colours by hand. Generate ramps and hover or pressed shades with a script, and record the rule each generated value came from. Mark generated files so nobody edits them by hand. [Colour palettes](COLOUR.md) walks through the method.
 
 ## Test against a larger kit
