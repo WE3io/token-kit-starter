@@ -113,7 +113,10 @@ async function open(page, url, { width, theme, media = [], mobile = width < 600 
     features: [{ name: 'prefers-color-scheme', value: theme }, ...media]
   });
   const loaded = page.once('Page.loadEventFired');
-  await page.send('Page.navigate', { url });
+  const navigation = await page.send('Page.navigate', { url });
+  if (navigation.errorText) throw new Error('Could not open page: ' + navigation.errorText);
+  // Hash routes stay in the document. Reload so each proof starts in the same state.
+  if (!navigation.loaderId) await page.send('Page.reload');
   await loaded;
   await evaluate(page, `document.documentElement.setAttribute(${JSON.stringify(themeAttribute)}, ${JSON.stringify(theme)});
     document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))`);
@@ -202,7 +205,10 @@ const results = [];
 try {
   for (const input of pages) {
     const url = /^https?:/.test(input) ? input : pathToFileURL(resolve(input)).href;
-    const name = basename(input).replace(/\.html?$/, '') || 'page';
+    const location = new URL(url);
+    const slug = [basename(location.pathname), location.hash.slice(1)].filter(Boolean).join('-')
+      .replace(/[^a-z0-9_-]+/gi, '-').slice(0, 80) || 'page';
+    const name = (results.length + 1) + '-' + slug;
     const result = { input, name, shots: [], axe: {}, keyboard: [], reflow: null, textSpacing: [], targets: [] };
     for (const theme of ['light', 'dark']) {
       for (const [label, width] of Object.entries(widths)) {

@@ -1,4 +1,5 @@
 const toolkitStops = {
+  "craft": [["Annotate your board", "For each of 8–15 references record the detail to carry forward, its source and what to leave behind."], ["Find the edges", "Name three to five tensions. Add anti-references and say where each crosses the line."], ["Choose one move", "Compare three directions on the same surface. Use the taste rubric and record the one human choice that gives the page its character."]],
   "purpose": [["Frame the need", "Describe one moment when your work mattered. Which part of that moment would you still care about if your service changed?"], ["Reframe it", "Turn that need into an open design question you could explore."]],
   "mission": [["Name today’s work", "Underline a verb your team could demonstrate this week."], ["Check its meaning", "Read your sentence to someone and ask what they think you deliver."]],
   "vision": [["Picture the future", "Write the change a customer might experience if your work succeeds."], ["Draw the moment", "Sketch a before-and-after scene with the same person."]],
@@ -50,8 +51,6 @@ function toolkitFor(topic) {
     stop.append(el('b',action),el('p',instruction));
     list.append(stop);
   }
-  const sources = el('a','References for ' + topic.name.toLowerCase() + ' →');
-  sources.href = '#references/' + topic.id;
   shelf.append(list);
   const related = {
     typography:[['product/science','Proof specialist type']],
@@ -69,6 +68,6 @@ function toolkitFor(topic) {
     }
     shelf.append(links);
   }
-  shelf.append(sources);
+
   return shelf;
 }

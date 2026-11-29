@@ -26,6 +26,7 @@ const lessons = {
   onramp: ['sequence','Hesitation','Will anyone know how to fix my lamp?','First action','Ask about an item','What follows','A volunteer replies with the tools and session to try.','Read the action aloud. Does it predict what the visitor gets?'],
   voice: ['contrast','First draft','Your submission has been processed.','In our voice','We saved you a seat. Bring the lamp on Saturday.','Keep the fact the same and change how it sounds.'],
   vocabulary: ['contrast','Team shorthand','Intake triage','Visitor wording','Tell us what broke','Use the chosen words on a real sign or form.'],
+  craft: ['contrast','Reference detail','A repair manual gives the hands and the tool a whole page. Borrow the scale of the gesture.','Boundary','Keep the drawing precise and the invitation warm. A fault diagram on the welcome page would make a beginner feel examined.','Can another person make a new page from your directions and explain one choice they rejected?'],
   logos: ['mark','At normal zoom, look at the tab first. Which detail survives at 16 pixels? Check the edges of the header logo against both backgrounds.'],
   colour: ['palette','Try the three colours together on one surface. Name a separate text or action role when legibility or interaction calls for it.'],
   fonts: ['faces','Try one family in all three jobs first. Add a second family only when it solves a visible problem.'],

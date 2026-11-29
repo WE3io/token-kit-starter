@@ -160,6 +160,14 @@
         "sans-serif"
       ]
     },
+    "body": {
+      "$type": "fontFamily",
+      "$value": ["system-ui", "sans-serif"]
+    },
+    "editorial": {
+      "$type": "fontFamily",
+      "$value": ["Georgia", "serif"]
+    },
     "typewriter": {
       "$type": "fontFamily",
       "$value": [

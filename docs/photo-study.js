@@ -77,7 +77,7 @@ const samplePhoto = {
   alt:'Hands draw a needle and thread through pale fabric, with sewing tools spread across the table.'
 };
 
-function photoDirection(editButton) {
+function photoDirection() {
   const section = el('section','','photo-direction');
   section.append(el('h4','One repair, three possible briefs'));
   const spread = el('div','','direction-spread');
@@ -103,7 +103,7 @@ function photoDirection(editButton) {
   const prompt = el('p');
   const values = el('a','Values'); values.href = '#direction/values';
   prompt.append('Pick a principle from ',values,' and write the brief for your next shoot. What should the viewer be able to see for themselves?');
-  section.append(spread,alternatives,prompt,editButton);
+  section.append(spread,alternatives,prompt);
   return section;
 }
 

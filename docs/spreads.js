@@ -1,0 +1,173 @@
+// A spread presents recorded decisions. Teaching examples and controls live below it.
+function brandSpread(topic,page) {
+  const filled = has(page);
+  const spread = el('section','','brand-spread');
+  spread.dataset.state = filled ? 'filled' : 'sketch';
+  spread.dataset.subject = topic.id;
+  const fonts = pageFor({id:'fonts'}) || {};
+  const primary = colourStudy.hex(pageFor({id:'colour'})?.roles?.primary);
+  if (filled && primary) spread.style.setProperty('--brand-accent',primary);
+  const label = el('small',filled ? topic.name : 'Sketch · '+topic.name);
+  const feature = el('div','','spread-feature');
+  const title = el('p',filled ? page.title || (page.websiteComposition && pageFor({id:'mission'})?.title) || topic.name : topic.label,'spread-title');
+  if (filled) applyBookFace(title,'display',fonts);
+  feature.append(title); spread.append(label,feature);
+
+  function image(src,alt,cls) {
+    if (!safeImage(src)) return;
+    const picture = el('img','',cls); picture.src = src; picture.alt = alt || ''; feature.append(picture);
+  }
+  if (!filled) {
+    const sample = el('div','','sketch-sample');
+    sample.setAttribute('aria-hidden','true');
+    if (['fonts','typography','vocabulary','voice','science'].includes(topic.id)) sample.textContent = 'Aa';
+    else if (['logos','illustration','photography','craft','icons'].includes(topic.id)) sample.classList.add('sketch-frame');
+    else if (['colour','graphics','layout','evidence'].includes(topic.id)) sample.classList.add('sketch-strip');
+    else sample.classList.add('sketch-lines');
+    feature.append(sample); spread.append(el('p',topic.purpose,'spread-reading')); return spread;
+  }
+  if (topic.id === 'logos' && safeImage(page.image)) {
+    const marks = el('div','','spread-marks');
+    for (const ground of ['Light','Dark']) {
+      const panel = el('figure'); panel.dataset.paper = ground;
+      const mark = el('img'); mark.src = page.image; mark.alt = page.title || 'Brand mark';
+      panel.append(mark,el('figcaption',ground+' ground')); marks.append(panel);
+    }
+    feature.append(marks);
+  } else image(page.image,page.illustrationAlt || page.photoStudy?.alt || page.title,'spread-image');
+  image(page.favicon,'Small mark','spread-favicon');
+  if (page.iconSet?.length) {
+    const icons = el('div','','spread-icons');
+    for (const item of page.iconSet.filter(item=>safeImage(item.src))) {
+      const fig = el('figure'), img = el('img'); img.src = item.src; img.alt = '';
+      fig.append(img,el('figcaption',item.label || item.name)); icons.append(fig);
+    }
+    feature.append(icons);
+  }
+  if (topic.kind === 'palette') {
+    const colours = el('div','','spread-palette');
+    const roles = Object.entries(page.roles || {}).map(([name,hex])=>({name,hex}));
+    for (const {name,hex} of [...roles,...swatches(page.notes || '')]) {
+      if (!colourStudy.hex(hex)) continue;
+      const item = el('div'), chip = el('i'); chip.style.backgroundColor = hex;
+      item.append(chip,el('b',name),el('small',hex)); colours.append(item);
+    }
+    if (colours.children.length) feature.append(colours);
+  }
+  if (topic.kind === 'font') {
+    for (const [key,label] of typeRoles) {
+      if (!page.roles?.[key] && !(key === 'display' && page.font)) continue;
+      const sample = el('p',page.roles?.[key] || page.title || 'Aa','spread-font');
+      applyBookFace(sample,key,page); feature.append(el('small',label),sample);
+    }
+  }
+  const notes = el('div','','spread-reading');
+  if (page.notes) notes.append(el('p',page.notes));
+  if (page.photoRationale) notes.append(el('p',page.photoRationale));
+  if (topic.id === 'website' && page.websiteComposition) {
+    const headline = pageFor({id:'mission'})?.title, invitation = pageFor({id:'onramp'})?.title;
+    image(pageFor({id:'logos'})?.image,'Brand mark','spread-favicon');
+    if (headline && title.textContent !== headline) feature.append(el('p',headline,'spread-font'));
+    if (invitation) feature.append(el('strong',invitation,'spread-invitation'));
+  }
+  const facts = el('dl','','spread-facts');
+  function fact(name,value) {
+    if (value === undefined || value === null || value === '') return;
+    const part = el('div'); part.append(el('dt',name),el('dd',String(value))); facts.append(part);
+  }
+  if (page.craft) {
+    fact('Annotated references',page.craft.board); fact('Tensions',page.craft.tensions); fact('Anti-references',page.craft.limits);
+  }
+  const type = page.typeStudy;
+  if (type) {
+    if (type.headline) {
+      const headline = el('strong',type.headline,'spread-font'); applyBookFace(headline,'display',fonts); feature.append(headline);
+    }
+    if (type.copy) {
+      const copy = el('p',type.copy); applyBookFace(copy,'body',fonts); notes.append(copy);
+    }
+    fact('Scale',type.scale); fact('Line length',type.measure && type.measure+' characters');
+  }
+  const layout = page.layoutStudy;
+  if (layout) {
+    const grid = el('div','','spread-grid'); grid.dataset.pattern = layout.pattern;
+    for (const panel of layout.panels || []) {
+      if (!panel.title && !panel.copy) continue;
+      const block = el('div'); block.append(el('strong',panel.title),el('p',panel.copy)); grid.append(block);
+    }
+    if (grid.children.length) feature.append(grid);
+    fact('Grid',layout.frame); fact('Composition',layout.pattern); fact('Density',layout.density);
+  }
+  const motion = page.motionStudy;
+  if (motion) { fact('Cue',motion.scene); fact('Pace',motion.pace); fact('Easing',motion.ease); fact('Result',motion.wording?.[motion.scene]); }
+  const photo = page.photoStudy;
+  if (photo) { fact('Treatment',photo.treatment); fact('Headline',photo.headline); fact('Credit',photo.credit); fact('Source',photo.source); fact('Usage',photo.rights); }
+  const graphic = page.graphicStudy;
+  if (graphic) {
+    if (['dot','stitch','arc','own'].includes(graphic.motif) && (graphic.motif !== 'own' || safeImage(page.image))) {
+      const ticket = el('div','','graphic-ticket'); ticket.dataset.ground = graphic.ground; ticket.dataset.crop = 'band';
+      if (primary) ticket.style.setProperty('--graphic-accent',primary);
+      const strip = el('div','','graphic-strip'), tiles = el('div','','graphic-tiles');
+      strip.setAttribute('aria-hidden','true');
+      if (safeImage(page.image)) tiles.style.setProperty('--graphic-image','url("'+page.image+'")');
+      graphicPattern(tiles,graphic.motif,graphic.seed); strip.append(tiles); ticket.append(strip); feature.append(ticket);
+    }
+    fact('Motif',graphic.motif); fact('Placement',graphic.crop); fact('Pattern seed',graphic.seed); fact('Heading',graphic.headline); }
+  const product = page.productStudy;
+  if (product) {
+    const fields = {action:'Action',job:'Use',reason:'Unavailable when',density:'Spacing',label:'Field',error:'Correction',success:'Confirmation',question:'Question',unit:'Unit',summary:'Takeaway',rows:'Counts',seriesLight:'Light chart ink',seriesDark:'Dark chart ink',paper:'Paper',language:'Language',passage:'Passage',task:'Task',tester:'Reviewer',date:'Date'};
+    for (const [key,name] of Object.entries(fields)) fact(name,product[key]);
+    for (const [key,name] of [['automatic','Automated scan'],['emulated','Emulation'],['keyboard','Keyboard'],['reader','Screen reader'],['people','Participant session']]) {
+      if (product[key]) fact(name,[product[key],product[key+'Notes']].filter(Boolean).join(' · '));
+    }
+  }
+  if (facts.children.length) notes.append(facts);
+  if (notes.children.length) spread.append(notes);
+  return spread;
+}
+
+function topicGuidance(topic,page) {
+  const entries = referenceGroups.flatMap(group=>group.entries).filter(entry=>entry.topics.includes(topic.id));
+  const guides = entries.filter(e=>/github\.com\/WE3io\/token-kit-starter\/blob\/main\/[^#]+\.md$/i.test(e.url));
+  const primaryFiles = {fonts:'FONTS',logos:'LOGOS',colour:'COLOUR',typography:'TYPOGRAPHY',icons:'ICONS',motion:'MOTION',graphics:'GRAPHICS',science:'TYPOGRAPHY',evidence:'DATA',accessibility:'ACCESSIBILITY',craft:'CRAFT',photography:'PHOTOGRAPHY',illustration:'ILLUSTRATION',layout:'LAYOUT',website:'CHANNELS',onramp:'BRAND-GUIDE',values:'BRAND-GUIDE',components:'COMPONENTS',interaction:'COMPONENTS'};
+  const specialist = topic.id === 'science' && entries.find(e=>e.url.endsWith('TYPOGRAPHY.md#specialist-content'));
+  const primary = specialist || guides.find(e=>e.url.endsWith('/'+primaryFiles[topic.id]+'.md')) || guides[0];
+  const prompt = el('details','','book-drawer'); prompt.classList.add('conversation');
+  prompt.append(el('summary','Discuss '+topic.name.toLowerCase()+' with your LLM'));
+  const mission = pageFor({id:'mission'})?.title, audience = pageFor({id:'audiences'})?.title;
+  const content = [
+    'Help me decide '+topic.name.toLowerCase()+' for '+(brand.name === 'My brand' ? 'my project' : brand.name)+'.',
+    mission && 'Our stated mission: '+mission, audience && 'Our stated audience: '+audience,
+    has(page) && 'I have already started this page. Ask which parts I have chosen and which are experiments.',
+    page.title && 'Current entry: '+page.title,
+    page.notes && 'Notes from this page: '+page.notes,
+    Object.keys(page.roles || {}).length && 'Recorded roles: '+Object.entries(page.roles).map(([key,value])=>key+' = '+value).join(', '),
+    primary && 'Read this guide if you can access it, or ask me to share it: '+primary.url,
+    topic.start,
+    'Ask one question at a time. Use a real audience situation to test the answer. Identify anything we are assuming. Discuss alternatives, then wait for my choice.',
+    'Return wording I can place in my book, the reason for the decision, and one real surface where we can test it. If a design value will recur, propose its role, theme and consuming element. Identify what belongs in copy or an asset file.'
+  ].filter(Boolean).join('\n\n');
+  const box = el('textarea'); box.value = content; box.readOnly = true; box.rows = 7; box.setAttribute('aria-label','Conversation starter for '+topic.name);
+  const copy = el('button','Copy conversation starter'), receipt = el('span'); receipt.setAttribute('role','status');
+  copy.onclick = async () => {
+    try {await navigator.clipboard.writeText(content); receipt.textContent = 'Copied.';}
+    catch {box.focus(); box.select(); receipt.textContent = 'Prompt selected. Use your device’s copy command.';}
+  };
+  const actions = el('div','','colour-controls'); actions.append(copy,receipt);
+  prompt.append(box,actions);
+
+  const sources = el('details','','book-drawer topic-sources'); sources.append(el('summary','Guides and references'));
+  if (primary) {
+    const link = el('a','Read '+primary.url.split('/').pop()); link.href = primary.url; sources.append(link);
+  }
+  const list = el('ul');
+  for (const entry of entries) {
+    if (entry === primary) continue;
+    const li = el('li'), a = el('a',entry.title); a.href = entry.url;
+    li.append(a,el('small',entry.note)); list.append(li);
+  }
+  const index = el('a','Browse the full reference index'); index.href = '#references';
+  const filtered = el('a','References for '+topic.name.toLowerCase()); filtered.href = '#references/'+topic.id;
+  const links = el('div','','product-links'); links.append(filtered,index);
+  sources.append(list,links); return {prompt,sources};
+}

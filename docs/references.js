@@ -1,5 +1,15 @@
 // Topic IDs match manual.js. Each source has one home here.
 const referenceGroups = [
+  { name: "Building and reviewing your kit", entries: [
+    { publisher:"Starter field guide", title:"Brand guide worksheet", url:"https://github.com/WE3io/token-kit-starter/blob/main/BRAND-GUIDE.md", topics:["purpose","mission","vision","values","about","audiences","value","positioning","onramp"], note:"Turn a customer conversation into a decision you can show on a page." },
+    { publisher:"Starter field guide", title:"Craft, taste and inspiration", url:"https://github.com/WE3io/token-kit-starter/blob/main/CRAFT.md", topics:["craft","values","photography","illustration"], note:"Annotate a reference, set tensions and choose a distinctive move." },
+    { publisher:"Starter field guide", title:"Writing", url:"https://github.com/WE3io/token-kit-starter/blob/main/WRITING.md", topics:["voice","vocabulary","onramp","interaction"], note:"Set a voice that works for invitations, errors and confirmations." },
+    { publisher:"Starter field guide", title:"Applying the identity across channels", url:"https://github.com/WE3io/token-kit-starter/blob/main/CHANNELS.md", topics:["website","business-cards","profiles","contact","signatures","decks","letterhead","social","posters","stickers","hoodie","bottle","journals"], note:"Keep the identity recognisable in the constraints of each medium." },
+    { publisher:"Starter field guide", title:"Performance", url:"https://github.com/WE3io/token-kit-starter/blob/main/PERFORMANCE.md", topics:["website","fonts","photography","motion"], note:"Set a budget for the assets and interactions the visitor receives." },
+    { publisher:"Starter evaluation", title:"Taste rubric", url:"https://github.com/WE3io/token-kit-starter/blob/main/evals/taste-rubric.md", topics:["craft","website","layout"], note:"Review fit, hierarchy and finish against a brief." },
+    { publisher:"Starter evaluation", title:"Cold-start test", url:"https://github.com/WE3io/token-kit-starter/blob/main/evals/cold-start.md", topics:["components","website"], note:"Test whether a fresh builder can produce a surface from the kit alone." },
+    { publisher:"Starter toolkit", title:"Tools for checking what you build", url:"https://github.com/WE3io/token-kit-starter#tools-for-checking-what-you-build", topics:["components","accessibility","evidence","icons","website","colour"], note:"Locate the checks for tokens, palettes, assets, links and rendered pages." }
+  ] },
   { name: "Brand strategy and writing", entries: [
     { publisher: "Map & Fire", title: "Brand Guide (2022)",
       url: "https://mapandfire.com/wp-content/uploads/2016/08/map-and-fire-brand-guide-2022.pdf",

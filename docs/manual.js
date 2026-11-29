@@ -119,6 +119,14 @@ const chapters = [
     "art": "colour",
     "topics": [
       {
+        "id": "craft",
+        "name": "Mood & craft",
+        "purpose": "Give the next designer an eye for what belongs. Which quality in a reference would you keep, and where would you draw the line?",
+        "start": "Collect 8–15 references and annotate the detail you would borrow from each. Name three to five tensions, one bold move and the examples that show where the direction goes too far.",
+        "label": "The one bold move",
+        "detail": "Why this move fits the brand"
+      },
+      {
         "id": "logos",
         "name": "Logos & marks",
         "purpose": "Can you recognise your brand in a browser tab? Compare the same artwork in a page header and a 16-pixel favicon on two backgrounds.",

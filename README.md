@@ -8,6 +8,8 @@ Give recurring design decisions a name and keep their values in one place. A but
 
 **Download book** saves your local answers and attachments as `content.js` for your clone. One brand works immediately; a family can share selected pages. [Editing and sharing a book](docs/README.md) · [Sketchbook design tokens](tokens/sketchbook.tokens.json) · [Brand guide worksheet](BRAND-GUIDE.md).
 
+**Starting with a blank page?** Open Purpose and choose **Discuss purpose with your LLM**. Paste the prompt into your preferred chat and bring back one sentence you would actually use. Each topic leads with the page you are making. Its tools, worked example and sources open underneath. **Read brand book** gathers the included entries from this browser or clone into a reading edition. [Review the whole system with an LLM](REVIEW-PROMPT.md)
+
 ## Try it in five minutes
 
 1. Download this repository from **Code → Download ZIP** and extract it, or clone it. Open `example/index.html` in your browser. The example works offline with the included stylesheet.

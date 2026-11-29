@@ -22,17 +22,19 @@
   <script defer src="type-study.js"></script>
   <script defer src="product-studies.js"></script>
   <script defer src="plates.js"></script>
+  <script defer src="spreads.js"></script>
   <script defer src="book.js"></script>
 </head>
 <body>
   <header class="mast"><div class="wrap bar">
     <a class="wordmark" href="#top"><span class="brandmark" aria-hidden="true">▧</span> <span id="book-name">Brand sketchbook</span></a>
-    <a href="https://github.com/WE3io/token-kit-starter">Repository ↗</a>
+    <nav aria-label="Book navigation"><a id="read-link" href="#book">Read brand book</a> <a href="https://github.com/WE3io/token-kit-starter">Repository ↗</a></nav>
   </div></header>
   <main id="top" class="wrap">
     <div class="hero">
       <div><h1>Brand<br><em>sketchbook.</em></h1>
-        <p>Start with a decision you can make today. Each sketch explains what belongs there, why it matters and how to make it yours.</p>
+        <p>Start with one conversation about who you serve. Each decision fills a page of your brand book and gives the next person something to build with.</p>
+        <a class="start-conversation" href="#direction/purpose">Start with your purpose →</a>
       </div>
       <div class="illustration" aria-hidden="true"><div class="print-disc"></div><div class="notebook"><i></i><i></i><i></i></div><div class="pencil"></div></div>
     </div>
@@ -40,6 +42,7 @@
     <div class="section-head"><h2>Contents</h2><span id="count" class="status"></span></div>
     <div id="panels" class="panels"></div>
     <p id="contents-references"><a href="#references">References →</a></p>
+    <article id="reader" hidden></article>
     <section id="spread" hidden aria-labelledby="chapter-title">
       <a href="#" id="back">← Contents</a>
       <h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-brief"></p>
@@ -67,6 +70,14 @@
       <p id="method"></p>
       <div id="role-fields"></div>
       <label for="headline" id="headline-label"></label><input id="headline" maxlength="240">
+      <div id="craft-fields" hidden>
+        <label for="craft-board">References and the detail to borrow</label>
+        <textarea id="craft-board" rows="4" maxlength="5000" placeholder="Start with one source and your reason. Grow the board to 8–15."></textarea>
+        <label for="craft-tensions">Three to five tensions</label>
+        <textarea id="craft-tensions" rows="3" maxlength="2000" placeholder="Which quality are you leaning towards? Where would it go too far?"></textarea>
+        <label for="craft-limits">Anti-references</label>
+        <textarea id="craft-limits" rows="2" maxlength="2000" placeholder="Name a direction you rejected and why."></textarea>
+      </div>
       <div id="photo-reason-field" hidden>
         <label for="photo-reason">Why does this style fit your brand?</label>
         <textarea id="photo-reason" rows="3" maxlength="1500" placeholder="Which principle matters here? Who should see it, and what detail will help them believe it?"></textarea>
@@ -85,6 +96,7 @@
         <p id="favicon-hint">The tab uses your header logo until you add a separate symbol. Same formats and size limit as the header.</p>
         <label><input id="remove-favicon" type="checkbox"> Remove separate favicon</label>
       </div></div>
+      <label class="reader-choice"><input id="show-in-book" type="checkbox"> Include this page in the reading edition</label>
       <div class="actions"><button type="submit">Save to book</button><button id="cancel" type="button">Cancel</button></div>
       <button id="clear" class="quiet" type="button">Return to sketch</button>
     </form>

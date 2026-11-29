@@ -14,6 +14,8 @@
   --sketch-palette-rose: #f398ba;
   --sketch-stroke: 2px;
   --sketch-display: 'Archivo Black', Impact, 'DejaVu Sans', sans-serif;
+  --sketch-body: system-ui, sans-serif;
+  --sketch-editorial: Georgia, serif;
   --sketch-typewriter: 'Courier Prime', 'Courier New', monospace;
   --sketch-dot-matrix-paper-pitch: 8px;
   --sketch-dot-matrix-panel-pitch: 5px;

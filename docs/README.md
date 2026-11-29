@@ -4,6 +4,12 @@ Open `index.html` to use the book offline. Choose a chapter and a page. Each pag
 
 **Try the distinction between mission and vision.** A fictional neighbourhood repair café might write “We run Saturday workshops where neighbours learn to fix household objects” as its mission. Its vision might be “Everyone on our street can find the help they need to repair something they love.” The first statement can be checked against this week’s calendar. The second helps someone choose what to work toward. These are examples, so the clone opens with both pages empty.
 
+## Reading and making
+
+Open a topic to see its brand-book spread. A blank topic shows a dot-matrix sketch and the decision it asks for. A saved topic shows the owner’s words, artwork or recorded choices. **Discuss … with your LLM** gives a copyable question with the relevant guide and available context. **Try the tools and worked example** opens the existing proof. **Guides and references** draws that topic’s sources from the same catalogue as the index.
+
+**Read brand book** gathers filled topics in chapter order. In the page editor, clear **Include this page in the reading edition** to keep an experiment in the sketchbook. Print the reading edition from the browser. To share your decisions with another person, export the book into your own clone. A link to the public reader opens the recipient’s own book.
+
 ## Move your work into a clone
 
 - Edits stay in this browser on this site. **Download book** saves the current books as `content.js`. Put that file beside `index.html` in your clone and commit it when you are ready to share its contents. A later edit in the browser is local until you export it again.
@@ -48,3 +54,5 @@ Add a source once in [references.js](references.js), under the subject where rea
 ## Product exercise verification
 
 The 29 November 2026 browser check covered the five Product system lesson panels. Chrome automation exercised save, reload, export, form recovery and navigation from Visual identity. An axe-core 4.10.3 scan using WCAG A/AA rule tags through 2.2 reported zero violations in the five panels, including a separate dark chart check. The panels fitted a 320 CSS-pixel viewport with forced colours and reduced motion emulated. Human keyboard, screen-reader and participant reviews remain open.
+
+On Website, **Compose from my brand pages** uses your mission, first invitation, mark, display type and primary colour when available. Changes to those source pages flow into the composition. The reading-edition switch controls a section’s own spread. A decision deliberately reused on another included spread still appears there.
