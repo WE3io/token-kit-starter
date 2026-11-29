@@ -122,6 +122,23 @@ Three gaps in the format to plan for:
 - **Balance headings:** [`text-wrap: balance`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap) evens out lines in short blocks (six lines or fewer in Chromium). `pretty` improves paragraphs where it's supported.
 - **Prepare the web fonts** as [FONTS.md](FONTS.md) describes, and keep each role to the weights it uses.
 
+## Specialist content
+
+Technical and multilingual pages need characters and layouts that the brand fonts may not cover. We rendered maths, chemistry, units, code and five scripts together in Chrome.
+
+- **Maths:** use [MathML](https://developer.mozilla.org/en-US/docs/Web/MathML), in every current browser since January 2023. It's real, accessible text that screen readers can speak. Set `math { font-family: math; }`, and load an open maths font such as [STIX Two Math](https://github.com/stipub/stixfonts) or [Noto Sans Math](https://github.com/notofonts/math) (both OFL), so formulas match on every system. To author in LaTeX, [KaTeX](https://katex.org/) (MIT) and [MathJax](https://www.mathjax.org/) (Apache 2.0) convert it.
+- **Chemistry:** simple formulas work with `<sub>` and `<sup>` (H<sub>2</sub>O). But a subscript followed by a superscript sits side by side rather than stacked, so the charge on SO<sub>4</sub><sup>2−</sup> lands beside the 4. For stacked charges and reactions, use MathML or the mhchem extension for KaTeX and MathJax.
+- **Numbers and units:**
+  - Put a non-breaking space between a number and its unit (`3.4&nbsp;km/h`).
+  - Use a true minus sign (−), not a hyphen, and an en dash for ranges (5–30 °C).
+  - Format numbers for the reader's locale with `Intl.NumberFormat`.
+  - Use tabular figures in tables.
+- **Code:** set code in the kit's monospace ([FONTS.md](FONTS.md)), and avoid programming ligatures in teaching material, where readers need to see the actual characters.
+- **Other scripts:**
+  - Mark each passage's language with `lang` so screen readers pronounce it correctly and the browser picks matching fonts, and add `dir="rtl"` for Arabic and Hebrew.
+  - Brand fonts rarely cover every script. Choose a fallback per script, for example from the Noto families, and load it with `unicode-range` so it downloads only when needed.
+  - Hyphenation (`hyphens: auto`) follows the `lang` too.
+
 ## Tools
 
 | Job | Tools |
