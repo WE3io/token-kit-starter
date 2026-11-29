@@ -30,7 +30,7 @@ const lessons = {
   colour: ['palette','Try the three colours together on one surface. Name a separate text or action role when legibility or interaction calls for it.'],
   fonts: ['faces','Try one family in all three jobs first. Add a second family only when it solves a visible problem.'],
   typography: ['hierarchy','Read the headline, paragraph and time at phone width. The order should be clear even when they share a family.'],
-  icons: ['icons','Action','Add an item','Navigation','Back to the list','Information','Session details','Hide the labels, guess the meaning, then restore them for clarity.'],
+  icons: ['icons','Cover the labels and ask someone what each icon does. Look again at 16 px. Which interior gaps disappear? At 48 px, does one symbol look heavier than its neighbours?'],
   photography: ['frame','Subject','Hands making the repair','Crop','Leave the tool and the object in the same frame.','Try the image in a narrow crop. Does it still tell the same story?'],
   motion: ['sequence','Trigger','A visitor adds an item','Change','The new item appears in the list','Reduced motion','Show the item and its confirmation immediately.','Check that someone can understand the result with movement turned off.'],
   illustration: ['frame','Line study','Draw a familiar object with one line weight.','Detail budget','Keep the silhouette legible before adding texture.','Shrink the drawing to its smallest use. Which details survive?'],
@@ -124,6 +124,9 @@ function createPlate(topic, page, colourDraft) {
     for (const [key] of paletteRoles) if (page.roles?.[key]) demo.style.setProperty('--' + key,page.roles[key]);
     demo.append(el('span','Saturday repair table'),el('span','Session A'),el('i','●'));
     plate.append(demo,el('small','In use · masthead, session band and date marker'),colourStudy.create(topic,page,colourDraft));
+  } else if (format === 'icons') {
+    caption.textContent = 'Icon contact sheet';
+    plate.append(iconStudy(topic,page));
   } else if (format === 'hierarchy') {
     caption.textContent = 'Typesetter’s proof';
     plate.append(typeStudy(topic,page));
@@ -139,11 +142,10 @@ function createPlate(topic, page, colourDraft) {
       applyBookFace(sample,key,fonts);
       line.append(meta,sample); plate.append(line);
     });
-  } else if (['contrast','statement','sequence','states','icons','layout'].includes(format)) {
+  } else if (['contrast','statement','sequence','states','layout'].includes(format)) {
     const composition = el('div','','study');
     for (let i=0;i<copy.length;i+=2) {
       const bit = el('div','','study-bit');
-      if (format === 'icons') bit.append(el('i',['+','←','ⓘ'][i/2]));
       bit.append(el('small',copy[i]),el('strong',copy[i+1])); composition.append(bit);
     }
     plate.append(composition);

@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || page.typeStudy || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -140,6 +140,7 @@ function render(colourDraft) {
   const {plate,proof} = createPlate(topic,page,colourDraft);
   const button = el('button',has(page)?'Edit your page':'Make it yours');
   if (topic.id === 'logos') button.textContent = has(page) ? 'Edit logo proof' : 'Add your logo';
+  if (topic.id === 'icons') button.textContent = 'Edit family notes';
   button.id = 'edit-' + topic.id;
   button.onclick = () => edit(topic,button.id);
   lesson.replaceChildren(heading,el('p',topic.purpose,'lesson-intro'));
@@ -258,15 +259,18 @@ function writePage(topic,page) {
   sessionEdits.set(brand.id, edits);
   try {
     localStorage.setItem(localKey(brand.id),JSON.stringify(edits));
-  } catch { $('storage').textContent = 'Changes are only in this tab. Download your book to keep them.'; }
+    return true;
+  } catch {
+    $('storage').textContent = 'Changes are only in this tab. Download your book to keep them.';
+    return false;
+  }
 }
 function save(page) {
   writePage(active,page);
   $('editor').close(); render(); $(lastTrigger)?.focus();
 }
-async function readAttachment(input, isFont) {
-  const file = input.files[0];
-  const allowed = isFont ? /\.woff2$/i.test(file.name) : input.accept.split(',').includes(file.type);
+async function readAttachment(file, isFont, accept) {
+  const allowed = isFont ? /\.woff2$/i.test(file.name) : accept.split(',').includes(file.type);
   if (!allowed || file.size > 1_000_000) throw new Error('Choose a supported file of 1 MB or less.');
   const reader = new FileReader();
   const data = await new Promise((resolve,reject) => {
@@ -291,6 +295,7 @@ $('form').onsubmit = async event => {
   }
   if (Object.keys(roles).length) page.roles = roles;
   const old = pageFor(active) || {};
+  if (active.id === 'icons' && old.iconSet?.length) page.iconSet = old.iconSet;
   if (active.id === 'typography' && old.typeStudy) page.typeStudy = old.typeStudy;
   if (old.image && !$('remove-art').checked) page.image = old.image;
   if (old.font && !$('remove-art').checked) page.font = old.font;
@@ -305,7 +310,7 @@ $('form').onsubmit = async event => {
   try {
     for (const [input,key] of uploads) {
       if (!input.files.length) continue;
-      try { page[key] = await readAttachment(input,key === 'font'); }
+      try { page[key] = await readAttachment(input.files[0],key === 'font',input.accept); }
       catch (error) {
         if (session === editSession && $('editor').open) {
           input.setCustomValidity(error.message);

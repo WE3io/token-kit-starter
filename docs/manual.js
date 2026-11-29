@@ -156,10 +156,10 @@ const chapters = [
       {
         "id": "icons",
         "name": "Icons",
-        "purpose": "Small symbols that help people recognise actions or objects.",
-        "start": "Choose one recurring action. Add its icon and write the accessible label you would use beside it.",
-        "label": "Icon or family",
-        "detail": "Meaning and label",
+        "purpose": "A good set helps someone recognise an action before they read its label. Compare a simple shape, a detailed symbol and a diagonal from the same family to see what holds them together.",
+        "start": "Add icons from one family and label each with its action. In the family notes, record the source, licence and drawing rules someone would need to add the next icon.",
+        "label": "Family and version",
+        "detail": "Source, licence, grid and drawing rules",
         "kind": "image"
       },
       {

@@ -228,6 +228,27 @@
           "unit": "px"
         }
       }
+    },
+    "iconProof": {
+      "$type": "dimension",
+      "small": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "regular": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "large": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      }
     }
   }
 }
