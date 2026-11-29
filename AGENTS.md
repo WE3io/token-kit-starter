@@ -16,7 +16,7 @@ A project's own start page carries these rules.
 
 1. **Build with the generated output, never the source.** Here that is `example/tokens.css`. The `tokens/` folder is what it's generated from.
 2. **Name a role, never a value.** Write `var(--color-action)`, `var(--space-inset)` and `var(--font-display)`. Don't type a hex code, a pixel size or a font name.
-3. **Take marks from files.** Logos, icons and font files come from the project's asset folder, with their usage terms. Never redraw or retype them.
+3. **Take marks from files.** Logos, icons and font files come from the project's asset folder, with their usage terms. Never redraw or retype them. To choose and prepare fonts, follow [FONTS.md](FONTS.md). Lead with a distinctive family rather than a default such as Inter or Roboto, and check where its licence lets the files live before you commit them.
 4. **If a role is missing, use the nearest one and say so** in your handover. A role joins the kit when the need recurs.
 5. **Check what a visitor sees.** After a token change, run `npm run check`. Then look at text, links, the primary action and keyboard focus in each supported theme.
 
