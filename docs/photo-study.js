@@ -77,6 +77,36 @@ const samplePhoto = {
   alt:'Hands draw a needle and thread through pale fabric, with sewing tools spread across the table.'
 };
 
+function photoDirection(editButton) {
+  const section = el('section','','photo-direction');
+  section.append(el('h4','One repair, three possible briefs'));
+  const spread = el('div','','direction-spread');
+  const figure = el('figure');
+  const image = el('img'); image.src = samplePhoto.file; image.alt = samplePhoto.alt;
+  image.width = 1500; image.height = 1000;
+  const credit = el('a',samplePhoto.credit + ' / Unsplash'); credit.href = samplePhoto.url;
+  const caption = el('figcaption'); caption.append(credit); figure.append(image,caption);
+  const reading = el('div','','direction-reading');
+  reading.append(el('small','Worked brief · The Mend Club'),
+    el('h5','“Put the tools in the learner’s hands.”'),
+    el('p','A first-time visitor wonders whether they could mend something themselves. Choose candid documentary photography. Stand at the table and wait for the needle to go through the cloth. Leave the tools in the frame so the viewer can follow the work.'),
+    el('p','In this photograph the hands are mid-stitch. A portrait of a finished repair would show the result, but a newcomer would have to guess how anyone got there.'));
+  spread.append(figure,reading);
+  const alternatives = el('details');
+  alternatives.append(el('summary','How would another principle change the shot?'));
+  const briefs = el('dl');
+  briefs.append(el('dt','Make everyone feel welcome · environmental portrait'),
+    el('dd','A visitor arriving alone wants to know who will greet them. Pull back to eye level, include the host and an open place at the table, and keep the room recognisable.'),
+    el('dt','Make the quality visible · studio detail'),
+    el('dd','A customer trusting you with a favourite jacket wants evidence of care. Frame the finished seam close, light it from the side and hold the stitch line in focus so they can inspect the work.'));
+  alternatives.append(briefs);
+  const prompt = el('p');
+  const values = el('a','Values'); values.href = '#direction/values';
+  prompt.append('Pick a principle from ',values,' and write the brief for your next shoot. What should the viewer be able to see for themselves?');
+  section.append(spread,alternatives,prompt,editButton);
+  return section;
+}
+
 function photoStudy(topic,page) {
   const saved = page.photoStudy || {};
   let source = safeImage(page.image) ? page.image : '';

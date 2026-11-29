@@ -31,7 +31,7 @@ const lessons = {
   fonts: ['faces','Try one family in all three jobs first. Add a second family only when it solves a visible problem.'],
   typography: ['hierarchy','Read the headline, paragraph and time at phone width. The order should be clear even when they share a family.'],
   icons: ['icons','Cover the labels and ask someone what each icon does. Look again at 16 px. Which interior gaps disappear? At 48 px, does one symbol look heavier than its neighbours?'],
-  photography: ['photo','Look at the portrait crop first. Can you tell who or what the picture is about? Read the headline over the brightest part behind it, then compare the wide crop.'],
+  photography: ['photo','Give a teammate your brief and three candidate photos. Can they choose one and point to the detail that expresses your principle? Check that the detail survives the portrait crop.'],
   motion: ['sequence','Trigger','A visitor adds an item','Change','The new item appears in the list','Reduced motion','Show the item and its confirmation immediately.','Check that someone can understand the result with movement turned off.'],
   illustration: ['frame','Line study','Draw a familiar object with one line weight.','Detail budget','Keep the silhouette legible before adding texture.','Shrink the drawing to its smallest use. Which details survive?'],
   graphics: ['frame','Pattern study','A ruled repair ticket','Where it belongs','Use texture in the margin; give instructions a quiet ground.','Place a real paragraph on the pattern and check readability.'],

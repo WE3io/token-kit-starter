@@ -13,6 +13,10 @@ The treatments and the APIs were tested on 29 November 2026.
 
 People notice real content and skip decoration. Nielsen Norman Group found that users “ignore stock photos of generic people”, while “photos of products and real people” get attention ([Photos as Web Content](https://www.nngroup.com/articles/photos-as-web-content/)). An art direction keeps every image, commissioned, chosen or generated, telling the same story.
 
+Start the brief with a brand principle and an audience question. If a repair club values learning by doing, a newcomer might ask, “Could I do that?” A documentary frame of a needle going through cloth gives them a step they can imagine taking. If the promise is precision, the same garment calls for a close, side-lit photograph of the finished seam. The subject can stay the same while the reason for taking the photograph changes.
+
+On the style card, finish this sentence in your own words: **We choose this photographic style because our audience needs to see ____ to believe ____.** Test it by handing the card and three candidate images to someone who missed the shoot. Ask which image they would publish and what visible detail earned its place.
+
 | Decide | Questions to answer |
 | --- | --- |
 | **Subject** | Real people, places and products, or concepts? Whose work and which moments? |

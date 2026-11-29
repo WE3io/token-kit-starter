@@ -336,3 +336,19 @@ span.icon-sample { background:currentColor; mask-repeat:no-repeat; mask-position
 .photo-layer[data-layer=grain]::after { background:url(photo-grain.svg) repeat; opacity:var(--sketch-photo-proof-grain-opacity); }
 .photo-example-grid:not(.show-originals) .photo-layer[data-layer=mask] img { clip-path:circle(closest-side); }
 .photo-example-grid.show-originals .photo-layer[data-layer=tilt] img + img { visibility:hidden; }
+
+.photo-direction { display:grid; gap:1rem; margin-block:1.25rem 1.75rem; }
+.photo-direction h4 { margin:0; font:800 1.55rem/1.12 var(--sketch-display); }
+.direction-spread { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; align-items:start; }
+.direction-spread figure { margin:0; }
+.direction-spread img { display:block; width:100%; height:auto; border:var(--line); }
+.direction-spread figcaption,.direction-reading small { margin-top:.25rem; font:600 .8rem/1.4 var(--mono); }
+.direction-reading h5 { margin:.35rem 0 .6rem; font:700 1.45rem/1.18 Georgia,serif; }
+.direction-reading p,.photo-direction>p { margin:0; }
+.direction-reading p + p { margin-top:.65rem; }
+.photo-direction details { padding-block:.7rem; border-block:1px solid var(--sketch-palette-grid); }
+.photo-direction summary { cursor:pointer; font-weight:bold; }
+.photo-direction dl { margin:.75rem 0 0; }
+.photo-direction dt { margin-block-start:.6rem; font-weight:bold; }
+.photo-direction dd { margin:.2rem 0 .75rem; max-width:65ch; }
+.photo-direction button { justify-self:start; border:var(--line); color:var(--sheet); background:var(--ink); font:bold .9rem var(--mono); padding:.65rem .9rem; cursor:pointer; }

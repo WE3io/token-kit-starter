@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || page.favicon || page.photoStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.image || page.font || page.favicon || page.photoStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -150,11 +150,14 @@ function render(colourDraft) {
     const art = el('img','','own-art'); art.src = page.image; art.alt = page.title || topic.name;
     lesson.append(art);
   }
-  if (has(page) && (page.title || page.notes)) {
+  if (page.title || page.notes || page.photoRationale) {
     const answer = el('div','','your-entry');
-    const cue = {mission:'Our work today', vision:'The future we want', purpose:'Why we exist'};
+    const cue = {mission:'Our work today', vision:'The future we want', purpose:'Why we exist',photography:'Your photography direction'};
     answer.append(el('small',cue[topic.id] || 'In your book'));
     if (page.title) answer.append(el('h4',page.title));
+    if (topic.id === 'photography' && page.photoRationale) {
+      answer.append(el('strong','Why this style fits'),el('p',page.photoRationale,'answer'));
+    }
     if (page.notes) answer.append(el('p',page.notes,'answer'));
     if (topic.kind === 'palette') {
       const extras = el('div','','swatches');
@@ -167,11 +170,14 @@ function render(colourDraft) {
   }
   if (brand.useShared?.includes(topic.id) && !own(edits,topic.id) && !own(brand.pages || {},topic.id))
     lesson.append(el('small','From family foundations'));
+  if (topic.id === 'photography') lesson.append(photoDirection(button));
   lesson.append(plate);
   const exercise = el('div','','exercise');
   const steps = el('div');
   steps.append(el('h4','Try it with your brand'),el('p',topic.start),el('h4','Check your work'),el('p',proof));
-  exercise.append(steps,button); lesson.append(exercise,toolkitFor(topic));
+  exercise.append(steps);
+  if (topic.id !== 'photography') exercise.append(button);
+  lesson.append(exercise,toolkitFor(topic));
   const n = chapter.topics.indexOf(topic);
   const turn = $('turn'); turn.replaceChildren();
   for (const [offset,dir] of [[-1,'← '],[1,' →']]) {
@@ -235,6 +241,8 @@ function edit(topic,trigger) {
   $('headline-label').textContent = topic.label; $('notes-label').textContent = topic.detail;
   $('headline').placeholder = topic.label; $('notes').placeholder = topic.kind === 'palette' ? 'One role and value per line, e.g. Link #215A48' : topic.detail;
   $('headline').value = page.title || ''; $('notes').value = page.notes || '';
+  $('photo-reason-field').hidden = topic.id !== 'photography';
+  $('photo-reason').value = page.photoRationale || '';
   const font = topic.kind === 'font';
   $('art-field').hidden = !font && topic.kind !== 'image';
   const logo = topic.id === 'logos';
@@ -290,6 +298,8 @@ async function readAttachment(file, isFont, accept) {
 $('form').onsubmit = async event => {
   event.preventDefault();
   const page = {title:$('headline').value.trim(), notes:$('notes').value.trim()};
+  const rationale = $('photo-reason').value.trim();
+  if (active.id === 'photography' && rationale) page.photoRationale = rationale;
   const roles = {};
   for (const [key] of roleDefinitions(active)) {
     const value = $('role-' + key).value.trim();

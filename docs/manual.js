@@ -165,9 +165,9 @@ const chapters = [
       {
         "id": "photography",
         "name": "Photography",
-        "purpose": "Choose a moment you want the reader to notice. Try the same picture on a wide banner, a square tile and a portrait cover. What survives all three crops?",
-        "start": "Write a style card another photographer could use. Name the feel in three to five words, then describe the subject, light and viewpoint to repeat. Give one example of a shot you would leave out.",
-        "label": "Three to five words for the feel",
+        "purpose": "What should someone believe about your brand after seeing three photographs with the captions covered? Choose a point of view you can repeat. Across a website, a leaflet and a campaign, that repetition teaches people what your brand pays attention to.",
+        "start": "Start with one of your brand values and a person you want to reach. Choose a photographic style, explain why it serves that person, and name one shot to commission and one to pass over.",
+        "label": "Photographic style and feel",
         "detail": "What to shoot, what to repeat and what to avoid"
       },
       {
