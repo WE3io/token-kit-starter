@@ -52,6 +52,23 @@ function toolkitFor(topic) {
   }
   const sources = el('a','References for ' + topic.name.toLowerCase() + ' →');
   sources.href = '#references/' + topic.id;
-  shelf.append(list,sources);
+  shelf.append(list);
+  const related = {
+    typography:[['product/science','Proof specialist type']],
+    colour:[['product/evidence','Test chart ink on both papers']],
+    graphics:[['product/interaction','Try keyboard feedback'],['product/evidence','Label a chart']],
+    components:[['product/interaction','Rehearse this action']],
+    interaction:[['product/accessibility','Record a review']],
+    evidence:[['visual/colour','Edit your palette']],
+    science:[['visual/fonts','Choose your font families']]
+  };
+  if (related[topic.id]) {
+    const links = el('div','','product-links');
+    for (const [route,label] of related[topic.id]) {
+      const link = el('a',label); link.href = '#' + route; links.append(link);
+    }
+    shelf.append(links);
+  }
+  shelf.append(sources);
   return shelf;
 }

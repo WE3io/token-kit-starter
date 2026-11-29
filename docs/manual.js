@@ -341,7 +341,7 @@ const chapters = [
       {
         "id": "components",
         "name": "Components & recipes",
-        "purpose": "A reusable control combines roles, layout and behaviour in one place.",
+        "purpose": "When a booking action appears twice, people should recognise what it does in both places. Give it a label, a job and a reason it might be unavailable. Try the same recipe on two backgrounds.",
         "start": "Choose a repeating control. Record the design roles it consumes and show it in a real screen.",
         "label": "Component",
         "detail": "Roles and behaviour",
@@ -350,7 +350,7 @@ const chapters = [
       {
         "id": "interaction",
         "name": "Interaction states",
-        "purpose": "A control needs to communicate what can happen and what just changed.",
+        "purpose": "What does someone need to hear after a mistake? Write a specific correction and a confirmation in your brand’s voice, then try both on the same form.",
         "start": "Walk through one control by keyboard. Describe its resting, focused, active and unavailable states.",
         "label": "Control",
         "detail": "States and feedback"
@@ -358,7 +358,7 @@ const chapters = [
       {
         "id": "evidence",
         "name": "Data & evidence",
-        "purpose": "A chart or evidence display needs an honest way to show uncertainty and missing values.",
+        "purpose": "A count of zero means someone counted. An empty entry might mean nobody did. Compare categories from a common baseline and show the reader which figures are estimates.",
         "start": "Take one real data question. Label its units and explain what an absent value means.",
         "label": "Data question",
         "detail": "Encoding, labels and limitations",
@@ -375,7 +375,7 @@ const chapters = [
       {
         "id": "accessibility",
         "name": "Accessibility",
-        "purpose": "A record of checks tells the next builder what has been verified on a real surface.",
+        "purpose": "Choose a task someone needs to finish. Record what a tool measured, what a person observed, and what still needs a session with a reader or participant.",
         "start": "Pick one task. Try it by keyboard, enlarge the text, and inspect the contrast of text and focus on their actual backgrounds.",
         "label": "Task and surface",
         "detail": "Checks, results and open issues"

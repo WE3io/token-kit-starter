@@ -86,7 +86,7 @@ const colourStudy = (() => {
     const findings = el('div','','colour-findings');
     findings.append(el('b',ratioLabel(ratio) + ' on the page'),
       el('span',(ratio>=4.5?'Pass':'Below target') + ' · regular text (4.5:1)'),
-      el('span',(ratio>=3?'Pass':'Below target') + ' · meaningful icons (3:1)'),
+      el('span',(ratio>=3?'Pass':'Below target') + ' · icons and chart marks (3:1)'),
       el('span',(ink==='#ffffff'?'White':'Black') + ' button label · ' + ratioLabel(contrast(ink,colour))));
     card.append(el('h5',name + ' page · ' + ground),sample,findings);
     return card;
@@ -189,5 +189,5 @@ const colourStudy = (() => {
     }
     return lab;
   }
-  return {create};
+  return {create,hex,contrast,ratioLabel,readableInk};
 })();

@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.graphicStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -143,6 +143,7 @@ function render(colourDraft) {
   if (topic.id === 'photography') button.textContent = 'Edit style card';
   if (topic.id === 'illustration') button.textContent = has(page) ? 'Edit illustration card' : 'Add your illustration';
   if (topic.id === 'graphics') button.textContent = 'Edit motif notes and artwork';
+  if (chapter.id === 'product') button.textContent = 'Edit page notes';
   if (topic.id === 'motion') button.textContent = 'Edit motion brief';
   if (topic.id === 'layout') button.textContent = 'Edit layout notes';
   if (topic.id === 'icons') button.textContent = 'Edit family notes';
@@ -316,6 +317,7 @@ $('form').onsubmit = async event => {
   if (Object.keys(roles).length) page.roles = roles;
   const old = pageFor(active) || {};
   if (active.id === 'icons' && old.iconSet?.length) page.iconSet = old.iconSet;
+  if (old.productStudy) page.productStudy = old.productStudy;
   if (active.id === 'graphics' && old.graphicStudy) page.graphicStudy = {...old.graphicStudy};
   if (active.id === 'motion' && old.motionStudy) page.motionStudy = old.motionStudy;
   if (active.id === 'layout' && old.layoutStudy) page.layoutStudy = old.layoutStudy;

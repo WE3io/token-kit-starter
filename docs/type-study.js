@@ -79,7 +79,12 @@ function typeStudy(topic,page) {
     $('save-type-proof').focus({preventScroll:true});
     $('save-type-proof').nextElementSibling.textContent = 'Type proof saved.';
   };
-  lab.append(controls,field('Your headline',headline),field('Your paragraph',copy),spacingLabel,proof,sizing,actions);
+  const glyphs = el('details');
+  const specimen = el('p','−5–12 °C · 3.4 km/h · H₂O · SO₄²⁻');
+  applyBookFace(specimen,'body',fonts);
+  glyphs.append(el('summary','Check symbols in the body face'),specimen,
+    el('p','Compare the minus sign, range, subscript and charge at reading size. Use Specialist content to proof a passage in its own language.'));
+  lab.append(controls,field('Your headline',headline),field('Your paragraph',copy),spacingLabel,proof,sizing,glyphs,actions);
   update();
   return lab;
 }

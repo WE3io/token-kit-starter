@@ -49,11 +49,11 @@ const lessons = {
   hoodie: ['garment','MC','Left chest','One-colour print','Check the artwork against the fabric and the smallest printable detail.'],
   bottle: ['wrap','Mend Club','Front-facing area','Wrap seam','Roll a paper proof around the object. Can you read the name in one glance?'],
   journals: ['journal','Repair notes','Object / Fault / Fix','Leave room at the binding.','Write on a sample spread to check line spacing and gutter.'],
-  components: ['web','Reserve a seat','One action, one label.','Book a place','Inspect the same action in two places. Do its role and behaviour match?'],
-  interaction: ['states','Default','Book a place','Focus','Book a place','Saved','Seat reserved ✓','Tab to the real control and verify its focus ring against the surrounding surface.'],
-  evidence: ['chart','Repairs by session','Week 1 · 3','Week 2 · 5','Can a reader recover both values without relying on bar colour?'],
-  science: ['notation','H₂O · ½ · 25 °C','A subscript, a fraction and a temperature.','Test symbols at body size.','Paste the hardest real notation in your project and inspect each character.'],
-  accessibility: ['sequence','Keyboard task','Reach the booking control','Visible cue','See which control has focus','Outcome','Reserve a seat and hear or read confirmation.','Record the device, the task and the observed result.']
+  components: ['product','Could another builder recreate the label, spacing and unavailable state from your recipe?'],
+  interaction: ['product','Submit once without an answer, recover by keyboard, then confirm. Does each message explain what to do next?'],
+  evidence: ['product','Compare zero, a missing observation and an estimate. Can a reader distinguish all three from the labels alone?'],
+  science: ['product','Check the passage at reading size with someone who uses its language or notation.'],
+  accessibility: ['product','Could someone repeat the recorded task on the same surface and locate each unresolved issue?']
 };
 
 function logoSpecimen(src, label, size) {
@@ -105,7 +105,10 @@ function createPlate(topic, page, colourDraft) {
   const proof = copy.pop();
   const caption = el('figcaption', 'Worked example · The Mend Club');
   plate.append(caption);
-  if (format === 'mark') {
+  if (format === 'product') {
+    caption.textContent = {components:'Component recipe · booking action',interaction:'Form rehearsal · validation and recovery',evidence:'Data study · counts by category',science:'Type proof · language and notation',accessibility:'Accessibility review · evidence log'}[topic.id];
+    plate.append(productStudy(topic,page));
+  } else if (format === 'mark') {
     caption.textContent = 'Size test · page header and 16 px tab icon';
     plate.append(logoProof(page));
   } else if (format === 'palette') {
@@ -167,12 +170,7 @@ function createPlate(topic, page, colourDraft) {
   } else {
     const stage = el('div','','proof-stage');
     const mock = el('div','','mock mock-' + format);
-    if (format === 'chart') {
-      mock.append(el('strong',copy[0]));
-      for (const value of copy.slice(1)) mock.append(el('span',value,'chart-bar'));
-    } else {
-      mock.append(el('strong',copy[0]),el('span',copy[1]),el('small',copy[2]));
-    }
+    mock.append(el('strong',copy[0]),el('span',copy[1]),el('small',copy[2]));
     stage.append(mock); plate.append(stage);
   }
   return {plate,proof};
