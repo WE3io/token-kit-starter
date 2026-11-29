@@ -10,12 +10,15 @@ for (const theme of ['light', 'dark']) {
 }
 
 const css = '/* Generated from tokens/. Run npm run build to refresh. */\n' + outputs.join('\n\n') + '\n';
-const path = 'example/tokens.css';
-if (check) {
-  if (await readFile(path, 'utf8') !== css) {
-    console.error('The preview stylesheet is stale. Run npm run build.');
-    process.exitCode = 1;
+const bookCss = await themeCss('light', { source: ['tokens/sketchbook.tokens.json'] });
+const files = { 'example/tokens.css': css, 'docs/tokens.css': bookCss.trim() + '\n' };
+for (const [path, content] of Object.entries(files)) {
+  if (check) {
+    if (await readFile(path, 'utf8') !== content) {
+      console.error(path + ' is stale. Run npm run build.');
+      process.exitCode = 1;
+    }
+  } else {
+    await writeFile(path, content);
   }
-} else {
-  await writeFile(path, css);
 }

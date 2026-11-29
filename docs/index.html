@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand sketchbook · Token Kit Starter</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="content.js"></script>
+  <script defer src="book.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap bar">
+    <a class="wordmark" href="#top"><span class="brandmark" aria-hidden="true">▧</span> Token Kit Studio</a>
+    <a href="https://github.com/WE3io/token-kit-starter">Repository ↗</a>
+  </div></header>
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div><h1>Brand<br><em>sketchbook.</em></h1>
+        <p>Give your brand a page of its own. Fill in a panel and bring it to life in colour.</p>
+      </div>
+      <div class="illustration" aria-hidden="true"><div class="print-disc"></div><div class="notebook"><i></i><i></i><i></i></div><div class="pencil"></div></div>
+    </div>
+    <div class="section-head"><h2>Your panels</h2><div class="status"><span id="count"></span><progress id="progress" max="6" value="0" aria-label="Panels in colour"></progress></div></div>
+    <div id="panels" class="panels"></div>
+    <noscript>Enable JavaScript to fill in your sketchbook. The repository also includes a Markdown brand guide worksheet.</noscript>
+    <footer><p id="storage" role="status">Your edits are saved in this browser.</p><button id="export" type="button">Download book ↓</button></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="form">
+      <h2 id="edit-title"></h2><p id="prompt"></p>
+      <label for="headline" id="headline-label">Title</label><input id="headline" maxlength="90" required>
+      <label for="notes" id="notes-label">Notes</label><textarea id="notes" rows="4" maxlength="800" required></textarea>
+      <label for="accent">Panel colour</label><input id="accent" type="color">
+      <div class="actions"><button type="submit">Save panel</button><button id="cancel" type="button">Cancel</button></div>
+      <button id="clear" class="quiet" type="button">Return to sketch</button>
+    </form>
+  </dialog>
+</body>
+</html>

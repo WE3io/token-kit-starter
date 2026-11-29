@@ -37,6 +37,7 @@ Keep a row when you can name a consumer. Delete empty rows. A one-page site may 
 
 | Section | When it earns a place | Fill in |
 | --- | --- | --- |
+| Positioning | A visitor has to choose you over another option | Who is choosing, the alternative they use today, your promise and evidence for it: […] |
 | Voice and writing | Several people write interface or editorial copy | A principle, a before/after line and the person who reviews it: […] |
 | Marks and imagery | Someone needs to choose a logo, photo, illustration or icon | Source asset, placement, minimum size, background, rights and text alternative: […] |
 | Type and layout | Articles, forms or tables need distinct hierarchy or density | A page specimen, type roles, grid, breakpoint and narrow-screen behaviour: […] |
@@ -45,6 +46,17 @@ Keep a row when you can name a consumer. Delete empty rows. A one-page site may 
 | Motion and data display | Animation or chart encoding carries meaning | Reduced-motion treatment, chart labels and a non-colour cue: […] |
 | Channels and deliverables | The same identity appears in email, slides, print or an app | Recipient, format, font or colour constraints and proof in that medium: […] |
 | Ownership and releases | Other people or projects depend on the kit | Authoring source, generated output, reviewer, version and adoption steps: […] |
+
+## When a section is still taking shape
+
+Keep a short entry for a question someone is actively working on. A blank section becomes easier to fill when the next contributor can see what evidence exists and what would settle the decision.
+
+| Topic and status | Starting material | Open question | What would settle it? |
+| --- | --- | --- | --- |
+| Typography · working | Field Notes uses a system font for checklist text | Can a walker read the longest instruction comfortably on a small phone? | Review the real checklist at its intended size on a phone and record the chosen size and line spacing. |
+| […] | […] | […] | […] |
+
+Useful status labels are **to define**, **visual study**, **working guidance** and **established**. A colour study can guide exploration. An established role can be used in a release. For several brands, link to the shared decision and record which product or channel needs a different answer.
 
 ## Sources behind the worksheet
 

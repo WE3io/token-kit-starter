@@ -2,6 +2,12 @@
 
 Give recurring design decisions a name and keep their values in one place. A button asks for the **action** colour. Each theme decides what that colour is. The website and its style guide read the same generated stylesheet, so you can change both with one edit.
 
+## Colour in your brand book
+
+[Open the interactive brand sketchbook](https://we3io.github.io/token-kit-starter/), or open `docs/index.html` in the downloaded repository. Pick a grayscale panel, add a real brand decision and an example, then choose its ink colour. Saved panels show your content and a text status. The count tracks which sections have content.
+
+Edits stay in your browser. **Download book** exports `content.js`. Place it at `docs/content.js` in your own checkout to supply starting content for other readers. Use a fresh browser profile to see the published starting point without your local edits. The [sketchbook tokens](tokens/sketchbook.tokens.json) control paper, ink, halftone colours, type families, outlines and the six default panel colours. Run `npm run build` after changing the tokens. The [worksheet](BRAND-GUIDE.md) has prompts for deeper decisions and optional sections.
+
 ## Try it in five minutes
 
 1. Download this repository from **Code → Download ZIP** and extract it, or clone it. Open `example/index.html` in your browser. The example works offline with the included stylesheet.

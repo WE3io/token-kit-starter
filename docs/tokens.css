@@ -1,0 +1,23 @@
+:root {
+  --sketch-palette-paper: #f5f5f2;
+  --sketch-palette-sheet: #ffffff;
+  --sketch-palette-ink: #202323;
+  --sketch-palette-graphite: #535654;
+  --sketch-palette-grid: #d8d9d4;
+  --sketch-palette-wash: #e9eae6;
+  --sketch-palette-mint: #69cdb0;
+  --sketch-palette-melon: #ff896b;
+  --sketch-palette-gold: #f7c54c;
+  --sketch-palette-sky: #87bff3;
+  --sketch-palette-lilac: #b9a7fa;
+  --sketch-palette-rose: #f398ba;
+  --sketch-stroke: 2px;
+  --sketch-display: 'Archivo Black', Impact, 'DejaVu Sans', sans-serif;
+  --sketch-typewriter: 'Courier Prime', 'Courier New', monospace;
+  --sketch-section-direction: var(--sketch-palette-mint);
+  --sketch-section-voice: var(--sketch-palette-melon);
+  --sketch-section-colour: var(--sketch-palette-gold);
+  --sketch-section-type: var(--sketch-palette-sky);
+  --sketch-section-marks: var(--sketch-palette-lilac);
+  --sketch-section-applications: var(--sketch-palette-rose);
+}

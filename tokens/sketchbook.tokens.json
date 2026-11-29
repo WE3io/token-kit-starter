@@ -1,0 +1,172 @@
+{
+  "sketch": {
+    "palette": {
+      "$type": "color",
+      "paper": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.9608,
+            0.949
+          ]
+        }
+      },
+      "sheet": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1255,
+            0.1373,
+            0.1373
+          ]
+        }
+      },
+      "graphite": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3255,
+            0.3373,
+            0.3294
+          ]
+        }
+      },
+      "grid": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8471,
+            0.851,
+            0.8314
+          ]
+        }
+      },
+      "wash": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9137,
+            0.9176,
+            0.902
+          ]
+        }
+      },
+      "mint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4118,
+            0.8039,
+            0.6902
+          ]
+        }
+      },
+      "melon": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.5373,
+            0.4196
+          ]
+        }
+      },
+      "gold": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.7725,
+            0.298
+          ]
+        }
+      },
+      "sky": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5294,
+            0.749,
+            0.9529
+          ]
+        }
+      },
+      "lilac": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7255,
+            0.6549,
+            0.9804
+          ]
+        }
+      },
+      "rose": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9529,
+            0.5961,
+            0.7294
+          ]
+        }
+      }
+    },
+    "section": {
+      "$type": "color",
+      "direction": {
+        "$value": "{sketch.palette.mint}"
+      },
+      "voice": {
+        "$value": "{sketch.palette.melon}"
+      },
+      "colour": {
+        "$value": "{sketch.palette.gold}"
+      },
+      "type": {
+        "$value": "{sketch.palette.sky}"
+      },
+      "marks": {
+        "$value": "{sketch.palette.lilac}"
+      },
+      "applications": {
+        "$value": "{sketch.palette.rose}"
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Archivo Black",
+        "Impact",
+        "DejaVu Sans",
+        "sans-serif"
+      ]
+    },
+    "typewriter": {
+      "$type": "fontFamily",
+      "$value": [
+        "Courier Prime",
+        "Courier New",
+        "monospace"
+      ]
+    }
+  }
+}
