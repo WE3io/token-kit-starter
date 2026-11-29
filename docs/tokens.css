@@ -17,10 +17,13 @@
   --sketch-dot-matrix-paper-pitch: 8px;
   --sketch-dot-matrix-panel-pitch: 5px;
   --sketch-dot-matrix-dot-radius: 0.8px;
+  --sketch-study-secondary: #919191;
   --sketch-section-direction: var(--sketch-palette-mint);
   --sketch-section-voice: var(--sketch-palette-melon);
   --sketch-section-colour: var(--sketch-palette-gold);
   --sketch-section-type: var(--sketch-palette-sky);
   --sketch-section-marks: var(--sketch-palette-lilac);
   --sketch-section-applications: var(--sketch-palette-rose);
+  --sketch-study-primary: var(--sketch-palette-ink);
+  --sketch-study-tertiary: var(--sketch-palette-grid);
 }

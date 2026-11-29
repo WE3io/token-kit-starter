@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.image || page.font)); }
+function has(page) { return !!(page && (page.title || page.notes || page.image || page.font || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -87,14 +87,20 @@ const reading = {
   direction:['Map & Fire on purpose, mission, vision and values','https://mapandfire.com/blog/how-to-make-sense-and-use-of-your-brands-core-purpose-vision-mission-and-values/'],
   position:['StoryBrand on writing from the customer’s point of view','https://storybrand.com/storybrand-your-business-field-guide/']
 };
+function progressLabel(started, total) {
+  const pages = total === 1 ? 'page' : 'pages';
+  return started === 0 ? `Unstarted · ${total} ${pages}` : `${started} of ${total} ${pages} started`;
+}
+
 function render() {
   $('book-name').textContent = brand.name === 'My brand' ? 'Brand sketchbook' : brand.name;
-  const chapter = chapters.find(item => '#' + item.id === location.hash);
+  const [chapterId, topicId] = location.hash.slice(1).split('/');
+  const chapter = chapters.find(item => item.id === chapterId);
   $('panels').hidden = Boolean(chapter);
   document.querySelector('.hero').hidden = Boolean(chapter);
   document.querySelector('.section-head').hidden = Boolean(chapter);
   $('spread').hidden = !chapter;
-  $('count').textContent = topics.filter(t => has(pageFor(t))).length + ' of ' + topics.length + ' pages started';
+  $('count').textContent = progressLabel(topics.filter(t => has(pageFor(t))).length, topics.length);
   $('panels').replaceChildren();
   for (const c of chapters) {
     const link = el('a', '', 'panel ' + c.art);
@@ -104,9 +110,10 @@ function render() {
     art.append(el('span', ({voice:'…',type:'Aa'})[c.art], 'figure'));
     const body = el('span', '', 'panel-body');
     const started = c.topics.filter(t => has(pageFor(t)));
-    const palette = swatches(pageFor({id:'colour'})?.notes);
-    if (started.length && palette.length) link.style.setProperty('--accent', palette[0].hex);
-    body.append(el('span', started.length + '/' + c.topics.length + ' started', 'panel-meta'),
+    const palettePage = pageFor({id:'colour'});
+    const primary = palettePage?.roles?.primary || swatches(palettePage?.notes)[0]?.hex;
+    if (started.length && primary) link.style.setProperty('--accent', primary);
+    body.append(el('span', progressLabel(started.length, c.topics.length), 'panel-meta'),
       el('strong',c.name),el('span',c.brief,'panel-copy'));
     link.append(art,body); $('panels').append(link);
   }
@@ -119,43 +126,104 @@ function render() {
     const a = el('a',title); a.href = href;
     $('reading').append('Further reading · ',a);
   }
-  $('topics').replaceChildren();
-  for (const topic of chapter.topics) {
-    const page = pageFor(topic) || {};
-    const card = el('article','',has(page) ? 'leaf started' : 'leaf');
-    const heading = el('h3',topic.name);
-    card.append(heading);
-    if (!has(page)) card.append(el('p',topic.purpose),el('p',topic.start,'pencil-note'));
-    else {
-      card.append(el('p',page.title || topic.label,page.title?'entry-title':'pencil-note'));
-      if (topic.kind === 'font' && (page.title || page.font)) {
-        const sample = el('p','Aa Bb 0123 · The quick brown fox','sample');
-        sample.style.fontFamily = page.title || 'serif';
-        if (/^data:font\/woff2;base64,[a-z0-9+/=]+$/i.test(page.font || '')) renderFont(sample,page.font);
-        else card.append(el('small','Specimen uses the fonts available in this browser.'));
-        card.append(sample);
+  const topic = chapter.topics.find(item => item.id === topicId) ||
+    chapter.topics.find(item => item.id === 'colour') || chapter.topics[0];
+  const route = t => '#' + chapter.id + '/' + t.id;
+  const index = $('lesson-index');
+  index.replaceChildren(el('h3','In this chapter'));
+  for (const item of chapter.topics) {
+    const link = el('a',item.name);
+    link.href = route(item);
+    if (item === topic) link.setAttribute('aria-current','page');
+    if (has(pageFor(item))) link.append(el('small',' · Started'));
+    index.append(link);
+  }
+  const page = pageFor(topic) || {};
+  const lesson = $('topics');
+  lesson.dataset.topic = topic.id;
+  const heading = el('h3',topic.name);
+  heading.tabIndex = -1;
+  const {plate,proof} = createPlate(topic,page);
+  const button = el('button',has(page)?'Edit your page':'Make it yours');
+  button.id = 'edit-' + topic.id;
+  button.onclick = () => edit(topic,button.id);
+  lesson.replaceChildren(heading,el('p',topic.purpose,'lesson-intro'));
+  if (safeImage(page.image)) {
+    const art = el('img','','own-art'); art.src = page.image; art.alt = page.title || topic.name;
+    lesson.append(art);
+  }
+  if (has(page) && (page.title || page.notes)) {
+    const answer = el('div','','your-entry');
+    const cue = {mission:'Our work today', vision:'The future we want', purpose:'Why we exist'};
+    answer.append(el('small',cue[topic.id] || 'In your book'));
+    if (page.title) answer.append(el('h4',page.title));
+    if (page.notes) answer.append(el('p',page.notes,'answer'));
+    if (topic.kind === 'palette') {
+      const extras = el('div','','swatches');
+      for (const {name,hex} of swatches(page.notes)) {
+        const chip = el('span',name || hex); chip.style.setProperty('--chip',hex); extras.append(chip);
       }
-      if (topic.kind === 'palette') {
-        const row = el('div','','swatches');
-        for (const {name,hex} of swatches(page.notes)) {
-          const chip = el('span',name || hex);
-          chip.style.setProperty('--chip',hex); row.append(chip);
-        }
-        card.append(row);
-      }
-      if (safeImage(page.image)) { const img = el('img'); img.src = page.image; img.alt = page.title || topic.name; card.append(img); }
-      card.append(el('p',page.notes || topic.detail,page.notes?'answer':'pencil-note'));
-      if (brand.useShared?.includes(topic.id) && !own(edits,topic.id) && !own(brand.pages || {},topic.id)) card.append(el('small','From family foundations'));
+      answer.append(extras);
     }
-    const button = el('button',has(page)?'Edit page':'Fill in this page');
-    button.id = 'edit-' + topic.id;
-    button.onclick = () => edit(topic,button.id);
-    card.append(button); $('topics').append(card);
+    lesson.append(answer);
+  }
+  if (brand.useShared?.includes(topic.id) && !own(edits,topic.id) && !own(brand.pages || {},topic.id))
+    lesson.append(el('small','From family foundations'));
+  lesson.append(plate);
+  const exercise = el('div','','exercise');
+  const steps = el('div');
+  steps.append(el('h4','Try it with your brand'),el('p',topic.start),el('h4','Check your work'),el('p',proof));
+  exercise.append(steps,button); lesson.append(exercise,toolkitFor(topic));
+  const n = chapter.topics.indexOf(topic);
+  const turn = $('turn'); turn.replaceChildren();
+  for (const [offset,dir] of [[-1,'← '],[1,' →']]) {
+    const next = chapter.topics[n + offset];
+    if (next) {
+      const link = el('a',offset < 0 ? dir + next.name : next.name + dir);
+      link.href = route(next); turn.append(link);
+    }
+  }
+}
+function roleDefinitions(topic) {
+  if (topic.kind === 'palette') return paletteRoles;
+  if (topic.kind === 'font') return typeRoles;
+  return [];
+}
+function editRoleFields(topic,page) {
+  const fields = $('role-fields'); fields.replaceChildren();
+  for (const [key,name,reason] of roleDefinitions(topic)) {
+    const group = el('div','','role-row');
+    const label = el('label',name);
+    const input = el('input'); input.id = 'role-' + key;
+    label.htmlFor = input.id;
+    input.value = page.roles?.[key] || '';
+    input.maxLength = 120;
+    input.placeholder = 'Family or fallback stack';
+    if (topic.kind === 'palette') {
+      input.placeholder = '#RRGGBB';
+      input.pattern = '#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})';
+      input.title = 'Use a 3- or 6-digit hex colour, or leave blank.';
+      const picker = el('input'); picker.type = 'color';
+      picker.setAttribute('aria-label','Choose ' + name.toLowerCase() + ' colour');
+      const fallback = getComputedStyle(fields).getPropertyValue('--sketch-study-' + key).trim();
+      const sync = () => {
+        let hex = input.value || fallback;
+        if (/^#[0-9a-f]{3}$/i.test(hex)) hex = '#' + [...hex.slice(1)].map(c => c+c).join('');
+        if (/^#[0-9a-f]{6}$/i.test(hex)) picker.value = hex;
+      };
+      sync(); input.oninput = sync;
+      picker.oninput = () => { input.value = picker.value; };
+      group.append(label,picker,input);
+    } else group.append(label,input);
+    const hint = el('small',reason); hint.id = input.id + '-hint';
+    input.setAttribute('aria-describedby',hint.id);
+    group.append(hint); fields.append(group);
   }
 }
 function edit(topic,trigger) {
   active = topic; lastTrigger = trigger;
   const page = pageFor(topic) || {};
+  editRoleFields(topic,page);
   $('edit-title').textContent = topic.name;
   $('prompt').textContent = topic.purpose; $('method').textContent = topic.start;
   $('headline-label').textContent = topic.label; $('notes-label').textContent = topic.detail;
@@ -163,13 +231,13 @@ function edit(topic,trigger) {
   $('headline').value = page.title || ''; $('notes').value = page.notes || '';
   const font = topic.kind === 'font';
   $('art-field').hidden = !font && topic.kind !== 'image';
-  document.querySelector('label[for=art]').textContent = font ? 'Font file (optional)' : 'Artwork or specimen';
+  document.querySelector('label[for=art]').textContent = font ? 'Display font file (optional)' : 'Artwork or specimen';
   $('art').accept = font ? '.woff2' : 'image/png,image/jpeg,image/webp';
   $('file-hint').textContent = (font ? 'WOFF2' : 'PNG, JPEG or WebP') + ', up to 1 MB. Use files you have permission to share.';
   $('art').value = ''; $('art').setCustomValidity(''); $('remove-art').checked = false;
   $('remove-art').parentElement.hidden = !page.image && !page.font;
   $('clear').hidden = !has(page);
-  $('editor').showModal(); $('headline').focus();
+  $('editor').showModal(); ($('role-fields').querySelector('input:not([type=color])') || $('headline')).focus();
 }
 function save(page) {
   edits[active.id] = page;
@@ -182,6 +250,12 @@ function save(page) {
 $('form').onsubmit = async event => {
   event.preventDefault();
   const page = {title:$('headline').value.trim(), notes:$('notes').value.trim()};
+  const roles = {};
+  for (const [key] of roleDefinitions(active)) {
+    const value = $('role-' + key).value.trim();
+    if (value) roles[key] = value;
+  }
+  if (Object.keys(roles).length) page.roles = roles;
   const old = pageFor(active) || {};
   if (old.image && !$('remove-art').checked) page.image = old.image;
   if (old.font && !$('remove-art').checked) page.font = old.font;
@@ -225,4 +299,4 @@ $('export').onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 selectBrand(brands); render();
-window.addEventListener('hashchange',()=>{render(); const title=$('chapter-title'); if (!$('spread').hidden) title.focus(); else document.getElementById('top').scrollIntoView();});
+window.addEventListener('hashchange',()=>{render(); const title=$('topics').querySelector('h3'); if (!$('spread').hidden) title?.focus(); else document.getElementById('top').scrollIntoView();});

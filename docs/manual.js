@@ -130,18 +130,18 @@ const chapters = [
       {
         "id": "colour",
         "name": "Colour palette",
-        "purpose": "Named colours carry jobs such as page background, text, link or action fill. A swatch alone cannot tell a builder which to pick.",
-        "start": "Start with one colour from your project. Give it a job and a hex value on the same line. Add another only when you know where it belongs.",
+        "purpose": "Primary, secondary and tertiary colours give an identity its range. Try them on the ticket below to see which colour leads, which supports it and where a small accent helps.",
+        "start": "Choose your primary colour and add it to the book. Look at the ticket again. Add a supporting colour or accent when you know where it belongs.",
         "label": "Palette notes",
-        "detail": "Role and hex, one per line",
+        "detail": "Additional colour roles and hex values, one per line",
         "kind": "palette"
       },
       {
         "id": "fonts",
         "name": "Font families",
-        "purpose": "An inventory of the typefaces your project can actually load. It helps the next person reproduce the intended appearance.",
-        "start": "Enter a family available to your browser or bundled in your clone. Record where its files come from, permitted uses and a fallback.",
-        "label": "Font family",
+        "purpose": "Read one invitation three ways. The headline sets the voice, the paragraph does the explaining and the small print gets someone to the right table on time.",
+        "start": "Try the same family in all three roles, then change one. Read the invitation at phone width. Record your source, fallback and the weights you need.",
+        "label": "Featured family or specimen title",
         "detail": "Source, weights and fallback",
         "kind": "font"
       },

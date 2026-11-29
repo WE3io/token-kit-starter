@@ -1,0 +1,117 @@
+// Worked examples belong to the textbook. Only deliberate edits enter a brand's export.
+const paletteRoles = [
+  ['primary','Primary','The colour people come to recognise. Try it on a large, recurring surface, such as a masthead.'],
+  ['secondary','Secondary','A supporting colour. Use it to group related information or give a quieter section its own identity.'],
+  ['tertiary','Tertiary','An optional accent for a small moment of emphasis. Try a date marker or a single illustration detail.']
+];
+const typeRoles = [
+  ['display','Display','Give a short headline a recognisable voice. Try your longest title and see where it wraps.'],
+  ['body','Body','Carry a whole paragraph comfortably. Compare several lines at reading size and check the spacing.'],
+  ['utility','Utility','Make labels, times and figures easy to scan. Compare similar characters such as 1, I and l.']
+];
+
+const lessons = {
+  purpose: ['statement','The need','Good objects get thrown away when a small repair feels out of reach.','Why we exist','Everyone deserves the confidence to mend an everyday object.','Would this purpose still hold if the workshop moved online?'],
+  mission: ['sequence','Who','Neighbours with a broken household item','What we do','Pair each visitor with a volunteer repairer','Immediate outcome','They leave knowing how to make one repair.','Underline an action you actually deliver this week.'],
+  vision: ['contrast','Today','A broken lamp goes into a cupboard.','A possible future','Every neighbourhood has a place to learn the repair.','Describe a change someone outside your organisation could see.'],
+  values: ['contrast','A choice','Fix the visitor’s radio for them to clear the queue.','Our principle in action','Put the screwdriver in their hand, even if it takes longer.','Name what you would give up to keep this principle.'],
+  about: ['statement','First introduction','The Mend Club','Origin in one detail','Our first repair table was a borrowed kitchen table. Now neighbours bring their broken objects every Saturday.','Could someone repeat the introduction after hearing it once?'],
+  audiences: ['sequence','Person','A first-time repairer','Moment','The handle comes off a favourite bag.','Need','A patient guide and a tool they can borrow.','Use one real situation; check the wording with someone who has lived it.'],
+  value: ['contrast','Promise','Leave able to make the repair yourself.','Evidence to collect','Ask a visitor to demonstrate the last step without help.','Can a reader trace your claim to evidence you actually have?'],
+  positioning: ['contrast','When a repair shop fits','I need someone to fix this for me today.','When the club fits','I have time to learn and want to fix the next one myself.','Name an occasion when the alternative is the better choice.'],
+  onramp: ['sequence','Hesitation','Will anyone know how to fix my lamp?','First action','Ask about an item','What follows','A volunteer replies with the tools and session to try.','Read the action aloud. Does it predict what the visitor gets?'],
+  voice: ['contrast','First draft','Your submission has been processed.','In our voice','We saved you a seat. Bring the lamp on Saturday.','Keep the fact the same and change how it sounds.'],
+  vocabulary: ['contrast','Team shorthand','Intake triage','Visitor wording','Tell us what broke','Use the chosen words on a real sign or form.'],
+  logos: ['mark','Clear space','Keep one mark-width between the symbol and neighbouring text.','Small-size proof','Compare a sign-sized mark with its avatar-sized version.','Check your own artwork at the smallest size where people will see it.'],
+  colour: ['palette','Try the three colours together on one surface. Name a separate text or action role when legibility or interaction calls for it.'],
+  fonts: ['faces','Try one family in all three jobs first. Add a second family only when it solves a visible problem.'],
+  typography: ['hierarchy','Read the headline, paragraph and time at phone width. The order should be clear even when they share a family.'],
+  icons: ['icons','Action','Add an item','Navigation','Back to the list','Information','Session details','Hide the labels, guess the meaning, then restore them for clarity.'],
+  photography: ['frame','Subject','Hands making the repair','Crop','Leave the tool and the object in the same frame.','Try the image in a narrow crop. Does it still tell the same story?'],
+  motion: ['sequence','Trigger','A visitor adds an item','Change','The new item appears in the list','Reduced motion','Show the item and its confirmation immediately.','Check that someone can understand the result with movement turned off.'],
+  illustration: ['frame','Line study','Draw a familiar object with one line weight.','Detail budget','Keep the silhouette legible before adding texture.','Shrink the drawing to its smallest use. Which details survive?'],
+  graphics: ['frame','Pattern study','A ruled repair ticket','Where it belongs','Use texture in the margin; give instructions a quiet ground.','Place a real paragraph on the pattern and check readability.'],
+  layout: ['layout','Page margin','Room around the composition','Gutter','Space between neighbours','Reading order','Title → instructions → booking','Narrow the page until the columns stack. Read it again.'],
+  website: ['web','Mend a favourite thing.','Bring one broken object to a Saturday repair table.','Choose a session','Can a first-time visitor find the main action without scrolling?'],
+  'business-cards': ['card','The Mend Club','Repair table · Saturdays','hello@example.org','Print at actual size and see whether the contact line is still readable.'],
+  profiles: ['avatar','MC','Round crop','Square crop','Check the mark in both masks at the smallest profile size.'],
+  contact: ['contact','Meet at the repair table','Find the next session','example.org/sessions','Scan your actual code from a printed proof. Keep a readable destination beside it.'],
+  signatures: ['mail','Rae · Repair host','The Mend Club','Next session →','Read the signature with images disabled. Can someone still reply?'],
+  decks: ['slide','Where does a repair begin?','With the object you already own.','Saturday workshop','Stand across the room and see which line you read first.'],
+  letterhead: ['letter','The Mend Club','Dear neighbour,','Saturday’s table is ready. Bring your lamp and its plug.','Print two pages. Does the second page leave enough room for the letter?'],
+  social: ['poster','Repair Saturday','Bring a broken lamp','10 AM · Community hall','Crop it to a square and check that the date and subject stay together.'],
+  posters: ['poster','Fix it together.','Saturday repair table','10 AM · Free entry','From the far side of the room, what do you read first?'],
+  stickers: ['sticker','MEND','Small-run sticker','Die-cut proof','Print one at its smallest size and check the thinnest stroke.'],
+  hoodie: ['garment','MC','Left chest','One-colour print','Check the artwork against the fabric and the smallest printable detail.'],
+  bottle: ['wrap','Mend Club','Front-facing area','Wrap seam','Roll a paper proof around the object. Can you read the name in one glance?'],
+  journals: ['journal','Repair notes','Object / Fault / Fix','Leave room at the binding.','Write on a sample spread to check line spacing and gutter.'],
+  components: ['web','Reserve a seat','One action, one label.','Book a place','Inspect the same action in two places. Do its role and behaviour match?'],
+  interaction: ['states','Default','Book a place','Focus','Book a place','Saved','Seat reserved ✓','Tab to the real control and verify its focus ring against the surrounding surface.'],
+  evidence: ['chart','Repairs by session','Week 1 · 3','Week 2 · 5','Can a reader recover both values without relying on bar colour?'],
+  science: ['notation','H₂O · ½ · 25 °C','A subscript, a fraction and a temperature.','Test symbols at body size.','Paste the hardest real notation in your project and inspect each character.'],
+  accessibility: ['sequence','Keyboard task','Reach the booking control','Visible cue','See which control has focus','Outcome','Reserve a seat and hear or read confirmation.','Record the device, the task and the observed result.']
+};
+
+function createPlate(topic, page) {
+  const [format,...copy] = lessons[topic.id];
+  const plate = el('figure','','plate plate-' + format);
+  const proof = copy.pop();
+  const caption = el('figcaption', 'Worked example · The Mend Club');
+  plate.append(caption);
+  if (format === 'palette') {
+    caption.textContent = 'Palette study · identity colours';
+    const strip = el('div','','palette-strip');
+    for (const [key,label,reason] of paletteRoles) {
+      const col = el('div','','swatch-column');
+      const ink = page.roles?.[key];
+      const face = el('div','','ink-sample ink-' + key);
+      if (ink) face.style.setProperty('--ink-fill',ink);
+      face.append(el('span',ink || 'Sketch','chip-label'));
+      col.append(face,el('h4',label),el('p',reason)); strip.append(col);
+    }
+    plate.append(strip);
+    const demo = el('div','','ticket-demo');
+    for (const [key] of paletteRoles) if (page.roles?.[key]) demo.style.setProperty('--' + key,page.roles[key]);
+    demo.append(el('span','Saturday repair table'),el('span','Session A'),el('i','●'));
+    plate.append(demo,el('small','In use · masthead, session band and date marker'));
+  } else if (format === 'faces' || format === 'hierarchy') {
+    caption.textContent = format === 'faces' ? 'Type specimen · three jobs' : 'Type hierarchy · one invitation';
+    const fonts = pageFor({id:'fonts'}) || {};
+    const samples = ['Mend a favourite thing.', 'Bring a broken household object. Work through one repair with a neighbour, then take the skill home.', 'SAT 10:30  /  TABLE 01'];
+    typeRoles.forEach(([key,label,why],i) => {
+      const line = el('div','','spec-line');
+      const meta = el('div','','spec-meta');
+      meta.append(el('b',label),el('small', format === 'faces' ? why : ['Set the first reading stop. Try a bigger size and tighter leading.','Give the eye a comfortable line length and space between lines.','Keep small labels easy to distinguish from the copy around them.'][i]));
+      const sample = el('div', samples[i], 'glyph glyph-' + key);
+      const name = fonts.roles?.[key];
+      if (name) sample.style.fontFamily = name;
+      else if (key === 'display' && fonts.title) sample.style.fontFamily = fonts.title;
+      const featured = fonts.roles?.display || fonts.title;
+      if (fonts.font && (key === 'display' || (name && name === featured))) renderFont(sample,fonts.font);
+      line.append(meta,sample); plate.append(line);
+    });
+  } else if (['contrast','statement','sequence','states','icons','layout'].includes(format)) {
+    const composition = el('div','','study');
+    for (let i=0;i<copy.length;i+=2) {
+      const bit = el('div','','study-bit');
+      if (format === 'icons') bit.append(el('i',['+','←','ⓘ'][i/2]));
+      bit.append(el('small',copy[i]),el('strong',copy[i+1])); composition.append(bit);
+    }
+    plate.append(composition);
+  } else {
+    const stage = el('div','','proof-stage');
+    const mock = el('div','','mock mock-' + format);
+    if (format === 'mark' || format === 'frame') {
+      const sketch = el('div','','sketch-object sketch-' + topic.id);
+      sketch.setAttribute('aria-hidden','true'); stage.append(sketch);
+      mock.append(el('b',copy[0]),el('p',copy[1]),el('b',copy[2]),el('p',copy[3]));
+    } else if (format === 'chart') {
+      mock.append(el('strong',copy[0]));
+      for (const value of copy.slice(1)) mock.append(el('span',value,'chart-bar'));
+    } else {
+      mock.append(el('strong',copy[0]),el('span',copy[1]),el('small',copy[2]));
+    }
+    stage.append(mock); plate.append(stage);
+  }
+  return {plate,proof};
+}

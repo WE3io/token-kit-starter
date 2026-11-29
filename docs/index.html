@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="book.css">
   <script defer src="content.js"></script>
   <script defer src="manual.js"></script>
+  <link rel="stylesheet" href="plates.css">
+  <script defer src="toolkits.js"></script>
+  <script defer src="plates.js"></script>
   <script defer src="book.js"></script>
 </head>
 <body>
@@ -28,7 +31,9 @@
     <section id="spread" hidden aria-labelledby="chapter-title">
       <a href="#" id="back">← Contents</a>
       <h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-brief"></p>
-      <p id="reading"></p><div id="topics"></div>
+      <div class="book-spread"><nav id="lesson-index" aria-label="Pages in chapter"></nav>
+        <div><article id="topics" class="lesson"></article><nav id="turn" aria-label="Adjacent pages"></nav></div>
+      </div><p id="reading"></p>
     </section>
     <noscript>Enable JavaScript to fill in your sketchbook. The repository also includes a Markdown brand guide worksheet.</noscript>
     <footer><p id="storage" role="status">Your edits are saved in this browser.</p><button id="export" type="button">Download book ↓</button></footer>
@@ -37,6 +42,7 @@
     <form id="form">
       <h2 id="edit-title"></h2><p id="prompt"></p>
       <p id="method"></p>
+      <div id="role-fields"></div>
       <label for="headline" id="headline-label"></label><input id="headline" maxlength="240">
       <label for="notes" id="notes-label"></label><textarea id="notes" rows="4" maxlength="5000"></textarea>
       <div id="art-field" hidden><label for="art">Artwork or specimen</label><input id="art" type="file" accept="image/png,image/jpeg,image/webp">

@@ -188,6 +188,25 @@
           "unit": "px"
         }
       }
+    },
+    "study": {
+      "$type": "color",
+      "primary": {
+        "$value": "{sketch.palette.ink}"
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.57,
+            0.57,
+            0.57
+          ]
+        }
+      },
+      "tertiary": {
+        "$value": "{sketch.palette.grid}"
+      }
     }
   }
 }
