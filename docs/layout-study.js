@@ -29,13 +29,32 @@ function layoutStudy(topic,page) {
   for (const [size,note] of [['small','4 columns · panels stack'],['medium','8 columns'],['wide','12 columns']])
     readout.append(el('span',note,'frame-' + size));
   const panels = el('div','','layout-panels');
-  const key = el('div','','layout-key');
-  for (const [role,label] of [['margin','Page margin'],['gutter','Gutter'],['inset','Panel inset'],['stack','Text gap']]) {
-    const item = el('span',label);
-    const line = el('i'); line.style.inlineSize = 'var(--' + role + ')'; line.setAttribute('aria-hidden','true');
-    item.prepend(line); key.append(item);
+  paper.append(readout,ruler,panels); preview.append(paper);
+
+  const inspector = el('fieldset','','layout-inspector');
+  inspector.append(el('legend','Find the space'));
+  const choices = el('div','','layout-space-choices');
+  const definition = el('p'); definition.setAttribute('role','status');
+  const spaces = [
+    ['margin','Page margin','From the edge of the page to the first panel. This space frames the whole layout.'],
+    ['gutter','Gutter','Between the first panel and the next. Watch the marked strip move below the first panel when the panels wrap.'],
+    ['inset','Panel inset','From the inside edge of the first panel to its text. This padding keeps the words clear of the border.'],
+    ['stack','Text gap','Between the first headline and its paragraph. This space keeps the two pieces of text grouped together.']
+  ];
+  function highlight(role) {
+    paper.dataset.space = role;
+    inspector.classList.toggle('is-marked',Boolean(role));
+    for (const button of choices.children) button.setAttribute('aria-pressed',String(button.value === role));
+    const selected = spaces.find(([id]) => id === role);
+    definition.textContent = selected ? selected[2] : 'Choose a term to mark its position on the proof.';
   }
-  paper.append(readout,ruler,panels,key); preview.append(paper);
+  for (const [role,label] of spaces) {
+    const button = el('button',label); button.type = 'button'; button.value = role;
+    button.onclick = () => highlight(paper.dataset.space === role ? '' : role);
+    choices.append(button);
+  }
+  inspector.append(choices,definition);
+  highlight('margin');
 
   const editor = el('details','','layout-editor'); editor.append(el('summary','Edit the three panels'));
   const examples = [
@@ -69,7 +88,7 @@ function layoutStudy(topic,page) {
   const actions = el('div','','colour-controls'); actions.append(save,status);
   function update() {
     preview.dataset.frame = frame.value; paper.dataset.density = density.value;
-    paper.dataset.pattern = pattern.value; ruler.hidden = key.hidden = !guides.checked;
+    paper.dataset.pattern = pattern.value; ruler.hidden = !guides.checked;
     status.textContent = '';
   }
   for (const control of [frame,pattern,density,guides]) control.onchange = update;
@@ -80,7 +99,7 @@ function layoutStudy(topic,page) {
     render(); $('save-layout-proof').focus({preventScroll:true});
     $('layout-status').textContent = stored ? 'Layout proof saved.' : 'Saved in this tab. Download your book to keep these changes.';
   };
-  lab.append(controls,preview,editor,actions);
+  lab.append(controls,inspector,preview,editor,actions);
   update();
   return lab;
 }
