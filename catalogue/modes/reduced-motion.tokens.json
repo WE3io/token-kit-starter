@@ -1,0 +1,37 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Reduced motion: movements finish at once. Fades may stay short.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Reduced motion",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "motion",
+          "accessibility"
+        ]
+      }
+    },
+    "quick": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    },
+    "moderate": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    },
+    "slow": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    }
+  }
+}

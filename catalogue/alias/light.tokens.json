@@ -1,0 +1,210 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Colour roles for the light theme. Name a role by its job, never its value.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Colour roles",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "colour",
+          "accessibility"
+        ]
+      }
+    },
+    "page": {
+      "$value": "{palette.neutral.100}",
+      "$description": "The page background.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 1
+        }
+      }
+    },
+    "text": {
+      "$value": "{palette.neutral.900}",
+      "$description": "Body text.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 1
+        }
+      }
+    },
+    "action": {
+      "$value": "{palette.primary.700}",
+      "$description": "The one colour that means \"do this\".",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 1
+        }
+      }
+    },
+    "onAction": {
+      "$value": "{palette.neutral.100}",
+      "$description": "Text and icons on the action colour.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 1
+        }
+      }
+    },
+    "link": {
+      "$value": "{palette.primary.700}",
+      "$description": "Links in running text.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 1
+        }
+      }
+    },
+    "focus": {
+      "$value": "{palette.secondary.600}",
+      "$description": "The focus ring.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 1
+        }
+      }
+    },
+    "surface": {
+      "$value": "{palette.neutral.100}",
+      "$description": "Cards and panels.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "surfaceRaised": {
+      "$value": "{color.surface}",
+      "$description": "Layers above the surface. In light themes a shadow does the work.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "surfaceSunken": {
+      "$value": "{palette.neutral.200}",
+      "$description": "Wells and inputs.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "border": {
+      "$value": "{palette.neutral.600}",
+      "$description": "Borders that must be seen: 3:1 on every surface.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "textMuted": {
+      "$value": "{palette.neutral.700}",
+      "$description": "Secondary text that still reads at 4.5:1.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "error": {
+      "$value": "{palette.status.error.700}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "warning": {
+      "$value": "{palette.status.warning.700}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "success": {
+      "$value": "{palette.status.success.700}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "info": {
+      "$value": "{palette.status.info.700}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "accent": {
+      "$value": "{palette.tertiary.700}",
+      "$description": "A small moment of emphasis, never an action.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "onAccent": {
+      "$value": "{palette.neutral.100}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    }
+  },
+  "data": {
+    "$type": "color",
+    "$description": "Chart colours. Validate any change with npm run palette.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Data colours",
+        "tier": "alias",
+        "scenarios": [
+          "data"
+        ],
+        "decidedBy": [
+          "evidence"
+        ]
+      }
+    },
+    "categorical": {
+      "1": {
+        "$value": "{palette.primary.600}"
+      },
+      "2": {
+        "$value": "{palette.secondary.600}"
+      },
+      "3": {
+        "$value": "{palette.tertiary.500}"
+      },
+      "4": {
+        "$value": "{palette.neutral.600}"
+      }
+    },
+    "sequential": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{palette.primary.200}",
+          "position": 0
+        },
+        {
+          "color": "{palette.primary.800}",
+          "position": 1
+        }
+      ]
+    }
+  }
+}

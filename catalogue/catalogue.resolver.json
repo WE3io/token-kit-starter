@@ -1,0 +1,139 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Kit catalogue",
+  "version": "2025.10",
+  "description": "Every piece a kit can have. A project kit is generated from the pieces its scenarios need.",
+  "sets": {
+    "base": {
+      "description": "Base values",
+      "sources": [
+        {
+          "$ref": "base/color.tokens.json"
+        },
+        {
+          "$ref": "base/type.tokens.json"
+        },
+        {
+          "$ref": "base/space.tokens.json"
+        },
+        {
+          "$ref": "base/shape.tokens.json"
+        },
+        {
+          "$ref": "base/depth.tokens.json"
+        },
+        {
+          "$ref": "base/motion.tokens.json"
+        },
+        {
+          "$ref": "base/marks.tokens.json"
+        }
+      ]
+    },
+    "shared": {
+      "description": "Theme-independent roles: text styles and the focus ring",
+      "sources": [
+        {
+          "$ref": "alias/text.tokens.json"
+        }
+      ]
+    },
+    "components": {
+      "description": "Component recipes (product scenario)",
+      "sources": [
+        {
+          "$ref": "component/controls.tokens.json"
+        }
+      ]
+    },
+    "channels": {
+      "description": "Sizes for channels beyond the website",
+      "sources": [
+        {
+          "$ref": "channel/channels.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "brand": {
+      "description": "Brands in a family",
+      "contexts": {
+        "main": [],
+        "second": [
+          {
+            "$ref": "family/second-brand.tokens.json"
+          }
+        ]
+      },
+      "default": "main"
+    },
+    "theme": {
+      "description": "Colour theme, with a more-contrast variant of each",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "alias/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "alias/dark.tokens.json"
+          }
+        ],
+        "lightMoreContrast": [
+          {
+            "$ref": "alias/light.tokens.json"
+          },
+          {
+            "$ref": "modes/more-contrast-light.tokens.json"
+          }
+        ],
+        "darkMoreContrast": [
+          {
+            "$ref": "alias/dark.tokens.json"
+          },
+          {
+            "$ref": "modes/more-contrast-dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+    "motion": {
+      "description": "Motion preference",
+      "contexts": {
+        "full": [],
+        "reduced": [
+          {
+            "$ref": "modes/reduced-motion.tokens.json"
+          }
+        ]
+      },
+      "default": "full"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/brand"
+    },
+    {
+      "$ref": "#/modifiers/motion"
+    },
+    {
+      "$ref": "#/sets/shared"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/sets/components"
+    },
+    {
+      "$ref": "#/sets/channels"
+    }
+  ]
+}

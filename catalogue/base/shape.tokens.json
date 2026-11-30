@@ -1,0 +1,108 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Radius",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics",
+          "components"
+        ]
+      }
+    },
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Border widths",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ]
+      }
+    },
+    "thin": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "thick": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "stroke": {
+    "$type": "strokeStyle",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Stroke styles",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ]
+      }
+    },
+    "solid": {
+      "$value": "solid"
+    },
+    "dashed": {
+      "$value": {
+        "dashArray": [
+          {
+            "value": 4,
+            "unit": "px"
+          },
+          {
+            "value": 4,
+            "unit": "px"
+          }
+        ],
+        "lineCap": "round"
+      }
+    }
+  }
+}

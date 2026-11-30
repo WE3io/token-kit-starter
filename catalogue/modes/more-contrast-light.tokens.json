@@ -1,0 +1,30 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Overrides for people who ask for more contrast (prefers-contrast: more).",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "More contrast",
+        "tier": "alias",
+        "scenarios": [
+          "modes"
+        ],
+        "decidedBy": [
+          "accessibility"
+        ]
+      }
+    },
+    "text": {
+      "$value": "{palette.neutral.900}"
+    },
+    "textMuted": {
+      "$value": "{palette.neutral.800}"
+    },
+    "border": {
+      "$value": "{palette.neutral.800}"
+    },
+    "action": {
+      "$value": "{palette.primary.800}"
+    }
+  }
+}

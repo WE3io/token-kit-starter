@@ -1,0 +1,141 @@
+{
+  "icon": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Icons",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "icons"
+        ]
+      }
+    },
+    "size": {
+      "sm": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "stroke": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Stroke width at the 24px drawing size."
+    }
+  },
+  "logo": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Logo sizing",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "logos"
+        ]
+      }
+    },
+    "minWidth": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "The smallest the full logo may appear on screen."
+    },
+    "clearSpace": {
+      "$value": "{space.4}",
+      "$description": "Space kept clear around the logo."
+    }
+  },
+  "ratio": {
+    "$type": "number",
+    "$description": "Width divided by height. Fixing ratios prevents layout shift.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Image ratios",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "photography",
+          "illustration"
+        ]
+      }
+    },
+    "square": {
+      "$value": 1
+    },
+    "portrait": {
+      "$value": 0.8
+    },
+    "landscape": {
+      "$value": 1.5
+    },
+    "wide": {
+      "$value": 1.778
+    }
+  },
+  "image": {
+    "$description": "Treatments applied over photographs.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Image treatments",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "photography"
+        ]
+      }
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.2,
+          0.01,
+          250
+        ],
+        "hex": "#13161a",
+        "alpha": 0.6
+      },
+      "$description": "A legibility layer under text on photographs."
+    },
+    "duotone": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{palette.neutral.900}",
+          "position": 0
+        },
+        {
+          "color": "{palette.primary.300}",
+          "position": 1
+        }
+      ]
+    }
+  }
+}

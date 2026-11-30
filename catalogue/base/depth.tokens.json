@@ -1,0 +1,194 @@
+{
+  "shadow": {
+    "1": {
+      "$value": {
+        "color": {
+          "colorSpace": "oklch",
+          "components": [
+            0.2,
+            0.01,
+            250
+          ],
+          "hex": "#13161a",
+          "alpha": 0.12
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "2": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2,
+              0.01,
+              250
+            ],
+            "hex": "#13161a",
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2,
+              0.01,
+              250
+            ],
+            "hex": "#13161a",
+            "alpha": 0.08
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "3": {
+      "$value": {
+        "color": {
+          "colorSpace": "oklch",
+          "components": [
+            0.2,
+            0.01,
+            250
+          ],
+          "hex": "#13161a",
+          "alpha": 0.16
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -4,
+          "unit": "px"
+        }
+      }
+    },
+    "$type": "shadow",
+    "$description": "Elevation. Use the lowest level that separates the layer.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Shadows",
+        "tier": "base",
+        "scenarios": [
+          "product"
+        ],
+        "decidedBy": [
+          "graphics",
+          "components"
+        ]
+      }
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Opacity",
+        "tier": "base",
+        "scenarios": [
+          "product"
+        ],
+        "decidedBy": [
+          "interaction"
+        ]
+      }
+    },
+    "disabled": {
+      "$value": 0.4
+    },
+    "scrim": {
+      "$value": 0.6
+    }
+  },
+  "z": {
+    "$type": "number",
+    "$description": "Stacking order, with room between layers.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Layers",
+        "tier": "base",
+        "scenarios": [
+          "product"
+        ],
+        "decidedBy": [
+          "components"
+        ]
+      }
+    },
+    "base": {
+      "$value": 0
+    },
+    "raised": {
+      "$value": 10
+    },
+    "sticky": {
+      "$value": 100
+    },
+    "overlay": {
+      "$value": 1000
+    },
+    "modal": {
+      "$value": 1100
+    },
+    "toast": {
+      "$value": 1200
+    }
+  }
+}

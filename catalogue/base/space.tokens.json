@@ -1,0 +1,190 @@
+{
+  "space": {
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "1": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "7": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      }
+    },
+    "9": {
+      "$value": {
+        "value": 6,
+        "unit": "rem"
+      }
+    },
+    "$type": "dimension",
+    "$description": "One spacing scale for padding, gaps and margins.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Space",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "layout"
+        ]
+      }
+    }
+  },
+  "layout": {
+    "$description": "The frame around a page.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Layout",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "layout"
+        ]
+      }
+    },
+    "columns": {
+      "$type": "number",
+      "$value": 12
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{space.5}"
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{space.6}"
+    },
+    "measure": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      },
+      "$description": "The widest comfortable line of reading text, about 65 to 75 characters at the body size."
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": {
+        "value": 75,
+        "unit": "rem"
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Widths where the layout changes.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Breakpoints",
+        "tier": "base",
+        "scenarios": [
+          "product"
+        ],
+        "decidedBy": [
+          "layout",
+          "website"
+        ]
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 48,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 64,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 80,
+        "unit": "rem"
+      }
+    }
+  },
+  "target": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Target size",
+        "tier": "base",
+        "scenarios": [
+          "product"
+        ],
+        "decidedBy": [
+          "interaction",
+          "accessibility"
+        ]
+      }
+    },
+    "min": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "The WCAG 2.2 minimum target size (2.5.8)."
+    },
+    "comfortable": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    }
+  }
+}
