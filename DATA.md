@@ -87,7 +87,7 @@ The worst neighbouring pair now separates by 8.2 in light and 9.0 in dark, and e
 - **Give a two-part text alternative.** The W3C says complex images such as charts need “a two-part text alternative”: a short one that names the chart and points to the long one, and a long one that is “a textual representation of the essential information”. A `<figure>` with a caption and a data table does both. `aria-describedby` can't carry a table ([complex images](https://www.w3.org/WAI/tutorials/images/complex/)).
 - **Always offer the data.** Datawrapper gives every chart a “Get the data” link, alt text and keyboard navigation through a chart explorer ([how Datawrapper makes charts accessible](https://www.datawrapper.de/academy/how-we-make-sure-our-charts-maps-and-tables-are-accessible)).
 - **Use keyboard and screen-reader modules where your library has them.** Highcharts' accessibility module adds keyboard navigation, screen-reader descriptions and audio charts ([Highcharts accessibility](https://www.highcharts.com/docs/accessibility/accessibility-module)).
-- **Test with Chartability.** It's “a set of heuristics (testable questions)” built on WCAG's four principles (perceivable, operable, understandable, robust) plus compromising, assistive and flexible. Its 14-test shortlist takes 20–40 minutes ([Chartability](https://chartability.fizz.studio/), CC BY-SA 3.0).
+- **Test with Chartability.** It's “a set of heuristics (testable questions)” built on WCAG's four principles (perceivable, operable, understandable, robust) plus compromising, assistive and flexible. Its 14-test shortlist takes 20–40 minutes ([Chartability](https://chartability.fizz.studio/)).
 - **Check contrast and colour:** marks 3:1 against the surface, and never colour alone. Use labels, shapes or patterns as well.
 
 ## The chart contract
@@ -158,19 +158,19 @@ const band = data.map((d, i) => [i, d]).filter(([, d]) => d[2] != null);
 
 ## Libraries
 
-| Library | Licence | Notes |
-| --- | --- | --- |
-| [Vega-Lite](https://vega.github.io/vega-lite/) | BSD-3-Clause | Declarative JSON specifications, easy for agents to write and review |
-| [Observable Plot](https://observablehq.github.io/plot/) | ISC | Concise, with sensible defaults |
-| [D3](https://d3js.org/) | ISC | Low level: full control, more to build |
-| [Chart.js](https://www.chartjs.org/), [Recharts](https://recharts.github.io/), [visx](https://visx.airbnb.tech/) | MIT | Chart.js for plain pages, Recharts and visx for React |
-| [Apache ECharts](https://echarts.apache.org/) | Apache 2.0 | Large and feature-rich, with an accessibility option |
-| [Highcharts](https://www.highcharts.com/) | Commercial | Its accessibility module is the most complete we found |
+| Library | Notes |
+| --- | --- |
+| [Vega-Lite](https://vega.github.io/vega-lite/) | Declarative JSON specifications, easy for agents to write and review |
+| [Observable Plot](https://observablehq.github.io/plot/) | Concise, with sensible defaults |
+| [D3](https://d3js.org/) | Low level: full control, more to build |
+| [Chart.js](https://www.chartjs.org/), [Recharts](https://recharts.github.io/), [visx](https://visx.airbnb.tech/) | Chart.js for plain pages, Recharts and visx for React |
+| [Apache ECharts](https://echarts.apache.org/) | Large and feature-rich, with an accessibility option |
+| [Highcharts](https://www.highcharts.com/) | Paid. Its accessibility module is the most complete we found. |
 
 ## Learn from these
 
-- **Choosing a form:** the FT's [Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) (© Financial Times, link rather than copy) and [Data-to-viz](https://www.data-to-viz.com/) with its caveats.
-- **Principles:** Claus Wilke's [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/) (free online, CC BY-NC-ND).
+- **Choosing a form:** the FT's [Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) and [Data-to-viz](https://www.data-to-viz.com/) with its caveats.
+- **Principles:** Claus Wilke's [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/) (free online).
 - **Practice:** the [Datawrapper Academy](https://www.datawrapper.de/academy/).
 - **Accessibility:** [Chartability](https://chartability.fizz.studio/) and the W3C's [complex images tutorial](https://www.w3.org/WAI/tutorials/images/complex/).
 

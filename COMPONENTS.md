@@ -42,8 +42,8 @@ The WAI-ARIA Authoring Practices Guide opens with a warning: “No ARIA is bette
 
 **When native isn't enough,** use a headless library that supplies the behaviour and leave the look to the kit:
 
-- [React Aria](https://react-spectrum.adobe.com/react-aria/) (Apache 2.0);
-- [Radix Primitives](https://www.radix-ui.com/primitives), [Base UI](https://base-ui.com/) and [Headless UI](https://headlessui.com/) (MIT);
+- [React Aria](https://react-spectrum.adobe.com/react-aria/);
+- [Radix Primitives](https://www.radix-ui.com/primitives), [Base UI](https://base-ui.com/) and [Headless UI](https://headlessui.com/);
 - [Ariakit](https://ariakit.org/).
 
 [Open UI](https://open-ui.org/components/customizableselect/) documents the research behind new native controls such as the customizable select.

@@ -4,7 +4,7 @@ Photographs carry more of a brand's personality than almost anything else, and t
 
 - how to write an art direction;
 - photographic styles worth considering, and the layers you can put over images;
-- free and open sources, with their licences and whether an agent can search them;
+- free and open sources, and whether an agent can search them;
 - recording where each image came from, delivering images well, and writing them as tokens.
 
 The treatments and the APIs were tested on 29 November 2026.
@@ -20,7 +20,7 @@ On the style card, finish this sentence in your own words: **We choose this phot
 | Decide | Questions to answer |
 | --- | --- |
 | **Subject** | Real people, places and products, or concepts? Whose work and which moments? |
-| **People** | Candid or posed? Who appears, and how is everyone shown with dignity? Do you have consent? |
+| **People** | Candid or posed? Who appears, and how is everyone shown with dignity? |
 | **Light** | Natural or studio? Soft or hard? What time of day? |
 | **Colour** | A grade (warm, cool, muted or vivid), or a treatment from the palette? |
 | **Composition** | Centred or off-centre? How much space is left for text, and where? |
@@ -102,35 +102,32 @@ A grain layer, a monochrome version and shape masks such as a circle worked the 
 
 ## Free and open sources
 
-| Source | Licence | API | What an agent must do |
-| --- | --- | --- | --- |
-| [Unsplash](https://unsplash.com/license) | Free for commercial use, attribution “appreciated”. It may not be sold “without significant modification” or compiled into “a similar or competing service”. | [Key required](https://unsplash.com/documentation). 50 requests an hour in demo mode, 1,000 in production. | Through the API: use the hotlinked `urls`, call the photo's `download_location` when it's used, and credit the photographer and Unsplash with a link ([guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)). `source.unsplash.com` is retired. |
-| [Unsplash+](https://unsplash.com/plus) | Paid. “All Unsplash+ images are model and property released.” | | For people in commercial work, when you need releases |
-| [Pexels](https://www.pexels.com/license/) | Free, attribution not required. Don't sell unaltered copies, imply endorsement, or show identifiable people in a bad light. | [Key required](https://www.pexels.com/api/documentation/). 200 requests an hour. | Show a prominent link to Pexels, and credit photographers when possible. |
-| [Pixabay](https://pixabay.com/service/license-summary/) | Free, attribution not required. Not to be sold “on a Standalone basis”, and no trademarked content on merchandise. | [Key required](https://pixabay.com/api/docs/). 100 requests a minute. | Cache results for 24 hours. Download images rather than hotlinking them permanently. No mass downloads. |
-| [Openverse](https://openverse.org/) | Searches openly licensed and public-domain images from many sources | **No key** (tested) | Filter by licence, for example `license=cc0,pdm`, and record each result's creator, source and licence. |
-| [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) | Mostly CC BY and CC BY-SA, or public domain. Some licences require attribution or ShareAlike, and people may have personality rights. | **No key** (tested). Send a descriptive User-Agent. | Follow each file's own licence, and download rather than hotlink. |
-| [The Met](https://metmuseum.github.io/) | Open-access images are public domain, and the data is CC0 | **No key** (tested), “80 requests per second” | Use `/v1.1/search`. The old `/v1/search` now returns 410 Gone. |
-| [Art Institute of Chicago](https://api.artic.edu/docs/) | Public-domain works are marked `is_public_domain` | **No key** (tested). Images come from its IIIF server. | Filter by `is_public_domain`. |
-| [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) | Generally not subject to US copyright. Acknowledge NASA. Its insignia and logotype are not public domain, and nothing may imply NASA's endorsement. | **No key** (tested): `images-api.nasa.gov` | Check people and third-party credits. |
-| [Smithsonian Open Access](https://www.si.edu/openaccess) | CC0 for open-access items | An api.data.gov key; `DEMO_KEY` works for trials (tested) | Check each item's open-access flag. |
-| [Library of Congress](https://www.loc.gov/free-to-use/) | “More than 100 sets of rights-free images” | [loc.gov APIs](https://www.loc.gov/apis/) | |
-| [Rijksmuseum](https://data.rijksmuseum.nl/policy/) | Public domain or CC0 for much of the collection, CC BY 4.0 elsewhere. Credit is requested. | [Data services](https://data.rijksmuseum.nl/docs/) | |
-| [Lorem Picsum](https://picsum.photos/) | Unsplash photos served as placeholders | **No key** (tested): `/800/600`, `/seed/<word>/800/600`, `?grayscale`, `?blur=2` | For prototypes and layout tests only, never final pages |
-
-**Free licences don't cover everything.** They cover the photograph, not the people or brands in it. Wikimedia notes personality rights, Pexels and Pixabay restrict uses of identifiable people and trademarks, and only Unsplash+ promises model and property releases. If you arrange photography yourself, “get written consent from people” ([GOV.UK images guidance](https://guidance.publishing.service.gov.uk/formatting-content/images/)).
+| Source | API | What an agent must do |
+| --- | --- | --- |
+| [Unsplash](https://unsplash.com/) | [Key required](https://unsplash.com/documentation). 50 requests an hour in demo mode, 1,000 in production. | Through the API: use the hotlinked `urls` and call the photo's `download_location` when it's used ([guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)). `source.unsplash.com` is retired. |
+| [Pexels](https://www.pexels.com/) | [Key required](https://www.pexels.com/api/documentation/). 200 requests an hour. | |
+| [Pixabay](https://pixabay.com/) | [Key required](https://pixabay.com/api/docs/). 100 requests a minute. | Cache results for 24 hours. Download images rather than hotlinking them permanently. No mass downloads. |
+| [Openverse](https://openverse.org/), which searches images from many sources | **No key** (tested) | Record each result's creator and source. |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | **No key** (tested). Send a descriptive User-Agent. | Download rather than hotlink. |
+| [The Met](https://metmuseum.github.io/) | **No key** (tested), “80 requests per second” | Use `/v1.1/search`. The old `/v1/search` now returns 410 Gone. |
+| [Art Institute of Chicago](https://api.artic.edu/docs/) | **No key** (tested). Images come from its IIIF server. | |
+| [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) | **No key** (tested): `images-api.nasa.gov` | |
+| [Smithsonian Open Access](https://www.si.edu/openaccess) | An api.data.gov key; `DEMO_KEY` works for trials (tested) | |
+| [Library of Congress](https://www.loc.gov/free-to-use/) | [loc.gov APIs](https://www.loc.gov/apis/) | |
+| [Rijksmuseum](https://data.rijksmuseum.nl/) | [Data services](https://data.rijksmuseum.nl/docs/) | |
+| [Lorem Picsum](https://picsum.photos/), Unsplash photos served as placeholders | **No key** (tested): `/800/600`, `/seed/<word>/800/600`, `?grayscale`, `?blur=2` | For prototypes and layout tests only, never final pages |
 
 ## Let an agent find and fetch images
 
 These calls work without a key (tested):
 
 ```sh
-# Openverse: public-domain and CC0 photos across many sources
-curl -s "https://api.openverse.org/v1/images/?q=aerial%20street&license=cc0,pdm&aspect_ratio=wide&size=large"
+# Openverse: photos across many sources
+curl -s "https://api.openverse.org/v1/images/?q=aerial%20street&aspect_ratio=wide&size=large"
 # The Met: object IDs with images, then GET /public/collection/v1/objects/<id>
 curl -s "https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&q=forest"
-# Art Institute of Chicago: public-domain works; image at <iiif_url>/<image_id>/full/843,/0/default.jpg
-curl -s "https://api.artic.edu/api/v1/artworks/search?q=forest&query%5Bterm%5D%5Bis_public_domain%5D=true&fields=id,title,image_id"
+# Art Institute of Chicago: image at <iiif_url>/<image_id>/full/843,/0/default.jpg
+curl -s "https://api.artic.edu/api/v1/artworks/search?q=forest&fields=id,title,image_id"
 # NASA
 curl -s "https://images-api.nasa.gov/search?q=earth&media_type=image"
 # Wikimedia Commons, with a descriptive User-Agent
@@ -148,9 +145,6 @@ Keep API keys for Unsplash, Pexels and Pixabay in environment variables, never i
   "creator": "Matt Bango",
   "source": "StockSnap, found through Openverse",
   "url": "https://cdn.stocksnap.io/img-thumbs/960w/G4GWHYJWUV.jpg",
-  "licence": "CC0 1.0",
-  "attribution": "not required",
-  "people": "none identifiable",
   "fetched": "2026-11-29",
   "alt": "A city skyline seen from a high window, under heavy cloud",
   "treatment": "duotone"
@@ -161,12 +155,11 @@ Keep API keys for Unsplash, Pexels and Pixabay in environment variables, never i
 
 ```text
 Find six candidate photographs for <section>, following our art direction in PHOTOGRAPHY.md:
-<three words>, <subject>, <viewpoint>. Search Openverse with license=cc0,pdm first, then The Met,
-the Art Institute of Chicago or NASA where they fit. Use Unsplash, Pexels or Pixabay only through
-their APIs and their rules. For each candidate, record the creator, source, licence, attribution
-and whether identifiable people or trademarks appear. Download the files into
-assets/photos/candidates/ with a provenance file each, show them as a contact sheet with and
-without our duotone, and don't use any on the site until I've chosen.
+<three words>, <subject>, <viewpoint>. Search Openverse first, then The Met, the Art Institute
+of Chicago or NASA where they fit. Use Unsplash, Pexels or Pixabay through their APIs. For each
+candidate, record the creator and source. Download the files into assets/photos/candidates/
+with a provenance file each, show them as a contact sheet with and without our duotone, and
+don't use any on the site until I've chosen.
 ```
 
 ## Delivery
@@ -179,19 +172,18 @@ without our duotone, and don't use any on the site until I've chosen.
 
 ## Generated images
 
-Image models can make abstract backgrounds, textures, concepts and scenes you can't shoot. The tools and their terms are compared in the AI section of [LOGOS.md](LOGOS.md). Hold generated images to the same art direction and treatments, and record the model, prompt and date in the provenance file. Don't present generated people as real customers, staff or events: readers trust photos of real people because they're real.
+Image models can make abstract backgrounds, textures, concepts and scenes you can't shoot. The tools are compared in the AI section of [LOGOS.md](LOGOS.md). Hold generated images to the same art direction and treatments, and record the model, prompt and date in the provenance file. Don't present generated people as real customers, staff or events: readers trust photos of real people because they're real.
 
 ## In the token files
 
 - **Ratios:** `image.ratio`, for example 1:1, 4:5, 3:2 and 16:9. Also image radii.
 - **Treatment colours,** pointing at palette roles and set per theme: `image.duotone.shadow`, `image.duotone.highlight`, `image.tint` with its opacity, and `image.scrim`.
 - **Effect strengths:** `image.grain.opacity`, and `image.blur` for glass and tilt-shift.
-- **Style cards and provenance files** stay in the asset folder. Tokens hold only the values that CSS needs. `npm run assets -- assets/` fails any image without a record, or whose record names no licence the project allows.
+- **Style cards and provenance files** stay in the asset folder. Tokens hold only the values that CSS needs. `npm run assets -- assets/` fails any image without a record of where it came from.
 
 ## Lessons from building a kit
 
 - **Keep full-size originals apart from web copies.** Store large originals with Git LFS, and commit resized copies (for example 2,400 px on the long side, metadata stripped) for everyday use. Tell agents how to recognise an LFS pointer file and fetch the real image.
-- **Don't commit photos until the rights are clear.** Wait for the photographer's licence and the consent of the people in them. Removing a file from git history is hard.
-- **Keep the credit in the file name** when you use free-licence photos (source and photographer), even where credit isn't required.
+- **Keep the source and photographer in the file name,** so each photo can be traced back.
 - **Decide which brands in a family use photography at all.** A parent brand may stay photo-free while its products use photos.
 - **Photos placed in a brand book are references, not assets.**

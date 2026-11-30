@@ -6,7 +6,7 @@ Illustration warms a page, explains an idea a photo can't, and gives empty and e
 - how illustrations plug into a token kit;
 - a modular parts library that people and agents can extend;
 - generating new illustrations from a seed set with AI;
-- free libraries and their licences, and the guidelines worth studying.
+- free libraries, and the guidelines worth studying.
 
 The parts library and its recolouring were built and checked in Chrome on 29 November 2026.
 
@@ -71,7 +71,7 @@ Draw illustrations from named layers and colour each layer from an illustration 
 
 ## A modular parts library
 
-Netguru wrote a 30-page guideline and found the style still drifted. They then built a modular library of parts that designers assemble, so that non-illustrators could produce work in the house style ([Netguru](https://www.netguru.com/blog/design-system-for-illustrations-example)). [Open Peeps](https://www.openpeeps.com/) and [Humaaans](https://www.humaaans.com/), both public domain, work the same way for characters.
+Netguru wrote a 30-page guideline and found the style still drifted. They then built a modular library of parts that designers assemble, so that non-illustrators could produce work in the house style ([Netguru](https://www.netguru.com/blog/design-system-for-illustrations-example)). [Open Peeps](https://www.openpeeps.com/) and [Humaaans](https://www.humaaans.com/) work the same way for characters.
 
 A parts library is also the safest way to let an agent make new illustrations. The agent composes scenes from approved parts, adds simple props inside the style's rules, and leaves colour to the tokens. We built five parts (sky, sun, hill, notebook and tree) as SVG symbols with layer classes. We composed them into two scenes, and both recoloured correctly between light and dark from the roles above.
 
@@ -106,14 +106,13 @@ Several image tools can now take a handful of on-style images and generate new w
 
 **Open-source routes**
 
-- [IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) (Apache 2.0) adds image prompts, including style references, to open diffusion models.
-- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) (GPL 3.0) builds such workflows visually.
-- [OmniSVG](https://github.com/OmniSVG/OmniSVG) (Apache 2.0, NeurIPS 2025), [StarVector](https://github.com/joanrod/star-vector) (Apache 2.0) and [SVGDreamer](https://github.com/ximinng/SVGDreamer) (MIT) generate SVG directly. They're research projects worth watching.
-- Model weights carry their own licences, separate from the code.
+- [IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) adds image prompts, including style references, to open diffusion models.
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) builds such workflows visually.
+- [OmniSVG](https://github.com/OmniSVG/OmniSVG) (NeurIPS 2025), [StarVector](https://github.com/joanrod/star-vector) and [SVGDreamer](https://github.com/ximinng/SVGDreamer) generate SVG directly. They're research projects worth watching.
 
 **A way of working**
 
-1. **Assemble a seed set** of 8–12 on-style pieces that you own or that are public domain. Check the licence first: unDraw, DrawKit and Absurd forbid using their illustrations to train AI.
+1. **Assemble a seed set** of 8–12 on-style pieces.
 2. **Write the style file:** palette roles, stroke, geometry, people rules and don'ts.
 3. **Create the style** (Recraft, Ideogram) or train one (Ideogram, FLUX, Scenario, Firefly), and generate widely.
 4. **Choose with people,** then redraw or vectorize the chosen pieces. Separate the layers into the token classes, so the kit can recolour them.
@@ -132,20 +131,18 @@ library until I've chosen.
 
 ## Free libraries
 
-| Library | Licence | What you may do |
-| --- | --- | --- |
-| [Open Peeps](https://www.openpeeps.com/), [Humaaans](https://www.humaaans.com/), [Open Doodles](https://www.opendoodles.com/) | CC0 (public domain) | Anything, including recolouring, committing to a public repository and using as AI seeds. Open Peeps: “The black and white colors are just a starting point”. |
-| [Openclipart](https://openclipart.org/share) | Public domain | Anything, and no credit needed |
-| [illlustrations](https://illlustrations.co/license) | Older packs CC0. Newer premium packs under their own licence. | Premium files may not be published “to public repositories” |
-| [IRA Design](https://iradesign.io/) | MIT | Gradient characters you can recolour on the site |
-| [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) | MIT | Microsoft's emoji set |
-| [OpenMoji](https://openmoji.org/) | CC BY-SA 4.0 | Credit required, and changes shared alike |
-| [unDraw](https://undraw.co/license), [ManyPixels](https://www.manypixels.co/gallery) | Their own free licences | Use and change freely with no credit, but no packs, no competing service, and for unDraw no AI training |
-| [Blush](https://blush.design/license), [DrawKit](https://www.drawkit.com/license) | Their own licences | Use and modify, but no redistribution. DrawKit also forbids templates and AI training. |
-| [Storyset](https://storyset.com/terms) | Freepik terms | Credit required on the free tier. Colours and animation are editable on the site. |
-| [Absurd Design](https://absurd.design/freelicense) | Free licence for non-commercial use | Credit required, no commercial use and no AI training on the free works |
-
-Only public-domain and MIT illustrations belong in a public template or repository. For the rest, name the source and link it.
+| Library | What it offers |
+| --- | --- |
+| [Open Peeps](https://www.openpeeps.com/), [Humaaans](https://www.humaaans.com/), [Open Doodles](https://www.opendoodles.com/) | Characters and doodles to recolour and recombine. Open Peeps: “The black and white colors are just a starting point”. |
+| [Openclipart](https://openclipart.org/) | A large clip-art library |
+| [illlustrations](https://illlustrations.co/) | Illustration packs |
+| [IRA Design](https://iradesign.io/) | Gradient characters you can recolour on the site |
+| [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) | Microsoft's emoji set |
+| [OpenMoji](https://openmoji.org/) | An open-source emoji set |
+| [unDraw](https://undraw.co/), [ManyPixels](https://www.manypixels.co/gallery) | Flat scene illustrations |
+| [Blush](https://blush.design/), [DrawKit](https://www.drawkit.com/) | Illustration collections and packs |
+| [Storyset](https://storyset.com/) | Colours and animation are editable on the site |
+| [Absurd Design](https://absurd.design/) | Surreal hand-drawn illustrations |
 
 ## Guidelines worth studying
 

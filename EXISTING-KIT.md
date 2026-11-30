@@ -21,7 +21,7 @@ The default output parent is the Git-ignored `local-preview/` directory. An opti
 | Link, primary fill and its label | Three colours | The header link sits on the page. The primary label sits on a fill. Check each pair on its own background. |
 | Keyboard focus | Colour | Tab onto the switch and links. Inspect the outline against its surroundings. |
 | Inset and section gap | Two dimensions | Inspect the page padding and section spacing on a phone-sized viewport. |
-| Body and display font families | Two font families | Check the fallback stack. To review a custom font, load your own licensed font locally. |
+| Body and display font families | Two font families | Check the fallback stack. To review a custom font, load your own font locally. |
 | Optional: surfaces, border, muted text and status | Up to nine colours: `color.surface`, `color.surfaceRaised`, `color.surfaceSunken`, `color.border`, `color.textMuted`, `color.error`, `color.warning`, `color.success`, `color.info` | Add a key to your map only for roles your kit has. Each one you leave out falls back to a core role. The style guide shows a card, a field, a sunken well and four status notes. |
 
 The preview reads `color`, `dimension` and `fontFamily` leaves with literal `$value` data and explicit or inherited `$type`. Resolve aliases, theme modifiers and file composition with the kit's own build before import. The mapping deliberately selects a small slice of the released kit. Charts, motion, other media and specialist components each need their own specimen if you depend on them.

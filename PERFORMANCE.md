@@ -51,7 +51,7 @@ The [font best practices](https://web.dev/articles/font-best-practices) in short
   - `optional` is best for performance: the browser keeps the fallback if the font is late.
 
   Pick a fallback with similar proportions to keep the shift small ([TYPOGRAPHY.md](TYPOGRAPHY.md)).
-- **Subset with `unicode-range`,** which “informs the browser which characters a font can be used for”. First check that the licence allows subsetting. A font with a Reserved Font Name must be renamed if you subset it ([FONTS.md](FONTS.md)). `npm run assets` flags those.
+- **Subset with `unicode-range`,** which “informs the browser which characters a font can be used for”.
 - **Be careful with preload.** Preloading the main text font can help LCP, but “preload ignores unicode-range declarations”, so you can end up downloading a subset the page doesn't need.
 
 ## Images and video

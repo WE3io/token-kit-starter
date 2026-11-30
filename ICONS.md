@@ -3,12 +3,12 @@
 An icon set is a small visual language: one grid, one stroke, one way of turning corners, and a vocabulary of metaphors. A kit needs that language written down precisely enough that a person, or a language model, can draw the icon you're missing and have it sit beside the others without anyone noticing. This sheet covers:
 
 - what an icon system decides;
-- open libraries worth building on, with their licences;
+- open libraries worth building on;
 - how to write the style down as a seed and extend it with an LLM;
 - one-colour, duotone and blended icons driven by tokens;
 - accessibility and delivery.
 
-Figures and licences were checked on 29 November 2026.
+Figures were checked on 29 November 2026.
 
 ## What an icon system decides
 
@@ -32,27 +32,27 @@ The examples come from Lucide's [design guide](https://lucide.dev/guide/design/i
 
 Pick one set and stay with it. Mixing sets breaks the language faster than anything else. If you expect to extend the set, choose one with a published specification.
 
-| Library | Style | Size | Licence |
-| --- | --- | --- | --- |
-| [Lucide](https://lucide.dev/) | Outline, 24 px grid, 2 px stroke | 2,100+ | ISC |
-| [Tabler](https://tabler.io/icons) | Outline and filled, “a consistent 24x24 grid and 2px stroke” | 6,550+ | MIT |
-| [Phosphor](https://phosphoricons.com/) | Six weights including duotone, drawn as filled outlines on a 256-unit grid ([working from Phosphor](#working-from-phosphor)) | 1,512 per weight (version 2.1.1) | MIT |
-| [Material Symbols](https://developers.google.com/fonts/docs/material_symbols) | Outlined, rounded and sharp, as a variable font with fill (0–1), weight (100–700), grade and optical size (20–48) | Thousands | Apache 2.0 |
-| [Heroicons](https://heroicons.com/) | Outline and solid | Hundreds | MIT |
-| [Iconoir](https://iconoir.com/) | Outline, with solid variants | 1,383 | MIT |
-| [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | Regular and filled, from Microsoft | Thousands | MIT |
-| [IBM Carbon icons](https://github.com/carbon-design-system/carbon) | IBM's product set | Thousands | Apache 2.0 |
-| [Radix Icons](https://radix-ui.com/icons) | Crisp 15×15 icons | Hundreds | MIT |
-| [Octicons](https://primer.style/octicons/) | GitHub's set | Hundreds | MIT |
-| [Bootstrap Icons](https://icons.getbootstrap.com/) | Outline and filled | Thousands | MIT |
-| [Hugeicons](https://hugeicons.com/icons) | A large set with a free tier (`@hugeicons/core-free-icons`) | Thousands | MIT for the free set |
-| [Remix Icon](https://remixicon.com/) | Line and fill | Thousands | Remix Icon License 1.0 (January 2026): free for commercial use and changes, but “NOT” to be sold or packaged “as an independent icon pack, icon library, or icon font” |
-| [Font Awesome Free](https://fontawesome.com/) | Solid, regular and brand icons | Thousands | Icons under CC BY 4.0, which requires attribution. Its duotone style is Pro only. |
-| [Feather](https://feathericons.com/) | The outline set Lucide grew from | Hundreds | MIT. Little recent activity, so prefer Lucide. |
+| Library | Style | Size |
+| --- | --- | --- |
+| [Lucide](https://lucide.dev/) | Outline, 24 px grid, 2 px stroke | 2,100+ |
+| [Tabler](https://tabler.io/icons) | Outline and filled, “a consistent 24x24 grid and 2px stroke” | 6,550+ |
+| [Phosphor](https://phosphoricons.com/) | Six weights including duotone, drawn as filled outlines on a 256-unit grid ([working from Phosphor](#working-from-phosphor)) | 1,512 per weight (version 2.1.1) |
+| [Material Symbols](https://developers.google.com/fonts/docs/material_symbols) | Outlined, rounded and sharp, as a variable font with fill (0–1), weight (100–700), grade and optical size (20–48) | Thousands |
+| [Heroicons](https://heroicons.com/) | Outline and solid | Hundreds |
+| [Iconoir](https://iconoir.com/) | Outline, with solid variants | 1,383 |
+| [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | Regular and filled, from Microsoft | Thousands |
+| [IBM Carbon icons](https://github.com/carbon-design-system/carbon) | IBM's product set | Thousands |
+| [Radix Icons](https://radix-ui.com/icons) | Crisp 15×15 icons | Hundreds |
+| [Octicons](https://primer.style/octicons/) | GitHub's set | Hundreds |
+| [Bootstrap Icons](https://icons.getbootstrap.com/) | Outline and filled | Thousands |
+| [Hugeicons](https://hugeicons.com/icons) | A large set with a free tier (`@hugeicons/core-free-icons`) | Thousands |
+| [Remix Icon](https://remixicon.com/) | Line and fill | Thousands |
+| [Font Awesome Free](https://fontawesome.com/) | Solid, regular and brand icons. Its duotone style is Pro only. | Thousands |
+| [Feather](https://feathericons.com/) | The outline set Lucide grew from. Little recent activity, so prefer Lucide. | Hundreds |
 
-Apple's [SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) are for Apple platforms. Its guidelines prohibit using symbols, or anything “confusingly similar”, in “app icons, logos, or any other trademarked use”. Read Apple's terms before using them anywhere else.
+Apple's [SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) are for Apple platforms.
 
-To search across sets, use [Iconify](https://iconify.design/). It holds “over 300k icons from more than 200 open source icon sets”, and its [collections list](https://api.iconify.design/collections) records each set's licence. [Icônes](https://icones.js.org/) lets you browse the same sets.
+To search across sets, use [Iconify](https://iconify.design/). It holds “over 300k icons from more than 200 open source icon sets”, and its [collections list](https://api.iconify.design/collections) describes each set. [Icônes](https://icones.js.org/) lets you browse the same sets.
 
 ## Write the style down: the seed
 
@@ -102,7 +102,7 @@ Icons in a style like this are short lists of coordinates on a 24-unit grid. A l
 5. **Check them by eye.** Make a contact sheet at 16, 24 and 48 px, beside the seed icons, on light and dark backgrounds, and in each colour mode. Use Lucide's tests: compare the weight against a circle and a square, and blur the icon at its intended size.
 6. **Finish by hand.** Fix optical balance and snap points to the grid. Add the icon's tags, and record where it came from: the model, the date, the style file's version and who edited it.
 
-For illustrative icons that need more than lines, generate vector options with an image model (see the AI section of [LOGOS.md](LOGOS.md)), then redraw the one you choose to the style file. An open-source [icon-set-generator skill](https://github.com/jezweb/claude-skills/blob/main/plugins/design-assets/skills/icon-set-generator/SKILL.md) (MIT) for Claude Code takes the same approach: a `style-spec.json`, an identical viewBox and stroke attributes for every icon, and `currentColor` throughout.
+For illustrative icons that need more than lines, generate vector options with an image model (see the AI section of [LOGOS.md](LOGOS.md)), then redraw the one you choose to the style file. An open-source [icon-set-generator skill](https://github.com/jezweb/claude-skills/blob/main/plugins/design-assets/skills/icon-set-generator/SKILL.md) for Claude Code takes the same approach: a `style-spec.json`, an identical viewBox and stroke attributes for every icon, and `currentColor` throughout.
 
 **Prompt for a coding assistant**
 
@@ -177,7 +177,7 @@ Check contrast in every mode. Icons that carry meaning need 3:1 against their ba
 
 ## Working from Phosphor
 
-Duotone is one of Phosphor's six weights, which makes it a natural base for two-colour icons. Here is what its package, `@phosphor-icons/core` (MIT), contains, checked in version 2.1.1:
+Duotone is one of Phosphor's six weights, which makes it a natural base for two-colour icons. Here is what its package, `@phosphor-icons/core`, contains, checked in version 2.1.1:
 
 - **1,512 icons in each weight,** as `assets/<weight>/<name>-<weight>.svg`, with catalogue data (tags, categories and release versions) that agents can search.
 - **A 256-unit grid of filled shapes.** Every file uses `viewBox="0 0 256 256"` and `fill="currentColor"`. The strokes are already turned into outlines, so there's no `stroke` to set.
@@ -215,7 +215,7 @@ Then colour fills rather than strokes, and place the blend gradient on the 256-u
 
 We rendered Phosphor's notebook, leaf, house, gear, calendar and chat icons this way, in all three modes and both themes.
 
-**Extend it with an LLM.** Phosphor's files are outlines, which a model can't reliably write by hand. Have it draw centre lines instead, on the same grid and at the stroke of the weight you use. Then let [picosvg](https://github.com/googlefonts/picosvg) (Apache 2.0) turn the strokes into outlines like Phosphor's:
+**Extend it with an LLM.** Phosphor's files are outlines, which a model can't reliably write by hand. Have it draw centre lines instead, on the same grid and at the stroke of the weight you use. Then let [picosvg](https://github.com/googlefonts/picosvg) turn the strokes into outlines like Phosphor's:
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">

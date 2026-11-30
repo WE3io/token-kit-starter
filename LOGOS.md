@@ -132,23 +132,21 @@ oxipng -o 4 --strip safe *.png
 - [Inkscape](https://inkscape.org/) exports from the command line ([manual](https://inkscape.org/doc/inkscape-man.html)).
 - [ImageMagick](https://imagemagick.org/) and [oxipng](https://github.com/oxipng/oxipng) make and compress the raster files.
 - [resvg](https://github.com/linebender/resvg) and [sharp](https://sharp.pixelplumbing.com/) render SVG to PNG inside a build script.
-- [vtracer](https://github.com/visioncortex/vtracer) (MIT) and [Vectorizer.AI](https://vectorizer.ai/) trace a raster image to SVG. Treat the result as a starting point to redraw.
+- [vtracer](https://github.com/visioncortex/vtracer) and [Vectorizer.AI](https://vectorizer.ai/) trace a raster image to SVG. Treat the result as a starting point to redraw.
 - [Brandfetch](https://brandfetch.com/) finds a company's logo and colours by domain, which is handy for co-branding drafts. Get approved files from the partner before you publish.
 - [Frontify](https://www.frontify.com/) and [zeroheight](https://zeroheight.com/) host brand guidelines when a team outgrows a repository.
 
 ## Generating logo ideas with AI
 
-A coding assistant asked to “make a logo” writes SVG shapes by hand, and the result rarely looks like a brand. Image models do better at exploring directions. Even so, a good mark is simple, distinctive, legible at 16 pixels, works in one colour and is yours to protect. Use a model to explore, then redraw what you choose. A wordmark is different: set it in the brand's font from its files and adjust the letters by hand. Check that the font's licence allows logo use first. The OFL does, and so does the ITF Free Font License (see [FONTS.md](FONTS.md)).
+A coding assistant asked to “make a logo” writes SVG shapes by hand, and the result rarely looks like a brand. Image models do better at exploring directions. Even so, a good mark is simple, distinctive, legible at 16 pixels, works in one colour and is yours to protect. Use a model to explore, then redraw what you choose. A wordmark is different: set it in the brand's font from its files and adjust the letters by hand.
 
-| Tool | Output | Terms on 29 November 2026 | Good for |
-| --- | --- | --- | --- |
-| [Recraft](https://www.recraft.ai/) | Editable vector (SVG) as well as images | Paid plans: “You own all Assets you create”. Free images are public and “not licensed for commercial use”. Use of your images for training is on by default and can be switched off. | Vector marks, icons and illustration-led logos |
-| [Ideogram](https://ideogram.ai/), with [Ideogram Vector](https://ideogram.ai/models/vector/) | Images. Ideogram Vector makes SVG from a prompt or from an image. | It claims no ownership of what you make. Free outputs are public and paid ones private. | Lettering and logos that include text |
-| [Adobe Firefly](https://www.adobe.com/products/firefly.html), [Text to Vector](https://www.adobe.com/products/illustrator/text-to-vector-graphic.html) in Illustrator | Editable vector inside Illustrator | Adobe calls the output “safe for commercial use”. Its own models are trained on licensed content and “never train on what you create or upload”. | Teams already working in Illustrator |
-| [Higgsfield](https://higgsfield.ai/ai-logo-generator) | Images up to 4K, transparent PNG. Many models side by side, including GPT Image, Nano Banana Pro, Seedream, FLUX and Ideogram. | Paid plans include “commercial usage rights and no watermark”. | Comparing models quickly, mood boards, a brand kit, and animating a finished logo |
-| [Kittl](https://www.kittl.com/) | A vector generator and a vectorizer. Vector export is on paid plans. | Free is personal use only. Pro and Expert are capped at 500,000 copies, and Max has no cap. Its [licensing](https://www.kittl.com/licensing) gives Kittl rights in designs and AI images you publish to its community. | Merchandise, social posts and templates |
-
-Terms change, so read the current terms before you choose a tool. A generated mark you might register calls for a paid, private plan.
+| Tool | Output | Good for |
+| --- | --- | --- |
+| [Recraft](https://www.recraft.ai/) | Editable vector (SVG) as well as images | Vector marks, icons and illustration-led logos |
+| [Ideogram](https://ideogram.ai/), with [Ideogram Vector](https://ideogram.ai/models/vector/) | Images. Ideogram Vector makes SVG from a prompt or from an image. | Lettering and logos that include text |
+| [Adobe Firefly](https://www.adobe.com/products/firefly.html), [Text to Vector](https://www.adobe.com/products/illustrator/text-to-vector-graphic.html) in Illustrator | Editable vector inside Illustrator | Teams already working in Illustrator |
+| [Higgsfield](https://higgsfield.ai/ai-logo-generator) | Images up to 4K, transparent PNG. Many models side by side, including GPT Image, Nano Banana Pro, Seedream, FLUX and Ideogram. | Comparing models quickly, mood boards, a brand kit, and animating a finished logo |
+| [Kittl](https://www.kittl.com/) | A vector generator and a vectorizer. Vector export is on paid plans. | Merchandise, social posts and templates |
 
 **A way of working that avoids junk**
 
@@ -157,7 +155,7 @@ Terms change, so read the current terms before you choose a tool. A generated ma
 3. **Choose with logo tests, not on looks alone.** Shrink each candidate to 16 pixels and view it in one colour, in black and white and reversed. Then see it beside competitors' logos.
 4. **Redraw the one you choose.** Trace it if that helps, then rebuild it with clean geometry, few points and optical corrections. Don't ship a traced image as it is.
 5. **Check that it's yours.** Search for similar marks with an image search, and in trademark databases such as the [WIPO Global Brand Database](https://branddb.wipo.int/), [TMview](https://www.tmdn.org/tmview/) for Europe and the [USPTO](https://tmsearch.uspto.gov/) for the United States.
-6. **Record where it came from.** Note the tool, model, plan, date and prompts, and keep your human edits. The US Copyright Office [found](https://www.copyright.gov/newsnet/2025/1060.html) that prompts alone don't make someone an author, but human selection, arrangement and changes can be protected ([more on AI and copyright](https://www.copyright.gov/ai/)). Trademark rights rest on use and registration, a separate question. Ask a lawyer before registering a mark.
+6. **Record where it came from.** Note the tool, model, date and prompts, and keep your human edits.
 7. **Then write the logo section** at the top of this sheet: lockups, clear space, sizes, colour, icons and files.
 
 **Prompt for a coding assistant**
@@ -173,7 +171,7 @@ app icon set, and draft the logo section's rules for me to review.
 ## Lessons from building a kit
 
 - **Crop each SVG to its artwork.** The width you set is then the logo's width. Uneven blank margins, up to 11% on one side in one kit we built, throw off sizes and clear space.
-- **Turn lettering into outlines** in logo files, so they render without the font installed. The logo's font may be licensed for the logo alone.
+- **Turn lettering into outlines** in logo files, so they render without the font installed.
 - **Keep each master next to its exports,** with one artboard per lockup. Export from the master rather than editing the exports.
 - **Generate icons, avatars and link-preview images from the master in the build,** so they change together.
 - **Give display sizes as well as a minimum.** An agent that knows only the minimum has no way to size a logo in a top bar.

@@ -61,7 +61,7 @@ Keep a row when you can name a consumer. Delete empty rows. A one-page site may 
 | Brand source | A brand book, guidelines or an owner can settle a question | Where each value comes from (document and page), who rules on open questions, where rulings are recorded and which values still await one: […] |
 | Mood and craft | A team or an agent needs to know what “good” looks like | An annotated mood board, three to five tensions, the one bold move, signature details and anti-references ([CRAFT.md](CRAFT.md)): […] |
 | Voice and writing | Several people write interface or editorial copy | A principle, a before/after line, a vocabulary list and the person who reviews it ([WRITING.md](WRITING.md)): […] |
-| Marks and imagery | Someone needs to choose a logo, photo, illustration or icon | Source asset, placement, minimum size, background, rights and text alternative: […] |
+| Marks and imagery | Someone needs to choose a logo, photo, illustration or icon | Source asset, placement, minimum size, background and text alternative: […] |
 | Type and layout | Articles, forms or tables need distinct hierarchy or density | A page specimen, type roles, grid, breakpoint and narrow-screen behaviour: […] |
 | Themes and variants | A second appearance, brand or density must work | Supported combination, default, override owner and specimen: […] |
 | Components and patterns | A second screen uses the same interaction | Purpose, covered states, semantic roles, accessibility behaviour and working example ([COMPONENTS.md](COMPONENTS.md)): […] |

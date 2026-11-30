@@ -87,7 +87,7 @@ The CMYK values here are placeholders. Take real ones from a proof on your stock
 ## Slides
 
 - **Size.** PowerPoint's widescreen setting is 13.333 × 7.5 inches ([Microsoft](https://support.microsoft.com/en-us/office/change-the-size-of-your-slides-040a811c-be43-40b9-8d04-0de5ed79987e)).
-- **Carry the kit inside.** A deck is opened on machines that don't have your fonts or files. Build a theme with the kit's colours and text styles, embed the fonts where the licence allows, and test on a machine without them. An HTML deck sent as an attachment should be one file with the kit inlined ([FIELD-GUIDE.md](FIELD-GUIDE.md#adopt-and-release-the-kit)).
+- **Carry the kit inside.** A deck is opened on machines that don't have your fonts or files. Build a theme with the kit's colours and text styles, embed the fonts, and test on a machine without them. An HTML deck sent as an attachment should be one file with the kit inlined ([FIELD-GUIDE.md](FIELD-GUIDE.md#adopt-and-release-the-kit)).
 - **Accessibility.** [Microsoft's checklist](https://support.microsoft.com/en-us/office/make-your-powerpoint-presentations-accessible-to-people-with-disabilities-6f7772b2-2f33-4bd2-8ca7-dae3b2b3ef25):
   - “Give every slide a unique title.”
   - Check the reading order.

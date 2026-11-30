@@ -14,7 +14,7 @@ Trace one choice from its source to something a visitor sees. In this starter th
 | A job that has meaning across screens | Semantic role | Text on a page, a focus indicator, a selected item |
 | A stable detail specific to a repeated control | Component recipe, with a component token if consumers need to vary it | A compact field's inset or a navigation item's selected fill, referring to existing roles. [Components](COMPONENTS.md) |
 | A composition or calculation | Layout or application code | A grid's column count at one breakpoint or the width of a progress bar. [Layout](LAYOUT.md) |
-| Artwork or a font file | Asset library with provenance and usage terms | A wordmark SVG, an icon family, a licensed font. A font-family token still needs a loaded or installed font. [Finding fonts](FONTS.md) · [Logos](LOGOS.md) |
+| Artwork or a font file | Asset library, with where each file came from | A wordmark SVG, an icon family, a font file. A font-family token still needs a loaded or installed font. [Finding fonts](FONTS.md) · [Logos](LOGOS.md) |
 
 References point one way. Roles refer to foundations, and component tokens refer to roles. A button that refers to `palette.pine` directly skips the role each theme uses to change it, so the dark theme can't reach that button. Once a kit has component tokens, make the build fail when one refers to a foundation.
 
@@ -117,7 +117,7 @@ A kit that many people use needs a way to accept changes, retire old parts and s
 - **Name owners.** Give each part of the kit an owner, who rules on changes and on questions about the brand ([Know where each value comes from](#know-where-each-value-comes-from)).
 - **Keep the guidance fresh.**
   - Every sheet records when its figures were checked.
-  - `npm run freshness` flags dates older than six months and broken links. `--claims` lists the browser-support dates, prices and licence terms to verify again.
+  - `npm run freshness` flags dates older than six months and broken links. `--claims` lists the browser-support dates, prices and other perishable claims to verify again.
   - When you re-verify a sheet, update its date in the same commit.
 - **Run the upkeep as standing loops.** Some checks should run without anyone asking. Give each one a trigger, a check and a state file committed beside the kit, for example `loops/freshness.md`. The state file records the last run, what it found, what was done and what is still waiting. The next run reads it first and reports only what changed, so the same finding doesn't arrive every week.
 

@@ -22,20 +22,21 @@ Agent loops, from a framing of six pieces: trigger, rules, maker, checker, gate 
 - **New eval, [rule-changes.md](../evals/rule-changes.md):** rerun past briefs after a change to the rules.
 - **[FONTS.md](../FONTS.md#find-a-pairing)** has a new section, "Find a pairing":
   - Fontjoy, FontPair, Typewolf and the archived Type Connection, each with what to watch for;
-  - four checks for a pair.
+  - three checks for a pair.
 
   TYPOGRAPHY's tools row points to it.
+- **Licence notes are gone** from the sheets, AGENTS.md, the README and `npm run assets`. The tool now checks only that each asset has a record with a source link, and prints each font's family and version.
 
 ## For you in the sketchbook
 
 - [ ] Add `evals/rule-changes.md` to the catalogue in `docs/references.js`, beside the other two evals.
 - [ ] The **Mood & craft** toolkit could mention the separate checker: a fresh session that reads only the book and the repo, and sends weak options back before the owner sees them.
-- [ ] FONTS.md has a new section, [Find a pairing](../FONTS.md#find-a-pairing), covering Fontjoy, FontPair, Typewolf and the archived Type Connection, plus four checks for a pair. The sketchbook's type topic could point to it, and `docs/references.js` could list FontPair.
+- [ ] FONTS.md has a new section, [Find a pairing](../FONTS.md#find-a-pairing), covering Fontjoy, FontPair, Typewolf and the archived Type Connection, plus three checks for a pair. The sketchbook's type topic could point to it, and `docs/references.js` could list FontPair.
+- [ ] **Remove licence notes from the sketchbook,** as the sheets now do. Drop licence wording, licence columns, licence tags such as "(MIT)", and rights, credit or usage-terms advice. The files that mention them are `references.js`, `photo-study.js`, `manual.js`, `toolkits.js`, `spreads.js`, `icon-examples.js`, `docs/README.md` and the records in `assets/*.md`. Keep a plain source link where one helps. Keep licence files that ship with third-party assets, such as `heroicons-LICENSE.txt`, without comment.
 
 ## Also
 
 - `v0.1.0` is tagged at `5a375ac`. New projects copy from a tag and note which one in their README.
-- The licence decision is deferred until there is evidence of demand. Don't raise it.
 - Your priorities from the review stand, in this order:
   1. the blank-page pilot;
   2. the decision-to-token handoff;

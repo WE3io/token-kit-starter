@@ -67,8 +67,8 @@ A guidebook of options to choose from. Most projects need the first group, and a
 | **Pointer-reactive motion** | A spotlight that follows the cursor, magnetic buttons, tilt on hover | Pointer events with transforms, inside `@media (hover: hover) and (pointer: fine)` | Never essential, absent on touch screens, and off under reduced motion. Cursor states and custom cursors are in [GRAPHICS.md](GRAPHICS.md). |
 | **Photo and video motion** | A slow pan and zoom across a photo (the Ken Burns effect), cinemagraphs, background video loops | Keyframes on `transform`, or muted, inline video with a poster image | A loop over five seconds needs a pause control. Slow zooms can trigger motion sensitivity. Show the poster under reduced motion. |
 | **Ambient and generative motion** | Moving gradients, mesh gradients, particles, shaders, marquees | Keyframes, canvas or WebGL | Pause it when it's off screen or the tab is hidden. It costs GPU and battery. Anything that starts by itself and lasts over five seconds needs a pause control ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)). |
-| **Animated illustration** | Characters, icons and diagrams that move | [Lottie](https://github.com/airbnb/lottie-web) and [dotLottie](https://github.com/LottieFiles/dotlottie-web) (MIT), or [Rive](https://github.com/rive-app/rive-wasm) (runtime MIT) for interactive state machines | Respect reduced motion inside the player too |
-| **Real 3D** | Models and scenes | [Three.js](https://github.com/mrdoob/three.js) (MIT) | Weigh the cost on performance and battery |
+| **Animated illustration** | Characters, icons and diagrams that move | [Lottie](https://github.com/airbnb/lottie-web) and [dotLottie](https://github.com/LottieFiles/dotlottie-web), or [Rive](https://github.com/rive-app/rive-wasm) for interactive state machines | Respect reduced motion inside the player too |
+| **Real 3D** | Models and scenes | [Three.js](https://github.com/mrdoob/three.js) | Weigh the cost on performance and battery |
 
 ## Which transition when
 
@@ -252,10 +252,10 @@ The same contact sheet is a good way to review motion with a team or a brand own
 | Job | Tools |
 | --- | --- |
 | **Shape curves** | [cubic-bezier.com](https://cubic-bezier.com/) (Lea Verou), [easings.net](https://easings.net/), the [linear() easing generator](https://github.com/jakearchibald/linear-easing-generator) for springs and bounces |
-| **Animate in code** | The browser's own [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) (widely supported), [Motion](https://motion.dev/) (MIT), [Anime.js](https://animejs.com/) (MIT) |
-| **Scroll, text and morphing** | [GSAP](https://gsap.com/): free on any website or app, its plugins included (such as ScrollTrigger, SplitText and MorphSVG), under its own [standard licence](https://gsap.com/standard-license), which isn't open source and doesn't allow use inside no-code visual animation tools that compete with Webflow. [Theatre.js](https://github.com/theatre-js/theatre) (Apache 2.0) has had no releases since 2024. |
-| **Animated illustration** | [Lottie](https://github.com/airbnb/lottie-web) and [dotLottie](https://github.com/LottieFiles/dotlottie-web) (MIT), [Rive](https://rive.app/) (runtime MIT) |
-| **3D** | [Three.js](https://threejs.org/) (MIT) |
+| **Animate in code** | The browser's own [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) (widely supported), [Motion](https://motion.dev/), [Anime.js](https://animejs.com/) |
+| **Scroll, text and morphing** | [GSAP](https://gsap.com/): free on any website or app, its plugins included (such as ScrollTrigger, SplitText and MorphSVG). [Theatre.js](https://github.com/theatre-js/theatre) has had no releases since 2024. |
+| **Animated illustration** | [Lottie](https://github.com/airbnb/lottie-web) and [dotLottie](https://github.com/LottieFiles/dotlottie-web), [Rive](https://rive.app/) |
+| **3D** | [Three.js](https://threejs.org/) |
 | **Measure** | The `web-vitals` library, browser performance panels, the Long Animation Frames API |
 
 ## Learn from these

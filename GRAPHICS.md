@@ -54,10 +54,9 @@ Define the motif's allowed crops, sizes, counts and colours. Then define every j
 - **Generate them from tokens** with CSS gradients, SVG patterns and noise, so they recolour with the theme.
 - **Keep them under control.** Lenovo: “Avoid unapproved repeating patterns.”
 - **Generators:**
-  - [Hero Patterns](https://heropatterns.com/) (CC BY 4.0, so credit it);
+  - [Hero Patterns](https://heropatterns.com/) (repeating SVG patterns);
   - [Haikei](https://haikei.app/) (waves, blobs, steps, peaks, grids and gradients as SVG, which also hosts the former Blobmaker and getwaves);
   - [fffuel](https://www.fffuel.co/) (blobs, waves, textures, isometric patterns).
-  - Read each one's terms before shipping its output.
 
 **Gradients.** Choose the colour space on purpose:
 

@@ -126,7 +126,7 @@ Three gaps in the format to plan for:
 
 Technical and multilingual pages need characters and layouts that the brand fonts may not cover. We rendered maths, chemistry, units, code and five scripts together in Chrome.
 
-- **Maths:** use [MathML](https://developer.mozilla.org/en-US/docs/Web/MathML), in every current browser since January 2023. It's real, accessible text that screen readers can speak. Set `math { font-family: math; }`, and load an open maths font such as [STIX Two Math](https://github.com/stipub/stixfonts) or [Noto Sans Math](https://github.com/notofonts/math) (both OFL), so formulas match on every system. To author in LaTeX, [KaTeX](https://katex.org/) (MIT) and [MathJax](https://www.mathjax.org/) (Apache 2.0) convert it.
+- **Maths:** use [MathML](https://developer.mozilla.org/en-US/docs/Web/MathML), in every current browser since January 2023. It's real, accessible text that screen readers can speak. Set `math { font-family: math; }`, and load an open maths font such as [STIX Two Math](https://github.com/stipub/stixfonts) or [Noto Sans Math](https://github.com/notofonts/math) (both OFL), so formulas match on every system. To author in LaTeX, [KaTeX](https://katex.org/) and [MathJax](https://www.mathjax.org/) convert it.
 - **Chemistry:** simple formulas work with `<sub>` and `<sup>` (H<sub>2</sub>O). But a subscript followed by a superscript sits side by side rather than stacked, so the charge on SO<sub>4</sub><sup>2−</sup> lands beside the 4. For stacked charges and reactions, use MathML or the mhchem extension for KaTeX and MathJax.
 - **Numbers and units:**
   - Put a non-breaking space between a number and its unit (`3.4&nbsp;km/h`).
@@ -147,7 +147,7 @@ Technical and multilingual pages need characters and layouts that the brand font
 | **Make it fluid** | [Utopia type calculator](https://utopia.fyi/type/calculator/), [Fluid Type Scale calculator](https://www.fluid-type-scale.com/) (free, open source) |
 | **Find pairings** | [Fontjoy](https://fontjoy.com/) (machine-learning pairings), [FontPair](https://www.fontpair.co/) (curated Google Fonts pairs), [Typewolf](https://www.typewolf.com/) (fonts on live sites), [Fonts In Use](https://fontsinuse.com/). [FONTS.md](FONTS.md#find-a-pairing) compares them and says how to check a pair. |
 | **Inspect a font** | [Wakamai Fondue](https://wakamaifondue.com/) |
-| **Fallbacks and trimming** | [Capsize](https://seek-oss.github.io/capsize/) (MIT), [Fontaine](https://github.com/unjs/fontaine) (MIT), [Font Style Matcher](https://meowni.ca/font-style-matcher/) |
+| **Fallbacks and trimming** | [Capsize](https://seek-oss.github.io/capsize/), [Fontaine](https://github.com/unjs/fontaine), [Font Style Matcher](https://meowni.ca/font-style-matcher/) |
 
 ## Learn from these
 

@@ -1,6 +1,6 @@
 # Craft, taste and inspiration
 
-Most of this kit is about being correct: roles, contrast, licences and checks that can be repeated. This sheet is about being good. Good means beautiful, distinctive and recognisably yours. Agents learn from the average of everything they've seen, so left alone they produce the average: competent, tidy and interchangeable. Taste is what pulls the work away from that. This sheet covers:
+Most of this kit is about being correct: roles, contrast and checks that can be repeated. This sheet is about being good. Good means beautiful, distinctive and recognisably yours. Agents learn from the average of everything they've seen, so left alone they produce the average: competent, tidy and interchangeable. Taste is what pulls the work away from that. This sheet covers:
 
 - how to write taste down so another person or an agent can work from it;
 - the craft details that make work look considered;
@@ -152,13 +152,13 @@ in the taste log.
 
 ## Where to find great work
 
-Look widely and annotate what you keep. These sources are for learning *why* something works, not for copying. Don't give another studio's work to an image model as a style reference unless you have the rights ([ILLUSTRATION.md](ILLUSTRATION.md)).
+Look widely and annotate what you keep. These sources are for learning *why* something works, not for copying.
 
 - **Awards:** [D&AD](https://www.dandad.org/awards/), [The One Club](https://www.oneclub.org/), [Type Directors Club](https://www.tdc.org/), [European Design Awards](https://europeandesign.org/), [Red Dot](https://www.red-dot.org/), [Awwwards](https://www.awwwards.com/), [CSS Design Awards](https://www.cssdesignawards.com/), [FWA](https://thefwa.com/), and [Brand New Awards](https://www.underconsideration.com/brandnewawards/), “a judged competition … celebrating the best identity work produced around the world each year”.
 - **Critique and publications:** [Brand New](https://www.underconsideration.com/brandnew/), [BP&O](https://bpando.org/), [The Brand Identity](https://the-brandidentity.com/), [It's Nice That](https://www.itsnicethat.com/), [AIGA Eye on Design](https://eyeondesign.aiga.org/), [Eye](https://www.eyemagazine.com/), [Communication Arts](https://www.commarts.com/).
 - **Galleries:** [Godly](https://godly.website/), [Minimal Gallery](https://minimal.gallery/), [httpster](https://httpster.net/), and [Mobbin](https://mobbin.com/) for app patterns (paid).
 - **Studios:** [Pentagram](https://www.pentagram.com/), [Koto](https://koto.studio/). Read their case studies for the reasoning, not only the pictures.
-- **Principles:** [Laws of UX](https://lawsofux.com/), and Dieter Rams' [ten principles](https://www.vitsoe.com/gb/about/good-design), which Vitsoe shares under CC BY-NC-ND 4.0.
+- **Principles:** [Laws of UX](https://lawsofux.com/), and Dieter Rams' [ten principles](https://www.vitsoe.com/gb/about/good-design).
 
 ## The canon
 

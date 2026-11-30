@@ -51,7 +51,7 @@ WebAIM adds: “Absence of detected errors does not indicate that a page is acce
 
 **1. Automated: an agent runs these on every build**
 
-- **axe-core** (MPL-2.0) finds “on average 57% of WCAG issues automatically”. Load it in the page and call `axe.run()`, or use `@axe-core/playwright` in tests ([axe-core](https://github.com/dequelabs/axe-core)).
+- **axe-core** finds “on average 57% of WCAG issues automatically”. Load it in the page and call `axe.run()`, or use `@axe-core/playwright` in tests ([axe-core](https://github.com/dequelabs/axe-core)).
 - **Lighthouse's accessibility score** is “a weighted average of all accessibility audits”. Each audit passes or fails with no partial credit, and manual audits aren't scored ([scoring](https://developer.chrome.com/docs/lighthouse/accessibility/scoring)).
 - **[Pa11y](https://pa11y.org/)** runs the same kind of checks from the command line and in continuous integration.
 
