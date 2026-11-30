@@ -134,8 +134,8 @@ Agents converge on the middle. Give them the edges, and keep the choice with a p
 2. **Ask for three directions that differ on a named axis,** such as quiet ↔ loud, editorial ↔ product or geometric ↔ hand-made. Three variations of the same idea teach nothing.
 3. **Make each direction explain itself.** It states its bold move, the tension it leans towards and the reference it takes from.
 4. **Render them side by side** with `npm run review`, at real sizes and in each theme.
-5. **Score them with the [taste rubric](evals/taste-rubric.md).** An agent's scores are notes for the reviewer, never the decision.
-6. **A person chooses.** Record what was chosen and why, and what was rejected and why, in a taste log beside the kit. The chosen direction joins the references. The rejected ones become anti-references, so taste builds up from round to round.
+5. **Have a separate checker score them** with the [taste rubric](evals/taste-rubric.md): a second agent session that starts fresh and sees only what is written in the repository. Directions that fail a gate go back to the maker before a person sees them. The checker's scores are notes for the reviewer, never the decision ([FIELD-GUIDE.md](FIELD-GUIDE.md#one-loop-for-making-new-things)).
+6. **A person chooses.** Record what was chosen and why, and what was rejected and why, in a taste log beside the kit. The chosen direction joins the references. The rejected ones become anti-references, so taste builds up from round to round. When the person corrects a direction, write the correction into the tensions or anti-references, not only the chat.
 7. **Then make it correct.** Run lint and the accessibility checks. A beautiful direction that fails them isn't finished ([ACCESSIBILITY.md](ACCESSIBILITY.md)).
 
 **Prompt for a coding assistant**
@@ -145,8 +145,8 @@ Read CRAFT.md, our mood board and taste log, and the brief for <surface>. Propos
 directions that differ along <axis>. For each, state its one bold move, the tension it leans
 towards and the references it draws on, and check it against our anti-references and the
 defaults list. Build each with the kit's roles and components only. Render all three side by
-side with npm run review, and score them with evals/taste-rubric.md, pointing at the element
-behind each score. Don't pick one. I'll choose, and you'll record the choice and the reasons
+side with npm run review. Then start a separate session to score them with
+evals/taste-rubric.md, pointing at the element behind each score. Don't pick one. I'll choose, and you'll record the choice and the reasons
 in the taste log.
 ```
 

@@ -37,12 +37,19 @@ Don't add the scores up. A direction with a 4 for point of view and a 2 for fini
 
 ## Prompt for a reviewing agent
 
+Run this in a fresh session, not the one that made the directions. An agent grading its own work scores it too kindly, and it reads the conversation instead of the written direction ([field guide](../FIELD-GUIDE.md#one-loop-for-making-new-things)).
+
 ```text
-Review <directions> with evals/taste-rubric.md. First confirm both gates from the lint and
-review output, and stop if either fails. Then score each criterion from 1 to 4. For every
-score, name the element and the reference, tension or anti-reference behind it. List the
-defaults from CRAFT.md that you can see. End with the single change that would most improve
-each direction. Don't recommend a winner. A person decides.
+You are the checker. You didn't make <directions>, and you haven't seen the conversation that
+made them. Review them with evals/taste-rubric.md, using only what is written in this
+repository: the brief, the sketchbook's answers, the tensions, the anti-references and the
+taste log. First confirm both gates from the lint and review output. If a direction fails a
+gate or repeats an anti-reference, send it back to the maker with the reason. After two
+rounds, stop and report it as dropped, with one line saying why. Then score each remaining
+direction from 1 to 4 on each criterion. For every score, name the element and the reference,
+tension or anti-reference behind it. List the defaults from CRAFT.md that you can see. End
+with the single change that would most improve each direction. Don't recommend a winner.
+A person decides.
 ```
 
 ## Record the outcome
@@ -52,8 +59,12 @@ Add an entry to the taste log:
 ```markdown
 ## <date>: <surface>
 - Directions reviewed: A (<axis end>), B, C
+- Dropped by the checker: <direction, and the one-line reason, or none>
 - Chosen: B, because <reason in the brief's terms>
 - Rejected: A, because <reason>. It joins the anti-references.
+- Outcome: <taken as is / edited / rejected>. <What the person changed, and the rule it was written into.>
 - Next fix: <the one change>
-- Reviewed by: <person>, with scores from <agent or person>
+- Reviewed by: <person>, with scores from <checker agent or person>
 ```
+
+The outcome line shows whether anyone is still looking. If a loop's results have been taken as is for a month, look hard at the next one before accepting it.

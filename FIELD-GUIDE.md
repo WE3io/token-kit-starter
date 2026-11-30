@@ -72,6 +72,29 @@ Every sheet describes the same loop for making something new, whether it's an ic
 
 When something goes wrong, find the step it skipped. Most problems are a missing rule in step 1 or a skipped person in step 5.
 
+**The six pieces of a loop.** Writing about agent loops for product teams, Aakash Gupta gives every loop the same pieces: “A trigger, a skill file, a maker, a checker, a gate, a state file. Most people build the first three and then wonder why the output never gets better” ([LinkedIn, 30 September 2026](https://www.linkedin.com/posts/aagupta_pm-is-now-the-slowest-part-of-an-ai-native-activity-7511098417482244096-O94U)). They map onto the steps above:
+
+| Piece | In this loop |
+| --- | --- |
+| Trigger | What starts a round: a brief, a request, a token change or a date. Making usually starts from a brief. Looking after the kit runs on changes and dates ([Look after the kit](#look-after-the-kit)). |
+| Rules | Step 1: the sheets, style files, mood board, tensions and anti-references. They play the part of his skill file. |
+| Maker | Step 2: the agent or person who generates the options. |
+| Checker | Steps 3 and 4, plus a second agent that reviews the options before a person sees them. |
+| Gate | Step 5: a person chooses. |
+| State | Step 6: the taste log, provenance files and decision records. The next round starts from them. |
+
+**Keep the maker and the checker apart.** Anthropic calls this the evaluator-optimizer workflow: “one LLM call generates a response while another provides evaluation and feedback in a loop”. It is “particularly effective when we have clear evaluation criteria” ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)). The [taste rubric](evals/taste-rubric.md)'s two gates and the anti-references are those criteria. Don't let the maker grade its own work. Research on self-preference found cases where “an LLM evaluator scores its own outputs higher than others' while human annotators consider them of equal quality” ([Panickssery, Bowman and Feng, 2024](https://arxiv.org/abs/2404.13076)).
+
+- **Start the checker fresh.** Use a second agent session with none of the maker's conversation.
+- **Give it only what's written in the repository:** the brief, the sketchbook's answers, the tensions, the anti-references, the taste log and the rubric. A checker can only grade against sources it trusts. If the direction lives in a chat, it grades against whatever it happens to find.
+- **Send failures back.** An option that fails a gate, or repeats something the anti-references rule out, goes back to the maker with the checker's notes. Allow two rounds at most. Then stop and show the person.
+- **Show the person what passed,** plus one line for each dropped option saying why it was dropped. Nothing is hidden, only sorted.
+- **The checker's scores are notes.** It never chooses.
+
+**Fix the rules, not the chat.** Gupta's first rule: “Never correct a loop in chat. Write the fix into the skill file, where it compounds.” When a person corrects a result, for example “too loud” or “not that green”, write the correction into the rule it belongs to: an anti-reference, a tension, a style file or a sheet. Show the person the change before you keep it. A correction left in a chat helps one round. A correction in the rules helps every round after it. Because it changes every later result, test it like code, with [the rule-change check](evals/rule-changes.md).
+
+**Retire what nobody edits.** His second rule: “Retire any loop whose output you've stopped editing. Nobody is checking it anymore.” The taste log records each result as taken as is, edited or rejected. If a loop's results have been taken as is for a month, look hard at the next one. If it's genuinely good, keep the loop and spot-check it. If nobody is really looking, retire the loop.
+
 ## Adopt and release the kit
 
 1. **Move one complete surface.** Inventory its hard-coded values, migrate the repeated roles and document intentional exceptions. Sort each value by how close the nearest role is: identical, close or no role yet. A change meant to leave the page looking the same uses only identical swaps. Close matches are design decisions to review. Check the actual page before expanding to the next one.
@@ -96,4 +119,13 @@ A kit that many people use needs a way to accept changes, retire old parts and s
   - Every sheet records when its figures were checked.
   - `npm run freshness` flags dates older than six months and broken links. `--claims` lists the browser-support dates, prices and licence terms to verify again.
   - When you re-verify a sheet, update its date in the same commit.
+- **Run the upkeep as standing loops.** Some checks should run without anyone asking. Give each one a trigger, a check and a state file committed beside the kit, for example `loops/freshness.md`. The state file records the last run, what it found, what was done and what is still waiting. The next run reads it first and reports only what changed, so the same finding doesn't arrive every week.
+
+  | Loop | Trigger | Check | Findings go to |
+  | --- | --- | --- | --- |
+  | Token change | A commit that changes `tokens/` | `npm run check` and `npm run review`, compared with the last release's screenshots | Whoever made the change |
+  | Links and dates | Weekly | `npm run freshness -- --external` | The owner of each sheet |
+  | Candidate roles | Monthly | `npm run lint` on each site that uses the kit, collecting the one-off values it finds | The kit's owner. A value becomes a role when the need recurs. |
+
+  Any scheduler can fire the trigger: a scheduled job in continuous integration, a cron job on a server or an agent's scheduled task. On GitHub Actions, scheduled workflows run only on the default branch, and “In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days” ([GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)). A loop may fix a mechanical finding, such as a link that has moved, itself. Anything that changes a value or a rule waits for a person. Retire a standing loop whose findings nobody acts on, as you would one whose results nobody edits ([One loop for making new things](#one-loop-for-making-new-things)).
 - **Pass work on in writing.** When work moves between people or agent sessions, leave a dated note in `handoffs/`: what changed, what the next person needs to do, and what not to start.

@@ -42,7 +42,7 @@ This repository is the method: the sheets, the tools, the agent rules and the sk
 | --- | --- |
 | `docs/content.js` and its attachments | The sheets (`*.md`) and `evals/` |
 | `tokens/` and the generated CSS | `tools/`, `build.mjs`, `theme-css.mjs`, `contrast.mjs` |
-| Your brand notes: mood board, tensions, voice, taste log | The sketchbook app in `docs/` |
+| Your brand notes: mood board, tensions, voice, taste log, past briefs | The sketchbook app in `docs/` |
 | Your pages, assets and their provenance records | The rules in AGENTS.md, which your start page builds on |
 
 To take a later release, compare it with the one you started from and copy over the right-hand column only. When a project teaches something that would help every project, write it back into this starter without the project's specifics.
@@ -118,7 +118,7 @@ Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anyt
 | `npm run palette -- "#hex,…" --surface "#hex"` | A chart palette's lightness, chroma and contrast, and how far apart neighbouring colours stay with colour blindness ([DATA.md](DATA.md)) |
 | `npm run icons -- icons/ [--sheet]` | Icons against the written style in `icons/style.json`, with an optional contact sheet ([ICONS.md](ICONS.md)) |
 | `npm run assets -- assets/` | A provenance record and an allowed licence beside every image, video and font, plus each font's Reserved Font Names ([FONTS.md](FONTS.md)) |
-| [evals/](evals/) | Not code: the [taste rubric](evals/taste-rubric.md) for judging expressive work and the [cold-start test](evals/cold-start.md) for the start page |
+| [evals/](evals/) | Not code: the [taste rubric](evals/taste-rubric.md) for judging expressive work, the [cold-start test](evals/cold-start.md) for the start page and the [rule-change check](evals/rule-changes.md) for corrections written into the rules |
 | `npm run freshness` | Links and headings between files, and each sheet's “checked on” date. `--claims` lists dated claims to re-verify, `--external` requests outside links and `--baseline <feature>` looks up browser support |
 
 ## Specifications and implementation resources
