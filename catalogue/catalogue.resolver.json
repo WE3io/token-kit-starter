@@ -57,7 +57,7 @@
   },
   "modifiers": {
     "brand": {
-      "description": "Brands in a family",
+      "description": "Brands in a family (scenario: family). Each brand overrides its hues; roles and components follow.",
       "contexts": {
         "main": [],
         "second": [
@@ -69,7 +69,7 @@
       "default": "main"
     },
     "theme": {
-      "description": "Colour theme, with a more-contrast variant of each",
+      "description": "Colour theme (scenario: core), with a more-contrast variant of each for prefers-contrast: more (scenario: modes).",
       "contexts": {
         "light": [
           {
@@ -101,7 +101,7 @@
       "default": "light"
     },
     "motion": {
-      "description": "Motion preference",
+      "description": "Motion preference (scenario: core). Reduced sets durations to zero for prefers-reduced-motion.",
       "contexts": {
         "full": [],
         "reduced": [

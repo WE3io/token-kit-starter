@@ -2,19 +2,6 @@
   "palette": {
     "$type": "color",
     "$description": "A second brand in the family overrides its hues. Roles and components follow automatically.",
-    "$extensions": {
-      "io.github.we3io.kit": {
-        "piece": "Second brand",
-        "tier": "base",
-        "scenarios": [
-          "family"
-        ],
-        "decidedBy": [
-          "logos",
-          "colour"
-        ]
-      }
-    },
     "primary": {
       "100": {
         "$value": {
@@ -113,6 +100,17 @@
             28
           ],
           "hex": "#491b16"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.22,
+            0.052,
+            28
+          ],
+          "hex": "#2f100c"
         }
       },
       "$description": "The second brand's primary hue.",

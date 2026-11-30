@@ -113,7 +113,7 @@ flowchart TB
   F --> P["Product<br>COMPONENTS · DATA"]
   E --> CH["CHANNELS<br>email · social · print · slides · video · signage"]
   P --> CH
-  X["Across everything<br>CRAFT · WRITING · ACCESSIBILITY · PERFORMANCE"] -.-> E & P & CH
+  X["Across everything<br>CRAFT · WRITING · ACCESSIBILITY · PERFORMANCE · KIT"] -.-> E & P & CH
 ```
 
 Foundations hold the values. Brand elements and product components are built from them, and channels carry both into email, print, slides and beyond. Four sheets apply everywhere: craft and writing make the work good, and accessibility and performance make it work for everyone. The field guide, the worksheet, the agent guide and the partner sheet explain the method behind all of it.
@@ -131,6 +131,7 @@ Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anyt
 | `npm run icons -- icons/ [--sheet]` | Icons against the written style in `icons/style.json`, with an optional contact sheet ([ICONS.md](ICONS.md)) |
 | `npm run assets -- assets/` | A record of where every image, video and font came from, with a source link, plus each font's family and version |
 | [evals/](evals/) | Not code: the [taste rubric](evals/taste-rubric.md) for judging expressive work, the [cold-start test](evals/cold-start.md) for the start page, the [rule-change check](evals/rule-changes.md) for corrections written into the rules, and the [partner test](evals/partner.md) for whether an LLM pushes the thinking |
+| `npm run kit [-- x.resolver.json]` | Resolves every combination of a kit's resolver and checks each token type, composite, alias, `$root`, `$extends` and `$deprecated` against the Design Tokens format, plus colour-role contrast in every theme. Lists the pieces and modes ([KIT.md](KIT.md)) |
 | `npm run freshness` | Links and headings between files, and each sheet's “checked on” date. `--claims` lists dated claims to re-verify, `--external` requests outside links and `--baseline <feature>` looks up browser support |
 
 ## Specifications and implementation resources

@@ -162,14 +162,22 @@ const walk = (node, path) => {
       }
       continue;
     }
-    if (/[{}.]/.test(k)) problem(`${path}.${k}`, 'names may not contain { } or .');
     const p = path ? `${path}.${k}` : k;
+    if (/[{}.]/.test(k)) { problem(p, 'names may not contain { } or .'); continue; }
     if (isToken(v)) checkToken(v, p); else if (isObj(v)) walk(v, p);
   }
 };
+const groupType = path => { let node = tree, t; for (const p of path.split('.').slice(0, -1)) { if (node?.$type) t = node.$type; node = node?.[p]; } return node?.$type ?? t; };
 const checkToken = (t, path) => {
   tokenCount++;
-  const type = typeOf(path.replace(/\.\$root$/, '.$root'));
+  if (t.$deprecated !== undefined && !(typeof t.$deprecated === 'boolean' || typeof t.$deprecated === 'string')) problem(path, '$deprecated is true, false or a reason');
+  if (alias(t.$value)) {
+    const ref = t.$value.slice(1, -1), target = get(tree, ref);
+    if (!isToken(target)) return problem(path, `${t.$value} ${isObj(target) ? 'is a group; reference a token, or the group\'s .$root' : 'does not exist'}`);
+    const own = t.$type ?? groupType(path), resolved = typeOf(ref);
+    if (own && resolved && own !== resolved) return problem(path, `${t.$value} is ${resolved}, but this token is ${own}`);
+  }
+  const type = typeOf(path);
   if (!type) return problem(path, 'type cannot be determined');
   if (!checks[type]) return problem(path, `unknown type ${type}`);
   usedTypes.add(type);

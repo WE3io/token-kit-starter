@@ -16,7 +16,7 @@
       }
     },
     "page": {
-      "$value": "{palette.neutral.900}",
+      "$value": "{palette.neutral.950}",
       "$description": "The page background.",
       "$extensions": {
         "io.github.we3io.kit": {
@@ -70,7 +70,7 @@
       }
     },
     "surface": {
-      "$value": "{palette.neutral.800}",
+      "$value": "{palette.neutral.900}",
       "$description": "Cards and panels.",
       "$extensions": {
         "io.github.we3io.kit": {
@@ -79,7 +79,7 @@
       }
     },
     "surfaceRaised": {
-      "$value": "{palette.neutral.700}",
+      "$value": "{palette.neutral.800}",
       "$description": "Layers above the surface. In light themes a shadow does the work.",
       "$extensions": {
         "io.github.we3io.kit": {
@@ -88,7 +88,7 @@
       }
     },
     "surfaceSunken": {
-      "$value": "{palette.neutral.900}",
+      "$value": "{palette.neutral.950}",
       "$description": "Wells and inputs.",
       "$extensions": {
         "io.github.we3io.kit": {

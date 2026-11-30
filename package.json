@@ -15,6 +15,7 @@
     "palette": "node tools/palette.mjs",
     "icons": "node tools/icons.mjs",
     "assets": "node tools/assets.mjs",
+    "kit": "node tools/kit.mjs",
     "freshness": "node tools/freshness.mjs",
     "preview:kit": "node preview-kit.mjs"
   },

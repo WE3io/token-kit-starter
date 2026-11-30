@@ -1,7 +1,7 @@
 {
   "palette": {
     "$type": "color",
-    "$description": "Base colours. Each hue is a ramp from 100 (lightest) to 900 (darkest), numbered as in the DTCG Color module. Roles alias these steps; components never read them directly.",
+    "$description": "Base colours. Each hue is a ramp from 100 (lightest) to 950 (darkest), numbered as in the DTCG Color module. Roles alias these steps; components never read them directly.",
     "$extensions": {
       "io.github.we3io.kit": {
         "piece": "Palette",
@@ -114,6 +114,17 @@
           "hex": "#003520"
         }
       },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.22,
+            0.05,
+            160
+          ],
+          "hex": "#002112"
+        }
+      },
       "$description": "The primary brand hue.",
       "$root": {
         "$value": "{palette.primary.600}",
@@ -220,6 +231,17 @@
           "hex": "#431a33"
         }
       },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.22,
+            0.052,
+            345
+          ],
+          "hex": "#2b0f20"
+        }
+      },
       "$description": "The secondary brand hue.",
       "$root": {
         "$value": "{palette.secondary.600}",
@@ -324,6 +346,17 @@
             195
           ],
           "hex": "#023333"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.22,
+            0.036,
+            195
+          ],
+          "hex": "#012020"
         }
       },
       "$description": "The tertiary brand hue.",
@@ -445,6 +478,17 @@
           "hex": "#292c2f"
         }
       },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.22,
+            0.005,
+            250
+          ],
+          "hex": "#191b1d"
+        }
+      },
       "$description": "Greys with a trace of the brand hue. Pages, text and borders come from here."
     },
     "status": {
@@ -549,6 +593,17 @@
             "hex": "#50110e"
           }
         },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.22,
+              0.068,
+              28
+            ],
+            "hex": "#340a07"
+          }
+        },
         "$description": "Errors and destructive actions."
       },
       "warning": {
@@ -649,6 +704,17 @@
               70
             ],
             "hex": "#3f2501"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.22,
+              0.048,
+              70
+            ],
+            "hex": "#281600"
           }
         },
         "$description": "Warnings that still let someone continue."
@@ -753,6 +819,17 @@
             "hex": "#033515"
           }
         },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.22,
+              0.056,
+              150
+            ],
+            "hex": "#03210b"
+          }
+        },
         "$description": "Completed actions."
       },
       "info": {
@@ -853,6 +930,17 @@
               245
             ],
             "hex": "#012e4c"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.22,
+              0.052,
+              245
+            ],
+            "hex": "#021c31"
           }
         },
         "$description": "Neutral information."
