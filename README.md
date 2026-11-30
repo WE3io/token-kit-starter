@@ -32,10 +32,7 @@ This repository is the method: the sheets, the tools, the agent rules and the sk
 
 1. **Copy the starter.** Use the latest tagged release if there is one, or `main` until then. Note in the project's README which one you started from.
 2. **Clear out the starter's own history.** Delete `handoffs/` and `TODO.md`. Delete the Field Notes example pages once your own pages replace them.
-3. **Fill in the sketchbook, in order.**
-   1. Start with direction, audience and voice, using the workshop in [BRAND-GUIDE.md](BRAND-GUIDE.md#work-from-a-conversation-to-a-brand-decision).
-   2. Then work through the craft step in [CRAFT.md](CRAFT.md): mood board, tensions and anti-references.
-   3. Do the visual pages last.
+3. **Fill in the sketchbook.** Copy **Start a brand with your LLM** from the sketchbook's front page. The agent then follows [Starting or resuming a brand conversation](AGENTS.md#starting-or-resuming-a-brand-conversation): it starts from purpose and audience, or from whatever you bring, and asks one question at a time. Before the visual pages, work through [CRAFT.md](CRAFT.md) together: mood board, tensions and anti-references.
 
    Fill pages in the browser and use **Download book**. An agent can also write `docs/content.js` directly while you talk, and you review it in the browser.
 4. **Turn decisions into tokens.** Replace the example's values in `tokens/` with your own, following the sheets. Swatches in the book record choices. The token files are where pages read them from.
@@ -50,16 +47,15 @@ This repository is the method: the sheets, the tools, the agent rules and the sk
 
 To take a later release, compare it with the one you started from and copy over the right-hand column only. When a project teaches something that would help every project, write it back into this starter without the project's specifics.
 
-**Prompt for a coding assistant**
+**Prompt for a coding assistant,** to set up the copy. The sketchbook's kickoff prompt starts the brand conversation itself.
 
 ```text
 Copy https://github.com/WE3io/token-kit-starter into this project and read AGENTS.md first.
-We're setting up the brand and token kit for <project>: <what it is and who it's for>.
-Remove handoffs/ and TODO.md. Work with me through the sketchbook, starting with direction,
-audience and voice, using the workshop in BRAND-GUIDE.md. Ask me questions and write my
-answers into docs/content.js; don't invent them. Then follow CRAFT.md to build a mood board,
-tensions and anti-references with me. Only then replace the example tokens with ours, following
-COLOUR.md, FONTS.md and TYPOGRAPHY.md, and run npm run check and npm run review.
+Note in our README which release or commit you copied. Remove handoffs/ and TODO.md.
+Then start the brand conversation as AGENTS.md describes, and write my answers into
+docs/content.js; don't invent them. Before any visual page, work through CRAFT.md with me.
+Only then replace the example tokens with ours, following COLOUR.md, FONTS.md and
+TYPOGRAPHY.md, and run npm run check and npm run review.
 ```
 
 ## Bring the approach to your own site
