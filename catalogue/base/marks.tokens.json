@@ -49,7 +49,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": "{space.2}",
+      "$value": "{space.scale.2}",
       "$description": "Space between an icon and its label."
     },
     "family": {

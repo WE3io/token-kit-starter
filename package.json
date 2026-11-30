@@ -17,6 +17,7 @@
     "assets": "node tools/assets.mjs",
     "kit": "node tools/kit.mjs",
     "kit:book": "node tools/kit-book.mjs",
+    "kit:css": "node tools/kit-css.mjs",
     "freshness": "node tools/freshness.mjs",
     "preview:kit": "node preview-kit.mjs"
   },

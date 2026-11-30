@@ -16,7 +16,7 @@
       }
     },
     "page": {
-      "$value": "{palette.neutral.950}",
+      "$value": "{palette.neutral.900}",
       "$description": "The page background.",
       "$extensions": {
         "io.github.we3io.kit": {

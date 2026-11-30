@@ -62,7 +62,7 @@
       },
       "paddingInline": {
         "$type": "dimension",
-        "$value": "{spacing.inset}"
+        "$value": "{space.inset}"
       },
       "minHeight": {
         "$type": "dimension",
@@ -174,7 +174,7 @@
     },
     "padding": {
       "$type": "dimension",
-      "$value": "{spacing.insetStretch}"
+      "$value": "{space.insetStretch}"
     },
     "shadow": {
       "$type": "shadow",

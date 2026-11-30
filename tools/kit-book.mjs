@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { NS, isObj, isToken, get, loadResolver, applyExtends, checkTree, checkContrast, hexToSrgb, srgbToOklch, oklchToLinear } from './kit-lib.mjs';
+import { kitCss } from './kit-css.mjs';
 
 const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -233,9 +234,12 @@ for (const s of Object.values(resolver.sets)) s.sources = s.sources.filter(r => 
 writeFileSync(join(outDir, 'kit.resolver.json'), JSON.stringify(resolver, null, 2) + '\n');
 for (const a of assets) { const p = join(outDir, a.path); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, a.data); }
 
-// ---------- check what was written ----------
+// ---------- check what was written, then write the CSS ----------
 const problems = [];
 const problem = (w, m) => problems.push(`${w}: ${m}`);
+const built = kitCss(join(outDir, 'kit.resolver.json'));
+writeFileSync(join(outDir, 'kit.css'), built.css);
+built.problems.forEach(p => problems.push(`kit.css: ${p}`));
 const kit = loadResolver(join(outDir, 'kit.resolver.json'), problem);
 for (const choice of kit.permutations()) {
   const tree = applyExtends(kit.build(choice), problem);
@@ -247,7 +251,7 @@ for (const choice of kit.permutations()) {
 const counts = pieceRows.reduce((o, r) => ((o[r.status] = (o[r.status] ?? 0) + 1), o), {});
 const lines = [
   `# Kit report: ${main.name ?? main.id}`, '',
-  `Generated from \`${bookPath}\` into \`${outDir}/\`. Scenarios: ${[...scenarios].join(', ')}.${family.length ? ` Brands: ${[main, ...family].map(b => b.name ?? b.id).join(', ')}.` : ''}`, '',
+  `Generated from \`${bookPath}\` into \`${outDir}/\`, with \`kit.css\` (${built.count} custom properties). Scenarios: ${[...scenarios].join(', ')}.${family.length ? ` Brands: ${[main, ...family].map(b => b.name ?? b.id).join(', ')}.` : ''}`, '',
   `**Pieces:** ${counts.decided ?? 0} decided, ${counts.example ?? 0} still the catalogue's example, ${counts.book ?? 0} that live in the book.`, '',
   `**Decisions found in the book:** ${homes.kit.length} landed in kit tokens, ${homes.book.length} live in the book, ${homes.asset.length} travel with their assets, ${homes.preview.length} were preview settings${homes.none.length ? `, and **${homes.none.length} ${homes.none.length === 1 ? 'has' : 'have'} no home yet**` : ''}.`, '',
   '| Piece | Tier | Status | From |', '| --- | --- | --- | --- |',

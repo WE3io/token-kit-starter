@@ -1,4 +1,25 @@
 {
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": "{font.family.primary}",
+      "$description": "Headings and brand moments."
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": "{font.family.secondary}",
+      "$description": "Reading and interface text."
+    },
+    "utility": {
+      "$type": "fontFamily",
+      "$value": "{font.family.tertiary}",
+      "$description": "Labels, times and figures."
+    },
+    "code": {
+      "$type": "fontFamily",
+      "$value": "{font.family.mono}"
+    }
+  },
   "text": {
     "$type": "typography",
     "$description": "Text styles. Pages use these, never raw sizes. fontStyle and fontFeatures are kit extensions to the typography type.",
@@ -144,7 +165,7 @@
       }
     }
   },
-  "spacing": {
+  "space": {
     "$type": "dimension",
     "$description": "Spacing roles. Components use these, never the raw scale. Compact density overrides them.",
     "$extensions": {
@@ -170,28 +191,28 @@
       }
     },
     "inset": {
-      "$value": "{space.4}"
+      "$value": "{space.scale.4}"
     },
     "insetSquish": {
-      "$value": "{space.2}"
+      "$value": "{space.scale.2}"
     },
     "insetStretch": {
-      "$value": "{space.5}"
+      "$value": "{space.scale.5}"
     },
     "stack": {
-      "$value": "{space.4}"
+      "$value": "{space.scale.4}"
     },
     "inline": {
-      "$value": "{space.3}"
+      "$value": "{space.scale.3}"
     },
     "gutter": {
-      "$value": "{space.5}"
+      "$value": "{space.scale.5}"
     },
     "section": {
-      "$value": "{space.8}"
+      "$value": "{space.scale.8}"
     },
     "pageMargin": {
-      "$value": "{space.6}"
+      "$value": "{space.scale.6}"
     }
   },
   "control": {

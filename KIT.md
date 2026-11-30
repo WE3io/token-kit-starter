@@ -31,7 +31,7 @@ The format is a framework, not a fence. Where it doesn't yet cover something a b
 | Tier | Holds | Example | Rule |
 | --- | --- | --- | --- |
 | **Base** | Raw values: palette ramps, type, space, radius, shadows, motion, icons, logo rules, images, illustration, channel sizes | `palette.primary.700` | Only roles read the palette. |
-| **Alias** | Roles named by their job: colour roles per theme, icon, illustration, logo, image and chart colours, text styles, spacing roles, focus, dividers | `color.action`, `text.body`, `spacing.inset` | Pages and components read these. |
+| **Alias** | Roles named by their job: colour roles per theme, icon, illustration, logo, image and chart colours, text styles, spacing roles, focus, dividers | `color.action`, `text.body`, `space.inset` | Pages and components read these. |
 | **Component** | Recipes built from roles, with their states | `button.primary.hover.background` | Components read roles, never the palette. A variant uses `$extends`. |
 | **Book** | Decisions that live in the sketchbook rather than in tokens: purpose, positioning, voice, interface copy and records | `book.positioning` | Empty groups, so the kit still shows where each one lives. |
 
@@ -91,9 +91,28 @@ The same goes for a new study in the sketchbook: it isn't finished until its sav
 1. **It reads `docs/content.js`.** That includes shared pages and every brand.
 2. **It works out the scenarios** from the pages that are filled. `--with print,social` adds others.
 3. **It keeps the pieces those scenarios need,** and applies every saved decision through its `fedBy` link.
-4. **It writes `kit/`:** the token files, `kit.resolver.json`, any attachments as asset files, and `report.md`.
+4. **It writes `kit/`:** the token files, `kit.resolver.json`, `kit.css`, any attachments as asset files, and `report.md`.
 
 The report lists each piece as decided, still the catalogue's example, or living in the book. It shows each decision's home, any decision without one, and the result of checking the generated kit.
+
+## CSS
+
+`npm run kit:css` writes CSS custom properties from a kit's resolver. `npm run kit:book` runs it for you.
+1. **The default combination goes on `:root`.** Aliases stay as `var()` references (`--color-action: var(--palette-primary-700)`), so brands, themes and density compose.
+2. **Every other context becomes a data attribute** on `<html>`, holding only what changes: `data-theme`, `data-density`, `data-motion` and `data-brand`.
+3. **Without an attribute, the reader's own settings choose:**
+   - `prefers-color-scheme: dark` picks the dark theme;
+   - `prefers-contrast: more` picks the more-contrast theme;
+   - `prefers-reduced-motion: reduce` picks reduced motion.
+4. **Each text style gets a class,** such as `.text-body` or `.text-quote`, and fluid web sizes become `clamp()` between the small and extra-large breakpoints.
+5. **Composites become CSS values:**
+   - a border becomes `width style colour`;
+   - a shadow becomes the shadow list;
+   - a transition becomes `duration easing delay`, to use as `transition: opacity var(--transition-confirm)`;
+   - a gradient becomes `linear-gradient()`, with the angle and colour space from its extensions;
+   - a file becomes `url()`.
+
+The names follow the token paths: `color.onAction` becomes `--color-on-action`, and `space.inset` becomes `--space-inset`. The starter's example pages run unchanged on CSS built from the catalogue, in both themes, with no accessibility violations.
 
 ## Names
 
@@ -125,7 +144,7 @@ For example, a Field Notes "trail badge" isn't in the catalogue, but every part 
   "background": { "$type": "color", "$value": "{color.accent}" },
   "text": { "$type": "color", "$value": "{color.onAccent}" },
   "radius": { "$type": "dimension", "$value": "{radius.pill}" },
-  "paddingInline": { "$type": "dimension", "$value": "{spacing.insetSquish}" },
+  "paddingInline": { "$type": "dimension", "$value": "{space.insetSquish}" },
   "type": { "$type": "typography", "$value": "{text.caption}" }
 }
 ```

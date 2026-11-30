@@ -95,6 +95,14 @@ The goal now ends in a clean token kit. [KIT.md](../KIT.md) explains it. In shor
 
 I checked the saves by driving Chrome: they store, restore after a reload, and show on the spread.
 
+**CSS from a kit:** `npm run kit:css` (and `kit:book`) writes `kit.css`:
+- defaults go on `:root`;
+- other contexts become `data-theme`, `data-density`, `data-motion` and `data-brand`;
+- media queries follow the reader's settings;
+- each text style gets a class.
+
+Spacing roles are now `space.inset` and the rest, and fonts have roles by job (`font.display`, `font.body`), matching the names AGENTS.md already used. The example pages run unchanged on CSS built from the catalogue.
+
 **The rule from here:** a study isn't finished until every field it saves has a home. Add a `fedBy` link to a catalogue piece, or to a book piece for words, then run `npm run kit:book` on a test book.
 
 - [ ] Look over the two study changes and adjust the wording or layout to suit the sketchbook.
