@@ -10,6 +10,7 @@ function iconStudy(topic,page) {
   hint.id = 'icon-file-hint'; upload.setAttribute('aria-describedby',hint.id);
   const mode = el('select');
   for (const [name,value] of [['Theme ink','ink'],['Original artwork','original'],['Palette blend','blend']]) mode.add(new Option(name,value));
+  if (['ink','original','blend'].includes(page.iconStudy?.mode)) mode.value = page.iconStudy.mode;
   const modeLabel = el('label','Preview colour '); modeLabel.append(mode);
   const hide = el('input'); hide.type = 'checkbox';
   const hideLabel = el('label'); hideLabel.append(hide,document.createTextNode(' Hide action labels'));
@@ -96,13 +97,14 @@ function iconStudy(topic,page) {
     const updated = {...pageFor(topic)};
     if (icons.length) updated.iconSet = icons;
     else delete updated.iconSet;
+    updated.iconStudy = {mode:mode.value};
     const stored = writePage(topic,has(updated) ? updated : null);
     render();
     $('icon-files').focus({preventScroll:true});
-    const message = icons.length ? 'Icon set saved.' : 'Icon set removed.';
+    const message = icons.length ? 'Icon set saved.' : 'Icon colour saved.';
     $('icon-status').textContent = stored ? message : 'Saved in this tab. Download your book to keep these changes.';
   };
-  mode.onchange = drawSheet; hide.onchange = drawSheet;
+  mode.onchange = () => { drawSheet(); markEdited(); }; hide.onchange = drawSheet;
   const controls = el('div','','icon-upload'); controls.append(add,upload,hint);
   lab.append(controls,status,title,options,modeNote,sheet,list,save);
   drawList(); drawSheet();

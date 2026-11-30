@@ -494,7 +494,8 @@
           ],
           "decidedBy": [
             "layout",
-            "motion"
+            "motion",
+            "illustration"
           ],
           "home": "book",
           "fedBy": [
@@ -508,6 +509,10 @@
             },
             {
               "field": "motion.motionStudy.still",
+              "as": "preview"
+            },
+            {
+              "field": "illustration.illustrationStudy.source",
               "as": "preview"
             }
           ]

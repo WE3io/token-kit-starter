@@ -113,6 +113,9 @@ function brandSpread(topic,page) {
       graphicPattern(tiles,graphic.motif,graphic.seed); strip.append(tiles); ticket.append(strip); feature.append(ticket);
     }
     fact('Motif',graphic.motif); fact('Placement',graphic.crop); fact('Pattern seed',graphic.seed); fact('Heading',graphic.headline); }
+  const drawing = page.illustrationStudy;
+  if (drawing) { fact('Drawing',drawing.source); fact('Thread accent',drawing.accent ? 'Brand colour' : 'Ink only'); }
+  if (page.iconStudy) fact('Icon colour',page.iconStudy.mode);
   const product = page.productStudy;
   if (product) {
     const fields = {action:'Action',job:'Use',reason:'Unavailable when',density:'Spacing',label:'Field',error:'Correction',success:'Confirmation',question:'Question',unit:'Unit',summary:'Takeaway',rows:'Counts',seriesLight:'Light chart ink',seriesDark:'Dark chart ink',paper:'Paper',language:'Language',passage:'Passage',task:'Task',tester:'Reviewer',date:'Date'};

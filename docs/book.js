@@ -42,7 +42,7 @@ function pageFor(topic) {
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || Object.values(page.roles || {}).some(Boolean))); }
+function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -347,6 +347,8 @@ $('form').onsubmit = async event => {
   if (Object.keys(roles).length) page.roles = roles;
   const old = pageFor(active) || {};
   if (active.id === 'icons' && old.iconSet?.length) page.iconSet = old.iconSet;
+  if (active.id === 'icons' && old.iconStudy) page.iconStudy = old.iconStudy;
+  if (active.id === 'illustration' && old.illustrationStudy) page.illustrationStudy = old.illustrationStudy;
   if (old.websiteComposition) page.websiteComposition = true;
   if (old.productStudy) page.productStudy = old.productStudy;
   if (active.id === 'graphics' && old.graphicStudy) page.graphicStudy = {...old.graphicStudy};

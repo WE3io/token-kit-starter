@@ -31,10 +31,12 @@ function illustrationStudy(page) {
   source.id = 'drawing-source';
   for (const [value,item] of Object.entries(examples)) source.add(new Option(item.label,value));
   if (ownArt) { source.add(new Option('Your artwork','own')); source.value = 'own'; }
+  const saved = page.illustrationStudy || {};
+  if ([...source.options].some(option => option.value === saved.source)) source.value = saved.source;
   const sourceLabel = el('label','Drawing'); sourceLabel.append(source);
   const primary = pageFor({id:'colour'})?.roles?.primary;
   const hasPrimary = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(primary);
-  const tint = el('input'); tint.type = 'checkbox';
+  const tint = el('input'); tint.type = 'checkbox'; tint.checked = !!saved.accent;
   const tintLabel = el('label','','drawing-tint');
   tintLabel.append(tint,document.createTextNode(hasPrimary ? 'Try your primary colour on the thread' : 'Try a blue thread accent'));
   if (hasPrimary) lab.style.setProperty('--thread-trial',primary);
@@ -70,8 +72,16 @@ function illustrationStudy(page) {
       sheet.append(panel);
     }
   }
+  const save = el('button','Save drawing choices'); save.id = 'save-illustration-proof';
+  const receipt = el('span'); receipt.id = 'illustration-receipt'; receipt.setAttribute('role','status');
+  save.onclick = () => {
+    const topic = {id:'illustration'};
+    const stored = writePage(topic,{...pageFor(topic),illustrationStudy:{source:source.value,accent:tint.checked}});
+    render(); $('save-illustration-proof')?.focus({preventScroll:true});
+    $('illustration-receipt').textContent = stored ? 'Drawing choices saved.' : 'Saved in this tab. Download your book to keep them.';
+  };
   source.onchange = paint; tint.onchange = paint;
-  lab.append(library,controls,title,reading,sheet);
+  lab.append(library,controls,title,reading,sheet,save,receipt);
   paint();
   return lab;
 }
