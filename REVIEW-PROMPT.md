@@ -3,11 +3,11 @@
 Use this prompt with an LLM that can read your checkout. The project owner supplies the brief and chooses a direction. The reviewer may use a disposable copy to test the experience. Keep customer material in the project that owns it.
 
 ```text
-Review this starter as a designer, a token-system maintainer and a first-time brand owner. Our priorities, in order, are reusable decisions that keep a project on mission, a beautiful book that demonstrates those decisions, and conversations and tools that help someone reach them.
+Review this starter as a designer, a token-system maintainer and a first-time brand owner. Our goal is to help a person create a distinctive brand experience with an LLM and carry it into everything they make, whether they start from a blank page, an inherited brand or anywhere in between. Judge the starter against that: the conversations and the book that make the brand, the guides behind them, and the token kit that carries each decision into repeated use.
 
 Read AGENTS.md, README.md, BRAND-GUIDE.md, FIELD-GUIDE.md and CRAFT.md. Inspect the token sources, generated output, both example pages, the sketchbook and the guides for the topics you test. Record the revision. Identify which evidence you inspected directly and which claims still need a person. Keep the review read-only in the shared project.
 
-1. Begin with a blank book. What is the first question a person can answer from experience? Follow one situation through audience, mission, invitation and a website. Which decisions are missing? Where does the starter accidentally supply the brand's taste or make an optional chapter feel compulsory?
+1. Begin with a blank book. What is the first question a person can answer from experience? Follow one situation through audience, mission, invitation and a website. Which decisions are missing? Where does the starter accidentally supply the brand's taste or make an optional chapter feel compulsory? Then start again as someone inheriting a defined brand. Can they record what's fixed, change one part, and see it carry through?
 
 2. Follow one choice into production. Trace a repeated decision from its rationale to a named role, values for supported themes, generated output and two places that consume it. Change the source in a disposable copy. Check what actually changes and what remains independent. Locate the equivalent homes for copy, logo files and permissions. Repeat the ownership question for a single brand and for a parent with one child. Which decisions can be inherited or overridden?
 

@@ -37,7 +37,7 @@ Don't add the scores up. A direction with a 4 for point of view and a 2 for fini
 
 ## Prompt for a reviewing agent
 
-Run this in a fresh session, not the one that made the directions. An agent grading its own work scores it too kindly, and it reads the conversation instead of the written direction ([field guide](../FIELD-GUIDE.md#one-loop-for-making-new-things)).
+For a fairer read, run this in a fresh session, not the one that made the directions. An agent grading its own work scores it too kindly, and it reads the conversation instead of the written direction ([field guide](../FIELD-GUIDE.md#one-loop-for-making-new-things)).
 
 ```text
 You are the checker. You didn't make <directions>, and you haven't seen the conversation that

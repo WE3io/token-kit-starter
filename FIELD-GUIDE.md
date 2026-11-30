@@ -67,7 +67,7 @@ Every sheet describes the same loop for making something new, whether it's an ic
 2. **Generate options,** usually three, that differ on purpose.
 3. **Render them side by side** at real sizes, in every theme and width: `npm run review`, or the sheet's own contact sheet.
 4. **Run the checks a script can run:** `npm run check`, `lint`, `palette`, `icons`, `assets`.
-5. **A person chooses.** Use the [taste rubric](evals/taste-rubric.md) for expressive work. An agent never marks a manual check or a taste decision as done.
+5. **A person chooses.** The [taste rubric](evals/taste-rubric.md) can help with expressive work. An agent never marks a manual check or a taste decision as done.
 6. **Record the decision** and where the result came from: the provenance file, the taste log or the decision record. The chosen option becomes part of the seed for the next round.
 
 When something goes wrong, find the step it skipped. Most problems are a missing rule in step 1 or a skipped person in step 5.
@@ -79,11 +79,11 @@ When something goes wrong, find the step it skipped. Most problems are a missing
 | Trigger | What starts a round: a brief, a request, a token change or a date. Making usually starts from a brief. Looking after the kit runs on changes and dates ([Look after the kit](#look-after-the-kit)). |
 | Rules | Step 1: the sheets, style files, mood board, tensions and anti-references. They play the part of his skill file. |
 | Maker | Step 2: the agent or person who generates the options. |
-| Checker | Steps 3 and 4, plus a second agent that reviews the options before a person sees them. |
+| Checker | Steps 3 and 4, plus, when you want a second opinion, another agent that reviews the options before a person sees them. |
 | Gate | Step 5: a person chooses. |
 | State | Step 6: the taste log, provenance files and decision records. The next round starts from them. |
 
-**Keep the maker and the checker apart.** Anthropic calls this the evaluator-optimizer workflow: “one LLM call generates a response while another provides evaluation and feedback in a loop”. It is “particularly effective when we have clear evaluation criteria” ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)). The [taste rubric](evals/taste-rubric.md)'s two gates and the anti-references are those criteria. Don't let the maker grade its own work. Research on self-preference found cases where “an LLM evaluator scores its own outputs higher than others' while human annotators consider them of equal quality” ([Panickssery, Bowman and Feng, 2024](https://arxiv.org/abs/2404.13076)).
+**For a second opinion, keep the maker and the checker apart.** It's optional, and worth doing when a round matters, such as a new direction. Anthropic calls this the evaluator-optimizer workflow: “one LLM call generates a response while another provides evaluation and feedback in a loop”. It is “particularly effective when we have clear evaluation criteria” ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)). The [taste rubric](evals/taste-rubric.md)'s two gates and the anti-references are those criteria. Don't let the maker grade its own work. Research on self-preference found cases where “an LLM evaluator scores its own outputs higher than others' while human annotators consider them of equal quality” ([Panickssery, Bowman and Feng, 2024](https://arxiv.org/abs/2404.13076)).
 
 - **Start the checker fresh.** Use a second agent session with none of the maker's conversation.
 - **Give it only what's written in the repository:** the brief, the sketchbook's answers, the tensions, the anti-references, the taste log and the rubric. A checker can only grade against sources it trusts. If the direction lives in a chat, it grades against whatever it happens to find.

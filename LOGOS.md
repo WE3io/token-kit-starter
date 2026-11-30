@@ -161,9 +161,9 @@ A coding assistant asked to “make a logo” writes SVG shapes by hand, and the
 **Prompt for a coding assistant**
 
 ```text
-Don't draw a logo yourself in SVG. Read the brief in BRAND-GUIDE.md and LOGOS.md. Write six
+Read the brief in BRAND-GUIDE.md and LOGOS.md. Sketch three rough marks in SVG, and write six
 prompts for an image model that describe the qualities we named, each a different direction,
-asking for a flat mark in one colour with no text. When I've picked and redrawn a mark, clean
+asking for a flat mark in one colour with no text. Tell me which you'd develop and why. When I've picked and redrawn a mark, clean
 the SVG, crop it to the artwork, build the lockups with our brand font, make the favicon and
 app icon set, and draft the logo section's rules for me to review.
 ```

@@ -20,7 +20,7 @@ Choose briefs that pull in different directions: a quiet page and a loud one, a 
 ## Rerun the past briefs
 
 1. Start a fresh agent session for each brief, as in the [cold-start test](cold-start.md). Give it the brief and nothing else.
-2. Generate options as usual, then have a separate checker review them with the [taste rubric](taste-rubric.md).
+2. Generate options as usual, and review them with the [taste rubric](taste-rubric.md).
 3. Put each new result beside the one chosen before, at the same size, in each theme.
 
 ## Judge

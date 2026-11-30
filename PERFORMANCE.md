@@ -1,6 +1,6 @@
 # Performance and sustainability
 
-A brand is also how fast it arrives. A page that takes five seconds to show its headline, or jumps as fonts and images load, feels careless however good it looks. Every byte also costs energy, on servers, networks and the visitor's device. A token kit makes many of these decisions once: how many font files to load, which image formats and ratios to use, how much motion to run. This sheet covers what to measure, what to budget, and the choices in fonts, images and motion that matter most. Figures were checked on 29 November 2026.
+A brand is also how fast it arrives. A page that takes five seconds to show its headline, or jumps as fonts and images load, feels careless however good it looks. Every byte also costs energy, on servers, networks and the visitor's device. A token kit makes many of these decisions once: how many font files to load, which image formats and ratios to use, how much motion to run. This sheet covers what to measure, what to budget, and the choices in fonts, images and motion that matter most. Use it in an optimisation pass once the design is close to final. While you're exploring, don't let a budget hold an idea back. Figures were checked on 29 November 2026.
 
 ## What to measure
 

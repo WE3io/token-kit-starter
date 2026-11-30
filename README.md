@@ -1,8 +1,18 @@
-# Token kit starter
+# Brand sketchbook and token kit
 
-Give recurring design decisions a name and keep their values in one place. A button asks for the **action** colour. Each theme decides what that colour is. The website and its style guide read the same generated stylesheet, so you can change both with one edit.
+**Make a distinctive brand with an LLM, and carry it into everything you make.** Work out who you are and who you serve, make the creative calls together, then let one set of decisions run through your website, documents, social posts and print.
 
-## Colour in your brand book
+Start wherever you are: a blank page, a brand you've inherited and want to change, or anything in between. Work on whichever section matters most today. Each decision adds to the book and carries through everything already made.
+
+There are three parts:
+
+- **The [brand sketchbook](https://token-kit-starter.vercel.app/)** is where the brand gets made. Its six chapters run from purpose and audience to applications, and each page starts with a conversation.
+- **The sheets,** such as [CRAFT.md](CRAFT.md), [WRITING.md](WRITING.md) and [COLOUR.md](COLOUR.md), hold the know-how an LLM draws on for each page.
+- **The token kit** gives each recurring decision a name and keeps its value in one place. A button asks for the **action** colour, and each theme decides what that colour is, so one edit changes every page that uses it.
+
+Checks for quality, accessibility and speed come in as the work gets close to final.
+
+## The brand sketchbook
 
 [Open the interactive brand sketchbook](https://token-kit-starter.vercel.app/) or its [References index](https://token-kit-starter.vercel.app/#references). For offline use, open `docs/index.html` from your clone. Each dot matrix page explains a brand decision, why it matters and one way to begin. Write your mission, try two palette swatches, preview a typeface or place your mark. Untouched pages keep their prompts. The optional product chapter goes deeper into interaction, evidence and accessibility.
 
@@ -10,33 +20,17 @@ Give recurring design decisions a name and keep their values in one place. A but
 
 **Starting a new project with an LLM?** Hand your agent [this repository](https://github.com/WE3io/token-kit-starter) and [the sketchbook](https://token-kit-starter.vercel.app/). Open **Start a brand with your LLM** on the front page for a copyable kickoff. Begin with your audience and purpose, or bring the material you already have. Move between topics as decisions arise. The agent can record choices in your own project copy or give you the exact page and wording to save. Each topic leads with the page you are making. Its tools, worked example and sources open underneath. **Read brand book** gathers the included entries from this browser or clone into a reading edition. [Review the whole system with an LLM](REVIEW-PROMPT.md)
 
-## Try it in five minutes
-
-1. Download this repository from **Code → Download ZIP** and extract it, or clone it. Open `example/index.html` in your browser. The example works offline with the included stylesheet.
-2. Open **Style guide**. Compare its primary link with the one on the example page. Try **Dark theme** on each page and use Tab to see keyboard focus.
-3. To change the design, install Node.js 22 or newer. In the repository directory, run `npm ci`. In [the light theme](tokens/light.tokens.json), change the action alias from `{palette.pine}` to `{palette.plum}`.
-4. Run `npm run build` and refresh both pages. Their light-theme links and primary actions turn plum together. Switch to dark and the action still uses seafoam. Run `npm run check` to check that the committed stylesheet matches the sources and that text, links, status colours, borders, the action label and focus have enough contrast on every surface in both themes. Try `{palette.seafoam}` in the light theme to see the check fail.
-
-| Where to look | What you own there |
-| --- | --- |
-| [Foundations](tokens/foundations.tokens.json) | Palette, font families and spacing values that may serve several roles. |
-| [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names. The core six are page, text, action, on-action, link and focus. The second stage adds surfaces (plain, raised and sunken), border, muted text and four status colours. Each theme assigns values by reference. |
-| [Build](build.mjs) | Style Dictionary reads one theme with the shared foundations and emits CSS variables. Repeat for the second theme. This build selects the themes explicitly. |
-| [Contrast check](contrast.mjs) | The colour pairs a visitor reads together and the contrast each pair needs: every text and status colour on every surface, focus and borders at 3:1, and the action label on its fill. |
-| [Page styles](example/site.css) | Layout and recipes. The same primary action uses `var(--color-action)` and `var(--color-on-action)` everywhere. |
-| [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the [generated stylesheet](example/tokens.css). Edit their content independently. |
-
 ## Start a new project
 
 This repository is the method: the sheets, the tools, the agent rules and the sketchbook app. Each new project gets its own copy and fills in its own content. The sketchbook works the same way in every copy. Only `docs/content.js`, which holds the answers, belongs to the project.
 
 1. **Copy the starter.** Use the latest tagged release if there is one, or `main` until then. Note in the project's README which one you started from.
-2. **Clear out the starter's own history.** Delete `handoffs/` and `TODO.md`. Delete the Field Notes example pages once your own pages replace them.
-3. **Fill in the sketchbook.** Copy **Start a brand with your LLM** from the sketchbook's front page. The agent then follows [Starting or resuming a brand conversation](AGENTS.md#starting-or-resuming-a-brand-conversation): it starts from purpose and audience, or from whatever you bring, and asks one question at a time. Before the visual pages, work through [CRAFT.md](CRAFT.md) together: mood board, tensions and anti-references.
+2. **Clear out the starter's own history.** Delete `handoffs/`, `TODO.md` and `MAINTAINING.md`. Delete the Field Notes example pages once your own pages replace them.
+3. **Fill in the sketchbook.** Copy **Start a brand with your LLM** from the sketchbook's front page. The agent then follows [Starting or resuming a brand conversation](AGENTS.md#starting-or-resuming-a-brand-conversation): it starts from purpose and audience, or from whatever you bring, and asks one question at a time. Inheriting a brand? Bring its guide, site or files, and the agent records what's already decided before anything changes. Start in any chapter, and each new decision carries back through the pages already made. When you reach the visual pages, [CRAFT.md](CRAFT.md) helps with a mood board, tensions and anti-references.
 
    Fill pages in the browser and use **Download book**. An agent can also write `docs/content.js` directly while you talk, and you review it in the browser.
 4. **Turn decisions into tokens.** Replace the example's values in `tokens/` with your own, following the sheets. Swatches in the book record choices. The token files are where pages read them from.
-5. **Check and record.** Run `npm run check` and `npm run review`. Write the project's own start page from [AGENTS.md](AGENTS.md).
+5. **Check and record** as the work gets close to final. Run `npm run check` and `npm run review`. Write the project's own start page from [AGENTS.md](AGENTS.md).
 
 | Yours: replace and keep | From the starter: keep, and update from newer releases |
 | --- | --- |
@@ -51,12 +45,28 @@ To take a later release, compare it with the one you started from and copy over 
 
 ```text
 Copy https://github.com/WE3io/token-kit-starter into this project and read AGENTS.md first.
-Note in our README which release or commit you copied. Remove handoffs/ and TODO.md.
-Then start the brand conversation as AGENTS.md describes, and write my answers into
-docs/content.js; don't invent them. Before any visual page, work through CRAFT.md with me.
-Only then replace the example tokens with ours, following COLOUR.md, FONTS.md and
-TYPOGRAPHY.md, and run npm run check and npm run review.
+Note in our README which release or commit you copied. Remove handoffs/, TODO.md and
+MAINTAINING.md. Then start the brand conversation as AGENTS.md describes, from wherever I am,
+and write my answers into docs/content.js; don't invent them. When we reach the visual pages,
+use CRAFT.md with me. Turn decisions into tokens as they settle, following COLOUR.md,
+FONTS.md and TYPOGRAPHY.md, and run npm run check and npm run review at milestones.
 ```
+
+## See the token kit work in five minutes
+
+1. Download this repository from **Code → Download ZIP** and extract it, or clone it. Open `example/index.html` in your browser. The example works offline with the included stylesheet.
+2. Open **Style guide**. Compare its primary link with the one on the example page. Try **Dark theme** on each page and use Tab to see keyboard focus.
+3. To change the design, install Node.js 22 or newer. In the repository directory, run `npm ci`. In [the light theme](tokens/light.tokens.json), change the action alias from `{palette.pine}` to `{palette.plum}`.
+4. Run `npm run build` and refresh both pages. Their light-theme links and primary actions turn plum together. Switch to dark and the action still uses seafoam. Run `npm run check` to check that the committed stylesheet matches the sources and that text, links, status colours, borders, the action label and focus have enough contrast on every surface in both themes. Try `{palette.seafoam}` in the light theme to see the check fail.
+
+| Where to look | What you own there |
+| --- | --- |
+| [Foundations](tokens/foundations.tokens.json) | Palette, font families and spacing values that may serve several roles. |
+| [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names. The core six are page, text, action, on-action, link and focus. The second stage adds surfaces (plain, raised and sunken), border, muted text and four status colours. Each theme assigns values by reference. |
+| [Build](build.mjs) | Style Dictionary reads one theme with the shared foundations and emits CSS variables. Repeat for the second theme. This build selects the themes explicitly. |
+| [Contrast check](contrast.mjs) | The colour pairs a visitor reads together and the contrast each pair needs: every text and status colour on every surface, focus and borders at 3:1, and the action label on its fill. |
+| [Page styles](example/site.css) | Layout and recipes. The same primary action uses `var(--color-action)` and `var(--color-on-action)` everywhere. |
+| [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the [generated stylesheet](example/tokens.css). Edit their content independently. |
 
 ## Bring the approach to your own site
 
@@ -89,8 +99,8 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 - **Setting up a logo?** The [logo sheet](LOGOS.md) covers what a logo section decides, strong public examples, favicon and app icon specifications, tools an agent can run and how to explore marks with AI image models.
 - **Writing the words?** The [writing sheet](WRITING.md) covers voice and tone, plain language, buttons, links and error messages, inclusive language, and writing for translation and right-to-left scripts.
 - **Taking the kit beyond the website?** The [channels sheet](CHANNELS.md) covers email and dark mode, social and link-preview sizes, print colour, bleed and PDF/X, slides, video captions, signage and merchandise.
-- **Keeping it fast?** The [performance sheet](PERFORMANCE.md) covers Core Web Vitals, budgets, fonts, images, motion and the W3C's Web Sustainability Guidelines.
-- **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It covers bringing this approach into a project and the rules for building with a kit. The [cold-start test](evals/cold-start.md) checks whether a fresh agent can use your kit from that page alone.
+- **Keeping it fast?** The [performance sheet](PERFORMANCE.md) covers Core Web Vitals, budgets, fonts, images, motion and the W3C's Web Sustainability Guidelines. Use it in an optimisation pass once the design is close to final.
+- **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It sets out the goal and three phases: explore the brand, build it into roles and pages, then check and choose. The [cold-start test](evals/cold-start.md) checks whether a fresh agent can use your kit from that page alone.
 
 ## How the sheets fit together
 
@@ -108,7 +118,7 @@ Foundations hold the values. Brand elements and product components are built fro
 
 ## Tools for checking what you build
 
-Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anything it renders to the Git-ignored `review/` folder, in a new dated folder each run.
+Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anything it renders to the Git-ignored `review/` folder, in a new dated folder each run. Run them at milestones, such as before a handover or a release, not after every edit.
 
 | Command | What it checks |
 | --- | --- |

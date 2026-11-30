@@ -13,12 +13,15 @@ The treatments and the APIs were tested on 29 November 2026.
 
 People notice real content and skip decoration. Nielsen Norman Group found that users “ignore stock photos of generic people”, while “photos of products and real people” get attention ([Photos as Web Content](https://www.nngroup.com/articles/photos-as-web-content/)). An art direction keeps every image, commissioned, chosen or generated, telling the same story.
 
+**Start from the feeling.** Decide what a visitor should feel at this moment in their experience, such as reassured, curious or proud, and look for the photograph that gives them that feeling. Finding the right picture comes first. Where it comes from is a later question. An agent should suggest candidates that fit the brief, say what feeling each one carries, and try them in drafts. A person confirms the final picks.
+
 Start the brief with a brand principle and an audience question. If a repair club values learning by doing, a newcomer might ask, “Could I do that?” A documentary frame of a needle going through cloth gives them a step they can imagine taking. If the promise is precision, the same garment calls for a close, side-lit photograph of the finished seam. The subject can stay the same while the reason for taking the photograph changes.
 
 On the style card, finish this sentence in your own words: **We choose this photographic style because our audience needs to see ____ to believe ____.** Test it by handing the card and three candidate images to someone who missed the shoot. Ask which image they would publish and what visible detail earned its place.
 
 | Decide | Questions to answer |
 | --- | --- |
+| **Feeling** | What should a visitor feel here, and at what moment in their experience? |
 | **Subject** | Real people, places and products, or concepts? Whose work and which moments? |
 | **People** | Candid or posed? Who appears, and how is everyone shown with dignity? |
 | **Light** | Natural or studio? Soft or hard? What time of day? |
@@ -154,12 +157,13 @@ Keep API keys for Unsplash, Pexels and Pixabay in environment variables, never i
 **Prompt for a coding assistant**
 
 ```text
-Find six candidate photographs for <section>, following our art direction in PHOTOGRAPHY.md:
-<three words>, <subject>, <viewpoint>. Search Openverse first, then The Met, the Art Institute
-of Chicago or NASA where they fit. Use Unsplash, Pexels or Pixabay through their APIs. For each
-candidate, record the creator and source. Download the files into assets/photos/candidates/
-with a provenance file each, show them as a contact sheet with and without our duotone, and
-don't use any on the site until I've chosen.
+Find six candidate photographs for <section>. The feeling we want is <feeling>, at this
+moment in the visitor's experience: <moment>. Follow our art direction in PHOTOGRAPHY.md:
+<three words>, <subject>, <viewpoint>. Search whichever sources in PHOTOGRAPHY.md suit the
+subject. For each candidate, say in one line what feeling it carries and which detail creates
+it, and note where it came from. Save them in assets/photos/candidates/, show them as a contact
+sheet with and without our duotone, put your two strongest into the draft page, and tell me
+which you'd choose and why.
 ```
 
 ## Delivery
