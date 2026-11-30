@@ -165,9 +165,9 @@ const chapters = [
         "id": "icons",
         "name": "Icons",
         "purpose": "A good set helps someone recognise an action before they read its label. Compare a simple shape, a detailed symbol and a diagonal from the same family to see what holds them together.",
-        "start": "Add icons from one family and label each with its action. In the family notes, record the source, licence and drawing rules someone would need to add the next icon.",
+        "start": "Add icons from one family and label each with its action. In the family notes, record the source and drawing rules someone would need to add the next icon.",
         "label": "Family and version",
-        "detail": "Source, licence, grid and drawing rules",
+        "detail": "Source, grid and drawing rules",
         "kind": "image"
       },
       {

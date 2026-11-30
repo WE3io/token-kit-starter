@@ -162,9 +162,9 @@ function photoStudy(topic,page) {
   lab.style.setProperty('--photo-tint',primary);
   const record = el('details','','photo-record');
   record.append(el('summary','Photo credit and description'));
-  const credit = textField('credit',240), origin = textField('source',500), rights = textField('rights',600), alt = textField('alt',500);
+  const credit = textField('credit',240), origin = textField('source',500), alt = textField('alt',500);
   record.append(field('Photographer or creator',credit),field('Original source or URL',origin),
-    field('Licence, credit line and permissions',rights),field('Alt text · what should a reader know?',alt));
+    field('Alt text · what should a reader know?',alt));
   const save = el('button','Save photo proof'); save.id = 'save-photo-proof';
   const status = el('p'); status.id = 'photo-status'; status.setAttribute('role','status');
   const receipt = el('span'); receipt.id = 'photo-receipt'; receipt.setAttribute('role','status');
@@ -187,7 +187,7 @@ function photoStudy(topic,page) {
   }
   function changeImage(src) {
     source = src;
-    for (const input of [credit,origin,rights,alt]) input.value = '';
+    for (const input of [credit,origin,alt]) input.value = '';
     x.value = y.value = '50'; draw();
   }
   upload.onchange = async () => {
@@ -207,7 +207,7 @@ function photoStudy(topic,page) {
     updated.photoStudy = {treatment:treatment.value,scrim:scrim.checked,x:Number(x.value),y:Number(y.value),headline:headline.value};
     if (source) {
       updated.image = source;
-      Object.assign(updated.photoStudy,{alt:alt.value,credit:credit.value,source:origin.value,rights:rights.value});
+      Object.assign(updated.photoStudy,{alt:alt.value,credit:credit.value,source:origin.value});
     } else delete updated.image;
     const stored = writePage(topic,updated);
     render(); $('save-photo-proof').focus({preventScroll:true});

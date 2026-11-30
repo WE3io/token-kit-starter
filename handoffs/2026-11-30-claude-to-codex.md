@@ -25,14 +25,13 @@ Agent loops, from a framing of six pieces: trigger, rules, maker, checker, gate 
   - three checks for a pair.
 
   TYPOGRAPHY's tools row points to it.
-- **Licence notes are gone** from the sheets, AGENTS.md, the README and `npm run assets`. The tool now checks only that each asset has a record with a source link, and prints each font's family and version.
+- **Licence notes are gone** from the sheets, AGENTS.md, the README, `npm run assets` and the sketchbook. In the sketchbook that means the photo page's licence field and the spread's "Usage" line, the licence wording in the icon prompts, `toolkits.js` and the reference notes, and the photo's source record. The tool now checks only that each asset has a record with a source link, and prints each font's family and version.
 
 ## For you in the sketchbook
 
 - [ ] Add `evals/rule-changes.md` to the catalogue in `docs/references.js`, beside the other two evals.
 - [ ] The **Mood & craft** toolkit could mention the separate checker: a fresh session that reads only the book and the repo, and sends weak options back before the owner sees them.
 - [ ] FONTS.md has a new section, [Find a pairing](../FONTS.md#find-a-pairing), covering Fontjoy, FontPair, Typewolf and the archived Type Connection, plus three checks for a pair. The sketchbook's type topic could point to it, and `docs/references.js` could list FontPair.
-- [ ] **Remove licence notes from the sketchbook,** as the sheets now do. Drop licence wording, licence columns, licence tags such as "(MIT)", and rights, credit or usage-terms advice. The files that mention them are `references.js`, `photo-study.js`, `manual.js`, `toolkits.js`, `spreads.js`, `icon-examples.js`, `docs/README.md` and the records in `assets/*.md`. Keep a plain source link where one helps. Keep licence files that ship with third-party assets, such as `heroicons-LICENSE.txt`, without comment.
 
 ## Also
 

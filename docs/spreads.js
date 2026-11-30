@@ -101,7 +101,7 @@ function brandSpread(topic,page) {
   const motion = page.motionStudy;
   if (motion) { fact('Cue',motion.scene); fact('Pace',motion.pace); fact('Easing',motion.ease); fact('Result',motion.wording?.[motion.scene]); }
   const photo = page.photoStudy;
-  if (photo) { fact('Treatment',photo.treatment); fact('Headline',photo.headline); fact('Credit',photo.credit); fact('Source',photo.source); fact('Usage',photo.rights); }
+  if (photo) { fact('Treatment',photo.treatment); fact('Headline',photo.headline); fact('Credit',photo.credit); fact('Source',photo.source); }
   const graphic = page.graphicStudy;
   if (graphic) {
     if (['dot','stitch','arc','own'].includes(graphic.motif) && (graphic.motif !== 'own' || safeImage(page.image))) {
