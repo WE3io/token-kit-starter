@@ -14,7 +14,7 @@ A kit built for websites meets other media quickly. Each one changes what the ki
 | Video | Time, sound and platform overlays | Title cards and lower thirds from HTML templates | Captions checked by a person |
 | Signage and merchandise | Distance, material and the production process | Simplified marks and reduced palettes | A full-size print at viewing distance, and the supplier's proof |
 
-The rule from the [field guide](FIELD-GUIDE.md#adopt-and-release-the-kit) holds: keep editable aliases in source, and generate each channel's format from them. Never retype values into a channel by hand.
+The rule from the [field guide](FIELD-GUIDE.md#adopt-and-release-the-kit) holds: keep editable aliases in source, and generate each channel's format from them. The [catalogue](KIT.md) has the channel pieces: print formats, bleed and safe areas, social sizes and safe zones, slides, email, QR codes and merchandise limits. Never retype values into a channel by hand.
 
 ## Email
 

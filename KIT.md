@@ -2,108 +2,150 @@
 
 A token kit defines a brand's elements in a standard, succinct and generic way: the Lego bricks. An LLM can then build new components from them, with nuance and novelty, without leaving the brand's rules.
 
-The [catalogue](catalogue/) lists every piece a kit can have, once. A project doesn't research its kit from scratch. It takes the pieces its scenario needs and fills them with the decisions made in the sketchbook. The format details were checked on 30 November 2026.
+The [catalogue](catalogue/) lists every piece a kit can have, once. A project doesn't research its kit from scratch. It works in the sketchbook, and every decision it makes there lands in its kit. Not every piece needs a decision, but every decision has a home. The format details were checked on 30 November 2026.
 
-## Built on the standard
+## Built on the standard, extended where it helps
 
-The catalogue is written in the W3C Design Tokens Community Group format, [2025.10](https://www.designtokens.org/TR/2025.10/). The report has three modules, and the catalogue uses each one:
+The catalogue is written in the W3C Design Tokens Community Group format, [2025.10](https://www.designtokens.org/TR/2025.10/). It uses all three of the report's modules:
 
 | Module | What the catalogue uses |
 | --- | --- |
-| [Format](https://www.designtokens.org/TR/2025.10/format/) | All seven types (colour, dimension, font family, font weight, duration, cubic Bézier and number) and all six composites (stroke style, border, transition, shadow, gradient and typography). Groups carry `$type`, `$description` and `$extensions`. Aliases connect the tiers. `$root` gives each hue the brand's own colour, `$extends` makes a variant from another component, and `$deprecated` retires a token. |
-| [Color](https://www.designtokens.org/TR/2025.10/color/) | OKLCH values with a hex fallback, numbered ramps from 100 to 950, and the module's three categories (base, alias and component) as the catalogue's three tiers. |
-| [Resolver](https://www.designtokens.org/TR/2025.10/resolver/) | Sets for the parts every combination shares, and modifiers for brand, theme (with a more-contrast variant) and motion. `catalogue.resolver.json` puts them in order. |
+| [Format](https://www.designtokens.org/TR/2025.10/format/) | All seven types (colour, dimension, font family, font weight, duration, cubic Bézier and number) and all six composites (stroke style, border, transition, shadow, gradient and typography). Groups carry `$type`, `$description` and `$extensions`. `$root` gives each hue the brand's own colour, `$extends` makes a variant from another component, and `$deprecated` retires a token. A property-level `$ref` (JSON Pointer) lets the illustration paper follow the primary hue. Empty groups mark where book-only decisions live. |
+| [Color](https://www.designtokens.org/TR/2025.10/color/) | OKLCH values with a hex fallback, numbered ramps from 100 to 950, and the module's three categories (base, alias and component) as tiers. |
+| [Resolver](https://www.designtokens.org/TR/2025.10/resolver/) | Sets, plus modifiers for brand, density, motion and theme (with more contrast). `catalogue.resolver.json` puts them in order. |
 
-**Where the format is strict:**
-- Dimensions take only `px` or `rem`. So letter spacing is in `rem`, and print sizes are in `px` at 96 per inch, with millimetres kept in `$extensions`.
-- The report marks several composite types, including stroke style, border, transition and typography, as open for feedback. Expect small changes in a later version.
+The format is a framework, not a fence. Where it doesn't yet cover something a brand needs, the kit extends it, and says so:
 
-## Three tiers
+| Extension | Used for |
+| --- | --- |
+| `fontStyle` type | Italic text styles. The format lists font style as a likely future type (§8.8). |
+| `file` type | Logos, favicons, font files, icons, motifs and illustrations. The format lists file as a likely future type. |
+| `string` type | Keywords such as cursors, corner shape, image treatment, the motif's shape, chart number formats and font features. |
+| `fontStyle` and `fontFeatures` in `typography` | A quote in italic, tabular figures, and code without ligatures |
+| `$extensions["io.github.we3io.kit"]` | Each piece's metadata, its `fedBy` links, ramp rules, millimetres for print, spring values, and print colours (`io.github.we3io.kit.print`) |
+
+**Where the format is strict:** dimensions take only `px` or `rem`, so letter spacing is in `rem` and print sizes are `px` at 96 per inch, with millimetres alongside. Several composite types, including stroke style, border, transition and typography, are still open for feedback in the report.
+
+## Tiers
 
 | Tier | Holds | Example | Rule |
 | --- | --- | --- | --- |
-| **Base** | Raw values: palette ramps, type, space, radius, shadows, motion, icon and logo sizes, channel sizes | `palette.primary.700` | Only roles read the palette. |
-| **Alias** | Roles named by their job, per theme. Text styles. The focus ring. | `color.action`, `text.body` | Pages and components read these. |
-| **Component** | Recipes built from roles | `button.primary.background` | Components read roles, never the palette. A variant uses `$extends`. |
+| **Base** | Raw values: palette ramps, type, space, radius, shadows, motion, icons, logo rules, images, illustration, channel sizes | `palette.primary.700` | Only roles read the palette. |
+| **Alias** | Roles named by their job: colour roles per theme, icon, illustration, logo, image and chart colours, text styles, spacing roles, focus, dividers | `color.action`, `text.body`, `spacing.inset` | Pages and components read these. |
+| **Component** | Recipes built from roles, with their states | `button.primary.hover.background` | Components read roles, never the palette. A variant uses `$extends`. |
+| **Book** | Decisions that live in the sketchbook rather than in tokens: purpose, positioning, voice, interface copy and records | `book.positioning` | Empty groups, so the kit still shows where each one lives. |
 
 ## Pieces and scenarios
 
-Every piece names the scenarios that need it and the sketchbook page that decides it. Run `npm run kit` to list them all.
+Every piece names the scenarios that need it and the sketchbook page that decides it. `npm run kit` lists them all.
 
-| Scenario | Include it when | Adds |
+| Scenario | Included when | Adds |
 | --- | --- | --- |
-| **core** | Always | Palette, type, space, layout, radius, borders, strokes, motion, icons, logo sizing, image ratios and treatments, colour roles, text styles, the focus ring, fluid web type |
-| **product** | The book's product chapter is in use | Breakpoints, target sizes, shadows, opacity, layers, and components such as the button, input and card |
-| **data** | There are charts or dashboards | Chart colours (categorical and sequential), checked with `npm run palette` |
-| **print** | Cards, letterhead or posters are on the list | Page sizes and bleed |
-| **email** | Emails or signatures are on the list | Width and a fallback font stack |
-| **social** | Social posts or profiles are on the list | Canvas sizes |
-| **slides** | Decks are on the list | Canvas size |
-| **family** | The book has more than one brand | A brand modifier. Each brand overrides its hues, and roles and components follow. |
-| **modes** | People need more contrast | A more-contrast variant of each theme |
+| **core** | Always | Palette, type, space and spacing roles, layout, breakpoints, radius, borders, strokes, the motif, gradients, glass, shadows, opacity, motion, icons, logo rules, images, illustration, colour roles, text styles, focus, dividers, fluid web type |
+| **product** | The product chapter is in use | Target and control sizes, cursors, loaders, layers, and the button, field, card and toast with their states |
+| **data** | The Data page is filled | Chart colours (categorical, sequential and diverging), chart furniture and mark settings |
+| **print** | Cards, letterhead, posters, journals or stickers | Bleed, safe area and formats, with print colours on each brand hue |
+| **email** | Signatures | Width, a fallback font stack and a PNG logo |
+| **social** | Social or profiles | Canvas sizes, Stories safe zones, avatars and minimum text |
+| **slides** | Decks | Canvas, margin and minimum text |
+| **contact** | Contact cards | QR quiet zone and minimum sizes |
+| **merch** | Apparel, bottles or stickers | Maximum colours, minimum line and text, and a reduced palette |
+| **specialist** | Specialist content | Maths and script fallback families |
+| **family** | More than one brand | A brand context per brand, overriding its hues |
+| **modes** | Always, unless removed | A more-contrast version of each theme |
 
-Reduced motion is part of core, because every kit that moves should honour it.
+## Every decision has a home
 
-## Modes
+Each saved field in the sketchbook lands in one of four homes:
 
-The resolver layers sets and modifiers in order:
-1. base;
-2. brand;
-3. motion;
-4. shared roles;
-5. theme;
-6. components;
-7. channels.
+| Home | What lives there | Example |
+| --- | --- | --- |
+| **Kit token** | Decisions with a job on a page | The primary colour, the type scale, the motion study's pace and easing, the icon colour mode |
+| **Book** | Words and reasoning | Purpose, positioning, interface copy, the craft board, each study's sample wording |
+| **Asset** | Files and what travels with them | A photograph's focal point, alt text, credit and source, in its record |
+| **Preview** | Settings that change only the sketchbook's preview | The layout study's frame width |
 
-With two brands, four theme variants and two motion settings, that's 16 combinations. `npm run kit` resolves and checks every one.
+A piece declares what fills it with `fedBy`: the sketchbook field and how it lands. For example, `{ "field": "colour.roles.primary", "as": "rampRoot" }` rebuilds the primary ramp around the brand's colour.
+
+| Transform | What it does |
+| --- | --- |
+| `rampRoot` | Sets the hue's `$root` to the chosen colour and rebuilds its ramp with the same rule |
+| `colour`, `fontFamily`, `string`, `number` | Sets the value, keeping font fallbacks |
+| `boolean` | Picks one of the two values the token lists, such as `scrim` or `none` |
+| `typeScale`, `measure` | Computes the size scale, fluid web sizes and reading width |
+| `motionScene` | Writes the chosen pace and easing into the named transition |
+| `density` | Sets the default density |
+| `file`, `iconSet` | Writes attachments to the asset folder and points the tokens at them |
+| `book`, `asset`, `preview`, `note` | Records where the decision lives |
+
+**If there isn't a home, make one.** `npm run kit:book` fails when a saved field has no home. Then:
+1. Add a token, or a whole piece, to the catalogue, in the tier and scenario it belongs to. If it's words or reasoning, add it to a book piece instead.
+2. Give it a `fedBy` link to the field.
+3. Run `npm run kit -- --map`, then `npm run kit:book`.
+
+The same goes for a new study in the sketchbook: it isn't finished until its saved fields have homes.
+
+## From the book to the kit
+
+`npm run kit:book` builds a project's kit from its sketchbook. Pass a book, or `--out`, to change the defaults.
+1. **It reads `docs/content.js`.** That includes shared pages and every brand.
+2. **It works out the scenarios** from the pages that are filled. `--with print,social` adds others.
+3. **It keeps the pieces those scenarios need,** and applies every saved decision through its `fedBy` link.
+4. **It writes `kit/`:** the token files, `kit.resolver.json`, any attachments as asset files, and `report.md`.
+
+The report lists each piece as decided, still the catalogue's example, or living in the book. It shows each decision's home, any decision without one, and the result of checking the generated kit.
 
 ## Names
 
-- **Groups by kind:** `palette`, `font`, `space`, `radius`, `color`, `text`, `button`. Names are in camelCase.
-- **Ramps are numbered** from 100, the lightest, to 950, the darkest, as the Color module suggests. `$root` holds the brand's own colour for each hue.
+- **Groups by kind,** in camelCase: `palette`, `font`, `spacing`, `color`, `text`, `button`.
+- **Ramps are numbered** from 100 to 950. `$root` holds the brand's own colour.
 - **Roles are named by job,** never by value: `color.action`, not `color.green`.
-- **Components name their parts:** `background`, `text`, `border`, `radius`, `paddingInline`, `type`, `transition`.
-- **Metadata lives in one place:** `$extensions["io.github.we3io.kit"]` on each piece, with `piece`, `tier`, `scenarios`, `decidedBy` (sketchbook page IDs) and `optional`.
+- **The sketchbook's words are used where it has them:**
+  - durations are `quick`, `measured` and `deliberate`;
+  - easings are `settle` and `smooth`;
+  - transitions are `confirm`, `step` and `finish`;
+  - density is `comfortable` or `compact`;
+  - font families are primary for display, secondary for body and tertiary for utility.
+- **Components name their parts and states:** `background`, `text`, `border`, `radius`, `hover`, `pressed`, `disabled`.
 
 ## Making new components
 
-The point of a kit is what an LLM can build with it. A new component is a new recipe from existing pieces:
+A new component is a new recipe from existing pieces:
 
 1. **Start from roles and text styles,** never the palette.
-2. **Compose.** Choose a colour role, a radius, space, a shadow, a transition and a text style.
+2. **Compose.** Choose a colour role, a radius, a spacing role, a shadow, a transition and a text style.
 3. **Make a variant with `$extends`** instead of copying a component.
 4. **If a piece is missing,** use the nearest one and say so. Add a piece when the need recurs, and retire one with `$deprecated`.
 5. **Run `npm run kit`.**
 
-For example, a Field Notes "trail badge" doesn't exist in the catalogue, but every part of it does:
+For example, a Field Notes "trail badge" isn't in the catalogue, but every part of it is:
 
 ```json
 "badge": {
   "background": { "$type": "color", "$value": "{color.accent}" },
   "text": { "$type": "color", "$value": "{color.onAccent}" },
   "radius": { "$type": "dimension", "$value": "{radius.pill}" },
-  "paddingInline": { "$type": "dimension", "$value": "{space.2}" },
+  "paddingInline": { "$type": "dimension", "$value": "{spacing.insetSquish}" },
   "type": { "$type": "typography", "$value": "{text.caption}" }
 }
 ```
 
-It's new, it's on brand, and it works in every theme and mode without extra work.
-
-## From the book to the kit
-
-Each piece's `decidedBy` names the sketchbook pages whose decisions fill it:
-- the Colour palette page fills `palette`;
-- Font families fills `font.family`;
-- On-ramps decides what the `action` role is for.
-
-A project's kit holds the pieces its scenarios need, and fills them as decisions land.
+It's new and on brand, and it works in every theme, density and mode.
 
 ## Check it
 
-`npm run kit` reads a resolver document and resolves every combination. It checks:
+**`npm run kit`** reads a resolver document and resolves every combination: 32 for the catalogue. It checks:
 - names;
-- every type and composite against the format's rules;
-- aliases, `$root`, `$extends` and `$deprecated`;
+- every type, composite and extension;
+- aliases, `$root`, `$extends`, `$deprecated` and `$ref` pointers;
+- groups whose `$type` changes between files;
 - the contrast of the colour roles in every theme.
 
-Then it lists the pieces and modes. Point it at a project's resolver with `npm run kit -- path/to/kit.resolver.json`.
+Then it lists the pieces and modes.
+
+**`npm run kit -- --map`** also checks that:
+- every sketchbook topic has a home;
+- every `fedBy` names a real topic;
+- every token a sheet names in its "In the token files" section exists in the catalogue.
+
+`npm run check` runs it.

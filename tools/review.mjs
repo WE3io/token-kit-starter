@@ -204,7 +204,8 @@ const results = [];
 
 try {
   for (const input of pages) {
-    const url = /^https?:/.test(input) ? input : pathToFileURL(resolve(input)).href;
+    const [file, hash] = input.split('#');
+    const url = /^(https?|file):/.test(input) ? input : pathToFileURL(resolve(file)).href + (hash ? '#' + hash : '');
     const location = new URL(url);
     const slug = [basename(location.pathname), location.hash.slice(1)].filter(Boolean).join('-')
       .replace(/[^a-z0-9_-]+/gi, '-').slice(0, 80) || 'page';

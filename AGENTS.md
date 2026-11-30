@@ -22,7 +22,7 @@ On a pause, leave a short recap of decisions, open questions and the next useful
 
 ### Let each decision wash through
 
-A decision made in one section can enrich every other. After each one, say which pages and outputs it touches. Values held in tokens carry through on their own. Copy, compositions, images and applications don't, so offer a pass over the ones it affects. For example, a sharper audience can change the website's headline, the social layouts and the photo brief.
+A decision made in one section can enrich every other. After each one, say which pages and outputs it touches. Values held in tokens carry through on their own. Copy, compositions, images and applications don't, so offer a pass over the ones it affects. For example, a sharper audience can change the website's headline, the social layouts and the photo brief. Run `npm run kit:book` to carry saved decisions into the kit. If one has no home, give it one in the catalogue ([KIT.md](KIT.md#every-decision-has-a-home)).
 
 ### Explore freely
 
@@ -68,6 +68,7 @@ A project's own start page carries these rules.
    | Other channels | [CHANNELS.md](CHANNELS.md) | Email, social, print, slides and video |
 3. **Take finished marks from files.** Logos, icons and font files come from the project's asset folder. Never redraw or retype a finished mark. Sketches belong to [Explore](#explore-freely).
 4. **If a role is missing, use the nearest one and say so** in your handover. A role joins the kit when the need recurs.
+5. **Compose new components from the kit's pieces.** [KIT.md](KIT.md#making-new-components) shows how: roles, spacing roles, text styles and `$extends`, never the palette. Every piece a kit can have is in the [catalogue](catalogue/).
 
 ## Finish: check and choose
 

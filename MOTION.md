@@ -281,7 +281,7 @@ token files until I agree.
 
 ## In the token files
 
-- **Durations:** DTCG has a `duration` type, a number with a unit of `ms` or `s`. Name durations by job (fast, moderate, slow) rather than by number.
+- **Durations:** DTCG has a `duration` type, a number with a unit of `ms` or `s`. Name durations by pace, as the sketchbook's Motion page does (quick, measured, deliberate), rather than by number.
 - **Easings:** `cubicBezier` takes four numbers, `[x1, y1, x2, y2]`, with the x values between 0 and 1.
 - **Transitions:** the `transition` composite bundles a duration, a delay and a timing function.
 - **Springs:** the format has no spring type. Store damping and stiffness under `$extensions` with a reverse-domain key, such as `com.example.spring`, and let the build generate the `linear()` curve and its duration, as in the example above.

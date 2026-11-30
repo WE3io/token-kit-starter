@@ -9,13 +9,14 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "check": "node build.mjs --check && node contrast.mjs && node tools/lint.mjs",
+    "check": "node build.mjs --check && node contrast.mjs && node tools/lint.mjs && node tools/kit.mjs --map --quiet",
     "lint": "node tools/lint.mjs",
     "review": "node tools/review.mjs",
     "palette": "node tools/palette.mjs",
     "icons": "node tools/icons.mjs",
     "assets": "node tools/assets.mjs",
     "kit": "node tools/kit.mjs",
+    "kit:book": "node tools/kit-book.mjs",
     "freshness": "node tools/freshness.mjs",
     "preview:kit": "node preview-kit.mjs"
   },

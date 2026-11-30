@@ -14,6 +14,8 @@ import { NS, SPEC_TYPES, KIT_TYPES, isObj, isToken, loadResolver, applyExtends, 
 
 const args = process.argv.slice(2);
 const mapMode = args.includes('--map');
+const quiet = args.includes('--quiet');
+const log = (...a) => { if (!quiet) console.log(...a); };
 const resolverPath = args.find(a => !a.startsWith('--')) ?? 'catalogue/catalogue.resolver.json';
 const problems = [];
 const problem = (where, message) => problems.push(`${where}: ${message}`);
@@ -34,22 +36,22 @@ for (const choice of combos) {
   if (worst && (!closest.has(theme) || worst.r / worst.min < closest.get(theme).r / closest.get(theme).min)) closest.set(theme, worst);
 }
 
-console.log(`${relative('.', resolverPath)}: ${combos.length} combinations resolved, ${tokensEach} tokens in the default.`);
+log(`${relative('.', resolverPath)}: ${combos.length} combinations resolved, ${tokensEach} tokens in the default.`);
 const missing = SPEC_TYPES.filter(t => !usedTypes.has(t));
-console.log(`Format types used: ${SPEC_TYPES.length - missing.length} of ${SPEC_TYPES.length}${missing.length ? ` (not used: ${missing.join(', ')})` : ''}. Kit extension types used: ${KIT_TYPES.filter(t => usedTypes.has(t)).join(', ') || 'none'}.`);
-console.log(`Format features: ${[...features].filter(f => !['$type'].includes(f)).sort().join(', ')}.`);
-console.log(`Resolver: sets ${Object.keys(kit.resolver.sets ?? {}).join(', ')}; modifiers ${Object.entries(kit.modifiers).map(([k, m]) => `${k} (${Object.keys(m.contexts).join(', ')})`).join('; ') || 'none'}.`);
+log(`Format types used: ${SPEC_TYPES.length - missing.length} of ${SPEC_TYPES.length}${missing.length ? ` (not used: ${missing.join(', ')})` : ''}. Kit extension types used: ${KIT_TYPES.filter(t => usedTypes.has(t)).join(', ') || 'none'}.`);
+log(`Format features: ${[...features].filter(f => !['$type'].includes(f)).sort().join(', ')}.`);
+log(`Resolver: sets ${Object.keys(kit.resolver.sets ?? {}).join(', ')}; modifiers ${Object.entries(kit.modifiers).map(([k, m]) => `${k} (${Object.keys(m.contexts).join(', ')})`).join('; ') || 'none'}.`);
 
 const rows = [...pieces].map(([p, m]) => ({ path: p, ...m }));
 const byTier = t => rows.filter(r => r.tier === t).sort((a, b) => a.path.localeCompare(b.path));
-console.log('\nPieces (tier, path, scenarios, decided on):');
+log('\nPieces (tier, path, scenarios, decided on):');
 for (const tier of ['base', 'alias', 'component', 'book']) {
   const list = byTier(tier); if (!list.length) continue;
   const w = Math.max(...list.map(r => r.path.length));
-  for (const r of list) console.log(`  ${tier.padEnd(9)} ${r.path.padEnd(w)}  ${(r.scenarios ?? []).join(' ').padEnd(12)} ${(r.decidedBy ?? []).join(' ')}${r.optional ? ' (optional)' : ''}`);
+  for (const r of list) log(`  ${tier.padEnd(9)} ${r.path.padEnd(w)}  ${(r.scenarios ?? []).join(' ').padEnd(12)} ${(r.decidedBy ?? []).join(' ')}${r.optional ? ' (optional)' : ''}`);
 }
-console.log('\nContrast, closest pair per theme:');
-for (const [theme, w] of closest) console.log(`  ${theme}: color.${w.f} on color.${w.s}, ${w.r.toFixed(2)}:1 (needs ${w.min}:1)`);
+log('\nContrast, closest pair per theme:');
+for (const [theme, w] of closest) log(`  ${theme}: color.${w.f} on color.${w.s}, ${w.r.toFixed(2)}:1 (needs ${w.min}:1)`);
 
 // ---------- cross-reference ----------
 if (mapMode) {
@@ -72,16 +74,16 @@ if (mapMode) {
   };
   const allFiles = kit.files();
   for (const f of allFiles) visit(JSON.parse(readFileSync(f, 'utf8')), '');
-  console.log(`\nSketchbook topics → kit (${topics.length} topics):`);
+  log(`\nSketchbook topics → kit (${topics.length} topics):`);
   for (const t of topics) {
     const h = homes.get(t.id);
     if (!h) gaps.push(`topic "${t.id}" (${t.chapter}) has no piece and no book home`);
     const list = h ? [...new Set(h)] : [];
-    console.log(`  ${h ? '✓' : '✗'} ${t.id.padEnd(15)} ${h ? list.slice(0, 6).join(', ') + (list.length > 6 ? ', …' : '') : 'NO HOME'}`);
+    log(`  ${h ? '✓' : '✗'} ${t.id.padEnd(15)} ${h ? list.slice(0, 6).join(', ') + (list.length > 6 ? ', …' : '') : 'NO HOME'}`);
   }
   // 2. Book fields that feed the kit, by home.
   const tally = fields.reduce((o, f) => ((o[f.as] = (o[f.as] ?? 0) + 1), o), {});
-  console.log(`\nBook fields with a declared home: ${fields.length} (${Object.entries(tally).map(([k, v]) => `${v} ${k}`).join(', ')}).`);
+  log(`\nBook fields with a declared home: ${fields.length} (${Object.entries(tally).map(([k, v]) => `${v} ${k}`).join(', ')}).`);
   // 3. Every token named in a sheet's "In the token files" section exists in the catalogue.
   const norm = s => s.toLowerCase().replace(/[-_]/g, '').replace(/\.\*$/, '');
   const paths = new Set();
@@ -101,11 +103,11 @@ if (mapMode) {
       if (!paths.has(norm(code))) gaps.push(`${sheet} names \`${code}\`, which isn't in the catalogue`);
     }
   }
-  console.log(`Sheet token names checked against the catalogue: ${named}.`);
+  log(`Sheet token names checked against the catalogue: ${named}.`);
   if (gaps.length) { console.log(`\n${gaps.length} cross-reference gaps:\n  ${gaps.join('\n  ')}`); process.exitCode = 1; }
-  else console.log('Cross-reference: every topic has a home, and every sheet token name is in the catalogue.');
+  else log('Cross-reference: every topic has a home, and every sheet token name is in the catalogue.');
 }
 
 const unique = [...new Set(problems)];
-console.log(unique.length ? `\n${unique.length} problems:\n  ${unique.slice(0, 40).join('\n  ')}` : '\nNo problems.');
+console.log(unique.length ? `\n${unique.length} problems:\n  ${unique.slice(0, 40).join('\n  ')}` : quiet ? `Kit: ${relative('.', resolverPath)}, ${combos.length} combinations, no problems${mapMode ? ', cross-reference complete' : ''}.` : '\nNo problems.');
 if (unique.length) process.exitCode = 1;

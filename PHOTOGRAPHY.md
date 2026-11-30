@@ -183,7 +183,7 @@ Image models can make abstract backgrounds, textures, concepts and scenes you ca
 - **Ratios:** `image.ratio`, for example 1:1, 4:5, 3:2 and 16:9. Also image radii.
 - **Treatment colours,** pointing at palette roles and set per theme: `image.duotone.shadow`, `image.duotone.highlight`, `image.tint` with its opacity, and `image.scrim`.
 - **Effect strengths:** `image.grain.opacity`, and `image.blur` for glass and tilt-shift.
-- **Style cards and provenance files** stay in the asset folder. Tokens hold only the values that CSS needs. `npm run assets -- assets/` fails any image without a record of where it came from.
+- **Style cards and provenance files** stay in the asset folder. Tokens hold only the values that CSS needs. `npm run assets -- assets/` notes any image without a record of where it came from.
 
 ## Lessons from building a kit
 

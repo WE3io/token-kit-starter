@@ -29,7 +29,7 @@ This repository is the method: the sheets, the tools, the agent rules and the sk
 3. **Fill in the sketchbook.** Copy **Start a brand with your LLM** from the sketchbook's front page. The agent then follows [Starting or resuming a brand conversation](AGENTS.md#starting-or-resuming-a-brand-conversation): it starts from purpose and audience, or from whatever you bring, and asks one question at a time. Inheriting a brand? Bring its guide, site or files, and the agent records what's already decided before anything changes. Start in any chapter, and each new decision carries back through the pages already made. When you reach the visual pages, [CRAFT.md](CRAFT.md) helps with a mood board, tensions and anti-references.
 
    Fill pages in the browser and use **Download book**. An agent can also write `docs/content.js` directly while you talk, and you review it in the browser.
-4. **Turn decisions into tokens.** Replace the example's values in `tokens/` with your own, following the sheets. Swatches in the book record choices. The token files are where pages read them from.
+4. **Turn decisions into the kit.** Run `npm run kit:book`. It builds `kit/` from the book: every decision lands in a token, the book or an asset, and `kit/report.md` shows what's decided, what's still an example and anything without a home ([KIT.md](KIT.md)).
 5. **Check and record** as the work gets close to final. Run `npm run check` and `npm run review`. Write the project's own start page from [AGENTS.md](AGENTS.md).
 
 | Yours: replace and keep | From the starter: keep, and update from newer releases |
@@ -102,6 +102,7 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 - **Taking the kit beyond the website?** The [channels sheet](CHANNELS.md) covers email and dark mode, social and link-preview sizes, print colour, bleed and PDF/X, slides, video captions, signage and merchandise.
 - **Keeping it fast?** The [performance sheet](PERFORMANCE.md) covers Core Web Vitals, budgets, fonts, images, motion and the W3C's Web Sustainability Guidelines. Use it in an optimisation pass once the design is close to final.
 - **Want the LLM to push your thinking?** The [partner sheet](PARTNER.md) covers being a sounding board rather than an order-taker, a rhythm of opening up and narrowing down, a deck of twelve moves for when a page stalls, and habits such as flagging the generic and parking good tangents. The [partner test](evals/partner.md) checks whether a model does it.
+- **Turning the book into a kit?** The [kit catalogue](KIT.md) lists every piece a kit can have, built on the Design Tokens format and extended where it helps, and shows how each sketchbook decision finds its home.
 - **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It sets out the goal and three phases: explore the brand, build it into roles and pages, then check and choose. The [cold-start test](evals/cold-start.md) checks whether a fresh agent can use your kit from that page alone.
 
 ## How the sheets fit together
@@ -131,7 +132,8 @@ Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anyt
 | `npm run icons -- icons/ [--sheet]` | Icons against the written style in `icons/style.json`, with an optional contact sheet ([ICONS.md](ICONS.md)) |
 | `npm run assets -- assets/` | A record of where every image, video and font came from, with a source link, plus each font's family and version |
 | [evals/](evals/) | Not code: the [taste rubric](evals/taste-rubric.md) for judging expressive work, the [cold-start test](evals/cold-start.md) for the start page, the [rule-change check](evals/rule-changes.md) for corrections written into the rules, and the [partner test](evals/partner.md) for whether an LLM pushes the thinking |
-| `npm run kit [-- x.resolver.json]` | Resolves every combination of a kit's resolver and checks each token type, composite, alias, `$root`, `$extends` and `$deprecated` against the Design Tokens format, plus colour-role contrast in every theme. Lists the pieces and modes ([KIT.md](KIT.md)) |
+| `npm run kit [-- x.resolver.json] [--map]` | Resolves every combination of a kit's resolver and checks it against the Design Tokens format and the kit's extensions, plus colour-role contrast in every theme. `--map` also checks that every sketchbook topic has a home and every token a sheet names exists ([KIT.md](KIT.md)) |
+| `npm run kit:book [-- content.js] [--out dir]` | Builds a project's kit from its sketchbook and writes `report.md`: each piece decided, example or in the book, and every decision's home. Fails when a saved decision has no home |
 | `npm run freshness` | Links and headings between files, and each sheet's “checked on” date. `--claims` lists dated claims to re-verify, `--external` requests outside links and `--baseline <feature>` looks up browser support |
 
 ## Specifications and implementation resources
