@@ -123,6 +123,8 @@ Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anyt
 
 ## Specifications and implementation resources
 
+The [workshop reference studies](references/README.md) cover the public Map & Fire guide and an anonymized brand-book example, with exercises to try in your own project.
+
 The Design Tokens Community Group (DTCG) publishes its work through the W3C Community Groups programme. The dated documents below are Final Community Group Reports, published on 28 October 2025. They have a different status from a W3C Recommendation. The starter follows 2025.10. A living draft, dated 8 September 2026 when we last checked, is marked as a preview that tools shouldn't implement yet. Check the [technical reports index](https://www.designtokens.org/technical-reports/) for a newer stable version.
 
 - **Follow the work and open issues.** [Official GitHub repository](https://github.com/design-tokens/community-group) · [W3C group and report index](https://www.w3.org/community/design-tokens/)
