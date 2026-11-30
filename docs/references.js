@@ -14,6 +14,13 @@ const referenceGroups = [
     { publisher: "Workshop study", title: "Brand strategy workshop study",
       url: "https://github.com/WE3io/token-kit-starter/blob/main/references/brand-strategy-study.md",
       topics: ["purpose", "mission", "vision", "values", "audiences", "value", "positioning", "voice", "photography"], note: "Follow one customer decision from audience and value to positioning, then test the promise in words and photographs." },
+    // General reading appears in the final index. Topic pages link to the workshop study above.
+    { publisher: "Map & Fire", title: "Brand Guide (2022)",
+      url: "https://mapandfire.com/wp-content/uploads/2016/08/map-and-fire-brand-guide-2022.pdf",
+      topics: [], note: "A worked example connecting customer needs and positioning to messages, tone and photography." },
+    { publisher: "Map & Fire", title: "Brand foundations",
+      url: "https://mapandfire.com/blog/how-to-make-sense-and-use-of-your-brands-core-purpose-vision-mission-and-values/",
+      topics: [], note: "Questions for distinguishing purpose, mission, vision and values." },
     { publisher: "StoryBrand", title: "Messaging field guide",
       url: "https://storybrand.com/storybrand-your-business-field-guide/",
       topics: ["about", "positioning", "onramp"], note: "Frames a message around the customer’s goal and the next action the business invites them to take." },
