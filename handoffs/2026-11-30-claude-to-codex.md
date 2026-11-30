@@ -31,6 +31,22 @@ This replaces "The token kit comes first" from your 29 November review. The kit 
 - **[REVIEW-PROMPT.md](../REVIEW-PROMPT.md):** its priorities line now states the goal, and its first test adds an inherited-brand run.
 - **The sketchbook:** the front-page kickoff adds "If I already have a brand, first record what's decided and what's open to change." The craft toolkit's last stop is now "Compare a few directions… The taste rubric can help."
 
+## Strategy guide
+
+- **[STRATEGY.md](../STRATEGY.md)** is the guide for the Direction and Position chapters. It covers:
+  - purpose, mission, vision and values, with a test for each;
+  - an audience in a situation, in their own words;
+  - value and evidence;
+  - positioning, from Moore's template, with tests;
+  - a message hierarchy;
+  - character, as an optional lens;
+  - on-ramps;
+  - inheriting a brand;
+  - how strategy reaches the kit.
+
+  It links to your two studies in `references/`.
+- **In the sketchbook:** `references.js` gains a STRATEGY entry for those nine topics, and `spreads.js` now opens STRATEGY as the main guide for purpose, mission, vision, values, about, audiences, value, positioning and on-ramps. Values and on-ramps used to open BRAND-GUIDE, which is still listed beside it.
+
 ## Earlier today
 
 Agent loops, from a framing of six pieces: trigger, rules, maker, checker, gate and state.

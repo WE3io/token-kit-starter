@@ -1,6 +1,7 @@
 // Topic IDs match manual.js. Each source has one home here.
 const referenceGroups = [
   { name: "Building and reviewing your kit", entries: [
+    { publisher:"Starter field guide", title:"Strategy: direction, audience and position", url:"https://github.com/WE3io/token-kit-starter/blob/main/STRATEGY.md", topics:["purpose","mission","vision","values","about","audiences","value","positioning","onramp"], note:"Make purpose, audience and positioning specific enough to steer the next choice." },
     { publisher:"Starter field guide", title:"Brand guide worksheet", url:"https://github.com/WE3io/token-kit-starter/blob/main/BRAND-GUIDE.md", topics:["purpose","mission","vision","values","about","audiences","value","positioning","onramp"], note:"Turn a customer conversation into a decision you can show on a page." },
     { publisher:"Starter field guide", title:"Craft, taste and inspiration", url:"https://github.com/WE3io/token-kit-starter/blob/main/CRAFT.md", topics:["craft","values","photography","illustration"], note:"Annotate a reference, set tensions and choose a distinctive move." },
     { publisher:"Starter field guide", title:"Writing", url:"https://github.com/WE3io/token-kit-starter/blob/main/WRITING.md", topics:["voice","vocabulary","onramp","interaction"], note:"Set a voice that works for invitations, errors and confirmations." },

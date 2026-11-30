@@ -129,7 +129,7 @@ function brandSpread(topic,page) {
 function topicGuidance(topic,page) {
   const entries = referenceGroups.flatMap(group=>group.entries).filter(entry=>entry.topics.includes(topic.id));
   const guides = entries.filter(e=>/github\.com\/WE3io\/token-kit-starter\/blob\/main\/[^#]+\.md$/i.test(e.url));
-  const primaryFiles = {fonts:'FONTS',logos:'LOGOS',colour:'COLOUR',typography:'TYPOGRAPHY',icons:'ICONS',motion:'MOTION',graphics:'GRAPHICS',science:'TYPOGRAPHY',evidence:'DATA',accessibility:'ACCESSIBILITY',craft:'CRAFT',photography:'PHOTOGRAPHY',illustration:'ILLUSTRATION',layout:'LAYOUT',website:'CHANNELS',onramp:'BRAND-GUIDE',values:'BRAND-GUIDE',components:'COMPONENTS',interaction:'COMPONENTS'};
+  const primaryFiles = {fonts:'FONTS',logos:'LOGOS',colour:'COLOUR',typography:'TYPOGRAPHY',icons:'ICONS',motion:'MOTION',graphics:'GRAPHICS',science:'TYPOGRAPHY',evidence:'DATA',accessibility:'ACCESSIBILITY',craft:'CRAFT',photography:'PHOTOGRAPHY',illustration:'ILLUSTRATION',layout:'LAYOUT',website:'CHANNELS',purpose:'STRATEGY',mission:'STRATEGY',vision:'STRATEGY',values:'STRATEGY',about:'STRATEGY',audiences:'STRATEGY',value:'STRATEGY',positioning:'STRATEGY',onramp:'STRATEGY',components:'COMPONENTS',interaction:'COMPONENTS'};
   const specialist = topic.id === 'science' && entries.find(e=>e.url.endsWith('TYPOGRAPHY.md#specialist-content'));
   const primary = specialist || guides.find(e=>e.url.endsWith('/'+primaryFiles[topic.id]+'.md')) || guides[0];
   const prompt = el('details','','book-drawer'); prompt.classList.add('conversation');

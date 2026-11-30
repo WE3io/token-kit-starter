@@ -80,6 +80,7 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 
 ## Make it yours
 
+- **Working out who you are?** The [strategy sheet](STRATEGY.md) guides the sketchbook's first two chapters: purpose, mission, vision and values, an audience in a situation, value and evidence, positioning, messages and on-ramps, and how to read an inherited brand into the book. The [references](references/) folder has two workshop studies.
 - **Starting a site?** Fill in the first three sections of the [brand guide worksheet](BRAND-GUIDE.md) using a page you already like. Add optional sections when someone needs the decision.
 - **Already have tokens?** Try your released colours, type and spacing on both sample pages with the [existing-kit walkthrough](EXISTING-KIT.md).
 - **Growing the kit?** The [field guide](FIELD-GUIDE.md) covers naming roles, adopting one screen at a time, writing a start page for the people and agents who build with the kit, the one loop every sheet follows, checking releases for drift and looking after the kit as more people use it.
@@ -107,7 +108,7 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 
 ```mermaid
 flowchart TB
-  M["Method<br>FIELD-GUIDE · BRAND-GUIDE · AGENTS · PARTNER"] --> F["Foundations<br>COLOUR · TYPOGRAPHY · FONTS · LAYOUT · LOGOS · ICONS"]
+  M["Method<br>STRATEGY · BRAND-GUIDE · PARTNER · FIELD-GUIDE · AGENTS"] --> F["Foundations<br>COLOUR · TYPOGRAPHY · FONTS · LAYOUT · LOGOS · ICONS"]
   F --> E["Brand elements<br>GRAPHICS · ILLUSTRATION · PHOTOGRAPHY · MOTION"]
   F --> P["Product<br>COMPONENTS · DATA"]
   E --> CH["CHANNELS<br>email · social · print · slides · video · signage"]
