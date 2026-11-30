@@ -1,0 +1,560 @@
+{
+  "book": {
+    "$description": "Decisions that live in the book, not in tokens. They are empty groups so the kit can show where each one lives.",
+    "purpose": {
+      "$description": "Why the work matters. Steers tensions and voice.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Purpose",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "purpose"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "mission": {
+      "$description": "What the brand does today.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Mission",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "mission"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "vision": {
+      "$description": "The future it works towards.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Vision",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "vision"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "values": {
+      "$description": "How the team chooses.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Values",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "values"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "about": {
+      "$description": "The plain facts.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "About us",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "about"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "audiences": {
+      "$description": "Who it serves, in what situation.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Audiences",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "audiences"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "value": {
+      "$description": "The outcome and its proof.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Value and evidence",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "value"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "positioning": {
+      "$description": "Why someone chooses it.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Positioning",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "positioning"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "onramp": {
+      "$description": "The first step it invites. The button carries it.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "On-ramps",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "onramp"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "voice": {
+      "$description": "How it sounds. See WRITING.md.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Voice",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "voice"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "vocabulary": {
+      "$description": "Preferred and avoided words.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Vocabulary",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "vocabulary"
+          ],
+          "home": "book",
+          "fedBy": []
+        }
+      }
+    },
+    "craft": {
+      "$description": "Annotated references, tensions and anti-references. They steer every visual choice and the taste review.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Mood and craft",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "craft"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "craft.craft.board",
+              "as": "book"
+            },
+            {
+              "field": "craft.craft.tensions",
+              "as": "book"
+            },
+            {
+              "field": "craft.craft.limits",
+              "as": "book"
+            }
+          ]
+        }
+      }
+    },
+    "copy": {
+      "$description": "Labels, errors and confirmations, written to WRITING.md.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Interface copy",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "components",
+            "interaction"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "components.productStudy.action",
+              "as": "book"
+            },
+            {
+              "field": "components.productStudy.job",
+              "as": "book"
+            },
+            {
+              "field": "components.productStudy.reason",
+              "as": "book"
+            },
+            {
+              "field": "interaction.productStudy.label",
+              "as": "book"
+            },
+            {
+              "field": "interaction.productStudy.error",
+              "as": "book"
+            },
+            {
+              "field": "interaction.productStudy.success",
+              "as": "book"
+            }
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "$description": "What each chart answers, and its data.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Evidence content",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "evidence"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "evidence.productStudy.question",
+              "as": "book"
+            },
+            {
+              "field": "evidence.productStudy.unit",
+              "as": "book"
+            },
+            {
+              "field": "evidence.productStudy.rows",
+              "as": "book"
+            },
+            {
+              "field": "evidence.productStudy.summary",
+              "as": "book"
+            }
+          ]
+        }
+      }
+    },
+    "specialist": {
+      "$description": "Maths, chemistry, units, code and other scripts. The families live in font.family.math and font.family.script.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Specialist content",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "science"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "science.productStudy.passage",
+              "as": "book"
+            }
+          ]
+        }
+      }
+    },
+    "accessibility": {
+      "$description": "Who checked which task, and when.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Accessibility record",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "accessibility"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "accessibility.productStudy.task",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.tester",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.date",
+              "as": "book"
+            }
+          ]
+        }
+      }
+    },
+    "proofs": {
+      "$description": "Proofs of each application. The formats they use are in channel/.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Application proofs",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "website",
+            "business-cards",
+            "profiles",
+            "contact",
+            "signatures",
+            "decks",
+            "letterhead",
+            "social",
+            "posters",
+            "stickers",
+            "hoodie",
+            "bottle",
+            "journals"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "website.image",
+              "as": "asset"
+            },
+            {
+              "field": "business-cards.image",
+              "as": "asset"
+            },
+            {
+              "field": "profiles.image",
+              "as": "asset"
+            },
+            {
+              "field": "contact.image",
+              "as": "asset"
+            },
+            {
+              "field": "signatures.image",
+              "as": "asset"
+            },
+            {
+              "field": "decks.image",
+              "as": "asset"
+            },
+            {
+              "field": "letterhead.image",
+              "as": "asset"
+            },
+            {
+              "field": "social.image",
+              "as": "asset"
+            },
+            {
+              "field": "posters.image",
+              "as": "asset"
+            },
+            {
+              "field": "stickers.image",
+              "as": "asset"
+            },
+            {
+              "field": "hoodie.image",
+              "as": "asset"
+            },
+            {
+              "field": "bottle.image",
+              "as": "asset"
+            },
+            {
+              "field": "journals.image",
+              "as": "asset"
+            },
+            {
+              "field": "website.websiteComposition",
+              "as": "book"
+            }
+          ]
+        }
+      }
+    },
+    "studyWording": {
+      "$description": "The sample words each study was tried with.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Study wording",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "typography",
+            "motion",
+            "photography",
+            "graphics",
+            "layout"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "typography.typeStudy.headline",
+              "as": "book"
+            },
+            {
+              "field": "typography.typeStudy.copy",
+              "as": "book"
+            },
+            {
+              "field": "motion.motionStudy.wording",
+              "as": "book"
+            },
+            {
+              "field": "photography.photoStudy.headline",
+              "as": "book"
+            },
+            {
+              "field": "photography.photoRationale",
+              "as": "book"
+            },
+            {
+              "field": "graphics.graphicStudy.headline",
+              "as": "book"
+            },
+            {
+              "field": "layout.layoutStudy.panels",
+              "as": "book"
+            }
+          ]
+        }
+      }
+    },
+    "preview": {
+      "$description": "Settings that change only the sketchbook's preview.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Preview settings",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "layout",
+            "motion"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "layout.layoutStudy.frame",
+              "as": "preview"
+            },
+            {
+              "field": "layout.layoutStudy.guides",
+              "as": "preview"
+            },
+            {
+              "field": "motion.motionStudy.still",
+              "as": "preview"
+            }
+          ]
+        }
+      }
+    },
+    "assetRecords": {
+      "$description": "The focal point, alt text, credit and source travel with each image in its record.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Asset records",
+          "tier": "book",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "photography"
+          ],
+          "home": "book",
+          "fedBy": [
+            {
+              "field": "photography.image",
+              "as": "asset"
+            },
+            {
+              "field": "photography.photoStudy.x",
+              "as": "asset"
+            },
+            {
+              "field": "photography.photoStudy.y",
+              "as": "asset"
+            },
+            {
+              "field": "photography.photoStudy.alt",
+              "as": "asset"
+            },
+            {
+              "field": "photography.photoStudy.credit",
+              "as": "asset"
+            },
+            {
+              "field": "photography.photoStudy.source",
+              "as": "asset"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

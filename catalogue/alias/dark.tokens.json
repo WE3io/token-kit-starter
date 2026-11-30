@@ -20,7 +20,13 @@
       "$description": "The page background.",
       "$extensions": {
         "io.github.we3io.kit": {
-          "stage": 1
+          "stage": 1,
+          "fedBy": [
+            {
+              "field": "colour.roles.darkPage",
+              "as": "colour"
+            }
+          ]
         }
       }
     },
@@ -43,7 +49,7 @@
       }
     },
     "onAction": {
-      "$value": "{palette.neutral.900}",
+      "$value": "{palette.neutral.950}",
       "$description": "Text and icons on the action colour.",
       "$extensions": {
         "io.github.we3io.kit": {
@@ -156,7 +162,67 @@
       }
     },
     "onAccent": {
-      "$value": "{palette.neutral.900}",
+      "$value": "{palette.neutral.950}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "actionHover": {
+      "$value": "{palette.primary.200}",
+      "$description": "The action under a pointer.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "actionPressed": {
+      "$value": "{palette.primary.100}",
+      "$description": "The action while pressed.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "selection": {
+      "$value": "{palette.secondary.800}",
+      "$description": "Selected text and rows.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "onSelection": {
+      "$value": "{palette.neutral.100}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "caret": {
+      "$value": "{color.action}",
+      "$description": "The text cursor in fields.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "scrollbarThumb": {
+      "$value": "{palette.neutral.600}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 3
+        }
+      }
+    },
+    "scrollbarTrack": {
+      "$value": "{color.surfaceSunken}",
       "$extensions": {
         "io.github.we3io.kit": {
           "stage": 3
@@ -164,9 +230,152 @@
       }
     }
   },
+  "icon": {
+    "$type": "color",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Icon colours",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "icons"
+        ]
+      }
+    },
+    "primary": {
+      "$value": "{color.text}"
+    },
+    "secondary": {
+      "$value": "{color.textMuted}"
+    },
+    "toneOpacity": {
+      "$type": "number",
+      "$value": 0.24
+    },
+    "blend": {
+      "from": {
+        "$value": "{palette.primary.300}"
+      },
+      "to": {
+        "$value": "{palette.secondary.300}"
+      }
+    }
+  },
+  "illustration": {
+    "$type": "color",
+    "$description": "Illustration roles, kept apart from interface roles.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Illustration colours",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "illustration"
+        ]
+      }
+    },
+    "ink": {
+      "$value": "{palette.neutral.100}"
+    },
+    "paper": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.27,
+          0.02,
+          {
+            "$ref": "#/palette/primary/600/$value/components/2"
+          }
+        ]
+      },
+      "$description": "A paper tint that follows the primary hue (a property-level $ref)."
+    },
+    "fill": {
+      "1": {
+        "$value": "{palette.primary.700}"
+      },
+      "2": {
+        "$value": "{palette.secondary.700}"
+      },
+      "3": {
+        "$value": "{palette.tertiary.700}"
+      }
+    },
+    "accent": {
+      "$value": "{palette.secondary.400}"
+    }
+  },
+  "logo": {
+    "$type": "color",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Logo colours",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "logos"
+        ]
+      }
+    },
+    "ink": {
+      "$value": "{color.text}",
+      "$description": "A one-colour logo on this theme's page."
+    },
+    "ground": {
+      "$value": "{color.page}"
+    }
+  },
+  "image": {
+    "$type": "color",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Image colours",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "photography"
+        ]
+      }
+    },
+    "duotone": {
+      "shadow": {
+        "$value": "{palette.primary.950}"
+      },
+      "highlight": {
+        "$value": "{palette.secondary.300}"
+      }
+    },
+    "tint": {
+      "$value": "{palette.primary.600}"
+    },
+    "tintOpacity": {
+      "$type": "number",
+      "$value": 0.2
+    },
+    "scrim": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.2,
+          0.01,
+          250
+        ],
+        "alpha": 0.6
+      },
+      "$description": "A legibility layer under text on photographs."
+    }
+  },
   "data": {
     "$type": "color",
-    "$description": "Chart colours. Validate any change with npm run palette.",
+    "$description": "Chart colours and furniture. Validate any change with npm run palette.",
     "$extensions": {
       "io.github.we3io.kit": {
         "piece": "Data colours",
@@ -181,7 +390,17 @@
     },
     "categorical": {
       "1": {
-        "$value": "{palette.primary.400}"
+        "$value": "{palette.primary.400}",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "evidence.productStudy.seriesDark",
+                "as": "colour"
+              }
+            ]
+          }
+        }
       },
       "2": {
         "$value": "{palette.secondary.400}"
@@ -205,6 +424,46 @@
           "position": 1
         }
       ]
+    },
+    "diverging": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{palette.secondary.300}",
+          "position": 0
+        },
+        {
+          "color": "{palette.neutral.700}",
+          "position": 0.5
+        },
+        {
+          "color": "{palette.primary.300}",
+          "position": 1
+        }
+      ]
+    },
+    "surface": {
+      "$value": "{color.surface}",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "evidence.productStudy.paper",
+              "as": "note",
+              "note": "Light or dark chart paper picks the theme the chart is checked in."
+            }
+          ]
+        }
+      }
+    },
+    "gridline": {
+      "$value": "{palette.neutral.700}"
+    },
+    "axis": {
+      "$value": "{color.textMuted}"
+    },
+    "annotation": {
+      "$value": "{color.text}"
     }
   }
 }

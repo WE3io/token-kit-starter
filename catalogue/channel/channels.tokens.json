@@ -12,6 +12,12 @@
         "decidedBy": [
           "website",
           "typography"
+        ],
+        "fedBy": [
+          {
+            "field": "typography.typeStudy.scale",
+            "as": "typeScale"
+          }
         ]
       }
     },
@@ -72,8 +78,12 @@
         "IBM Plex Sans",
         "Arial",
         "sans-serif"
-      ],
-      "$description": "A fallback stack you would be happy to see, because many clients show it."
+      ]
+    },
+    "logo": {
+      "$type": "file",
+      "$value": "assets/logos/logo-email.png",
+      "$description": "A PNG at twice its display size; many email clients don't show SVG."
     }
   },
   "social": {
@@ -132,7 +142,65 @@
           "value": 1920,
           "unit": "px"
         }
+      },
+      "$description": "Stories and Reels.",
+      "safeTop": {
+        "$value": {
+          "value": 250,
+          "unit": "px"
+        }
+      },
+      "safeBottom": {
+        "$value": {
+          "value": 340,
+          "unit": "px"
+        }
       }
+    },
+    "landscape": {
+      "width": {
+        "$value": {
+          "value": 1200,
+          "unit": "px"
+        }
+      },
+      "height": {
+        "$value": {
+          "value": 627,
+          "unit": "px"
+        }
+      },
+      "$description": "LinkedIn landscape."
+    },
+    "post": {
+      "width": {
+        "$value": {
+          "value": 1600,
+          "unit": "px"
+        }
+      },
+      "height": {
+        "$value": {
+          "value": 900,
+          "unit": "px"
+        }
+      },
+      "$description": "X post."
+    },
+    "thumbnail": {
+      "width": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        }
+      },
+      "height": {
+        "$value": {
+          "value": 720,
+          "unit": "px"
+        }
+      },
+      "$description": "YouTube thumbnail."
     },
     "link": {
       "width": {
@@ -148,6 +216,27 @@
         }
       },
       "$description": "Open Graph link preview."
+    },
+    "avatar": {
+      "size": {
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        },
+        "$description": "Example value. Platforms crop to a circle."
+      },
+      "safeCircle": {
+        "$type": "number",
+        "$value": 0.8,
+        "$description": "Share of the width that survives a circular crop."
+      }
+    },
+    "minText": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "The smallest text on a 1080px canvas that still reads in a feed."
     }
   },
   "slides": {
@@ -178,11 +267,23 @@
         }
       },
       "$description": "A 16:9 canvas. PowerPoint's widescreen setting is 13.333 × 7.5 inches."
+    },
+    "margin": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "minText": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     }
   },
   "print": {
     "$type": "dimension",
-    "$description": "The format allows only px and rem, so physical sizes are px at 96 per inch, with millimetres in $extensions.",
+    "$description": "The format allows only px and rem, so physical sizes are px at 96 per inch, with millimetres in $extensions. Take bleed and safe areas from your printer's template.",
     "$extensions": {
       "io.github.we3io.kit": {
         "piece": "Print",
@@ -193,32 +294,10 @@
         "decidedBy": [
           "business-cards",
           "letterhead",
-          "posters"
+          "posters",
+          "journals",
+          "stickers"
         ]
-      }
-    },
-    "a4": {
-      "width": {
-        "$value": {
-          "value": 793.7,
-          "unit": "px"
-        },
-        "$extensions": {
-          "io.github.we3io.kit": {
-            "mm": 210
-          }
-        }
-      },
-      "height": {
-        "$value": {
-          "value": 1122.5,
-          "unit": "px"
-        },
-        "$extensions": {
-          "io.github.we3io.kit": {
-            "mm": 297
-          }
-        }
       }
     },
     "bleed": {
@@ -226,11 +305,285 @@
         "value": 7.6,
         "unit": "px"
       },
-      "$description": "Example value (2 mm). Take the real value from your printer's template.",
       "$extensions": {
         "io.github.we3io.kit": {
           "mm": 2
         }
+      },
+      "$description": "Example value. Take the real value from your printer's template."
+    },
+    "safe": {
+      "$value": {
+        "value": 15.1,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "mm": 4
+        }
+      },
+      "$description": "Keep text and logos this far inside the trim."
+    },
+    "businessCard": {
+      "width": {
+        "$value": {
+          "value": 321.3,
+          "unit": "px"
+        },
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "mm": 85
+          }
+        }
+      },
+      "height": {
+        "$value": {
+          "value": 207.9,
+          "unit": "px"
+        },
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "mm": 55
+          }
+        }
+      },
+      "$description": "A common European card. US cards are 3.5 × 2 inches (88.9 × 50.8 mm)."
+    },
+    "letterhead": {
+      "a4": {
+        "width": {
+          "$value": {
+            "value": 793.7,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 210
+            }
+          }
+        },
+        "height": {
+          "$value": {
+            "value": 1122.5,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 297
+            }
+          }
+        }
+      },
+      "letter": {
+        "width": {
+          "$value": {
+            "value": 816,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 215.9
+            }
+          }
+        },
+        "height": {
+          "$value": {
+            "value": 1056,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 279.4
+            }
+          }
+        },
+        "$description": "US Letter."
+      }
+    },
+    "poster": {
+      "a3": {
+        "width": {
+          "$value": {
+            "value": 1122.5,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 297
+            }
+          }
+        },
+        "height": {
+          "$value": {
+            "value": 1587.4,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 420
+            }
+          }
+        }
+      },
+      "a2": {
+        "width": {
+          "$value": {
+            "value": 1587.4,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 420
+            }
+          }
+        },
+        "height": {
+          "$value": {
+            "value": 2245,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 594
+            }
+          }
+        }
+      },
+      "a1": {
+        "width": {
+          "$value": {
+            "value": 2245,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 594
+            }
+          }
+        },
+        "height": {
+          "$value": {
+            "value": 3178.6,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 841
+            }
+          }
+        }
+      }
+    },
+    "journal": {
+      "a5": {
+        "width": {
+          "$value": {
+            "value": 559.4,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 148
+            }
+          }
+        },
+        "height": {
+          "$value": {
+            "value": 793.7,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 210
+            }
+          }
+        }
+      }
+    },
+    "sticker": {
+      "round": {
+        "width": {
+          "$value": {
+            "value": 189,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 50
+            }
+          }
+        },
+        "height": {
+          "$value": {
+            "value": 189,
+            "unit": "px"
+          },
+          "$extensions": {
+            "io.github.we3io.kit": {
+              "mm": 50
+            }
+          }
+        },
+        "$description": "Example size."
+      }
+    }
+  },
+  "merch": {
+    "$description": "Merchandise. Ask the supplier for their minimums before designing; these are placeholders.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Merchandise",
+        "tier": "base",
+        "scenarios": [
+          "merch"
+        ],
+        "decidedBy": [
+          "hoodie",
+          "bottle",
+          "stickers"
+        ]
+      }
+    },
+    "maxColours": {
+      "$type": "number",
+      "$value": 3,
+      "$description": "Separate colours for screen printing or embroidery."
+    },
+    "minLine": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.9,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "mm": 0.5
+        }
+      }
+    },
+    "minText": {
+      "$type": "dimension",
+      "$value": {
+        "value": 15.1,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "mm": 4
+        }
+      }
+    },
+    "palette": {
+      "$type": "color",
+      "$description": "The reduced palette for merchandise.",
+      "primary": {
+        "$value": "{palette.primary.$root}"
+      },
+      "dark": {
+        "$value": "{palette.neutral.950}"
+      },
+      "light": {
+        "$value": "{palette.neutral.100}"
       }
     }
   }

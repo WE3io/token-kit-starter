@@ -31,26 +31,34 @@
       ]
     },
     "shared": {
-      "description": "Theme-independent roles: text styles and the focus ring",
+      "description": "Theme-independent roles: text styles, spacing roles, focus and dividers",
       "sources": [
         {
-          "$ref": "alias/text.tokens.json"
+          "$ref": "alias/shared.tokens.json"
         }
       ]
     },
     "components": {
-      "description": "Component recipes (product scenario)",
+      "description": "Component recipes",
       "sources": [
         {
-          "$ref": "component/controls.tokens.json"
+          "$ref": "component/components.tokens.json"
         }
       ]
     },
     "channels": {
-      "description": "Sizes for channels beyond the website",
+      "description": "Web, email, social, slides, print and merchandise",
       "sources": [
         {
           "$ref": "channel/channels.tokens.json"
+        }
+      ]
+    },
+    "book": {
+      "description": "Where book-only decisions live (empty groups)",
+      "sources": [
+        {
+          "$ref": "book/book.tokens.json"
         }
       ]
     }
@@ -67,6 +75,30 @@
         ]
       },
       "default": "main"
+    },
+    "density": {
+      "description": "Spacing density (scenario: core). The Layout and Components pages decide the default.",
+      "contexts": {
+        "comfortable": [],
+        "compact": [
+          {
+            "$ref": "modes/compact.tokens.json"
+          }
+        ]
+      },
+      "default": "comfortable"
+    },
+    "motion": {
+      "description": "Motion preference (scenario: core). Reduced sets durations and travel to zero for prefers-reduced-motion.",
+      "contexts": {
+        "full": [],
+        "reduced": [
+          {
+            "$ref": "modes/reduced-motion.tokens.json"
+          }
+        ]
+      },
+      "default": "full"
     },
     "theme": {
       "description": "Colour theme (scenario: core), with a more-contrast variant of each for prefers-contrast: more (scenario: modes).",
@@ -99,18 +131,6 @@
         ]
       },
       "default": "light"
-    },
-    "motion": {
-      "description": "Motion preference (scenario: core). Reduced sets durations to zero for prefers-reduced-motion.",
-      "contexts": {
-        "full": [],
-        "reduced": [
-          {
-            "$ref": "modes/reduced-motion.tokens.json"
-          }
-        ]
-      },
-      "default": "full"
     }
   },
   "resolutionOrder": [
@@ -127,6 +147,9 @@
       "$ref": "#/sets/shared"
     },
     {
+      "$ref": "#/modifiers/density"
+    },
+    {
       "$ref": "#/modifiers/theme"
     },
     {
@@ -134,6 +157,9 @@
     },
     {
       "$ref": "#/sets/channels"
+    },
+    {
+      "$ref": "#/sets/book"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "palette": {
     "$type": "color",
-    "$description": "Base colours. Each hue is a ramp from 100 (lightest) to 950 (darkest), numbered as in the DTCG Color module. Roles alias these steps; components never read them directly.",
+    "$description": "Base colours. Each hue is a ramp from 100 (lightest) to 950 (darkest), numbered as in the DTCG Color module. Roles alias these steps; components never read them.",
     "$extensions": {
       "io.github.we3io.kit": {
         "piece": "Palette",
@@ -11,7 +11,35 @@
         ],
         "decidedBy": [
           "colour"
-        ]
+        ],
+        "rule": {
+          "method": "oklch-steps",
+          "lightness": [
+            0.975,
+            0.92,
+            0.84,
+            0.75,
+            0.65,
+            0.56,
+            0.47,
+            0.39,
+            0.29,
+            0.22
+          ],
+          "chromaScale": [
+            0.12,
+            0.3,
+            0.55,
+            0.8,
+            1,
+            1,
+            0.9,
+            0.75,
+            0.55,
+            0.4
+          ],
+          "note": "Each step keeps the hue, sets lightness from this list and scales chroma, reduced until it fits sRGB."
+        }
       }
     },
     "primary": {
@@ -128,7 +156,23 @@
       "$description": "The primary brand hue.",
       "$root": {
         "$value": "{palette.primary.600}",
-        "$description": "The brand's own primary colour. Set it first, then fit the ramp around it."
+        "$description": "The brand's own primary colour. When the book sets it, the ramp is rebuilt around it.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "colour.roles.primary",
+                "as": "rampRoot"
+              }
+            ]
+          },
+          "io.github.we3io.kit.print": {
+            "cmyk": null,
+            "spot": null,
+            "checkedOn": null,
+            "note": "Take CMYK and spot values from a proof on your stock."
+          }
+        }
       }
     },
     "secondary": {
@@ -245,7 +289,23 @@
       "$description": "The secondary brand hue.",
       "$root": {
         "$value": "{palette.secondary.600}",
-        "$description": "The brand's own secondary colour. Set it first, then fit the ramp around it."
+        "$description": "The brand's own secondary colour. When the book sets it, the ramp is rebuilt around it.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "colour.roles.secondary",
+                "as": "rampRoot"
+              }
+            ]
+          },
+          "io.github.we3io.kit.print": {
+            "cmyk": null,
+            "spot": null,
+            "checkedOn": null,
+            "note": "Take CMYK and spot values from a proof on your stock."
+          }
+        }
       }
     },
     "tertiary": {
@@ -362,7 +422,23 @@
       "$description": "The tertiary brand hue.",
       "$root": {
         "$value": "{palette.tertiary.600}",
-        "$description": "The brand's own tertiary colour. Set it first, then fit the ramp around it."
+        "$description": "The brand's own tertiary colour. When the book sets it, the ramp is rebuilt around it.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "colour.roles.tertiary",
+                "as": "rampRoot"
+              }
+            ]
+          },
+          "io.github.we3io.kit.print": {
+            "cmyk": null,
+            "spot": null,
+            "checkedOn": null,
+            "note": "Take CMYK and spot values from a proof on your stock."
+          }
+        }
       },
       "$extensions": {
         "io.github.we3io.kit": {
@@ -489,7 +565,7 @@
           "hex": "#191b1d"
         }
       },
-      "$description": "Greys with a trace of the brand hue. Pages, text and borders come from here."
+      "$description": "Greys with a trace of hue. Pages, text and borders come from here."
     },
     "status": {
       "$description": "Hues reserved for state. Never reuse them for decoration or chart series.",

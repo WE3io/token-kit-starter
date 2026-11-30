@@ -61,10 +61,10 @@
       }
     },
     "$type": "dimension",
-    "$description": "One spacing scale for padding, gaps and margins.",
+    "$description": "One spacing scale. Components use the spacing roles in alias/spacing, never these steps.",
     "$extensions": {
       "io.github.we3io.kit": {
-        "piece": "Space",
+        "piece": "Space scale",
         "tier": "base",
         "scenarios": [
           "core"
@@ -91,15 +91,40 @@
     },
     "columns": {
       "$type": "number",
-      "$value": 12
+      "sm": {
+        "$value": 4
+      },
+      "md": {
+        "$value": 8
+      },
+      "lg": {
+        "$value": 12
+      }
     },
-    "gutter": {
-      "$type": "dimension",
-      "$value": "{space.5}"
+    "span": {
+      "$type": "number",
+      "$description": "Spans at the lg breakpoint for the lead-story composition.",
+      "lead": {
+        "$value": 8
+      },
+      "support": {
+        "$value": 4
+      }
     },
-    "margin": {
-      "$type": "dimension",
-      "$value": "{space.6}"
+    "pattern": {
+      "$type": "string",
+      "$value": "feature",
+      "$description": "The default composition: feature (a lead story and details) or equal panels.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "layout.layoutStudy.pattern",
+              "as": "string"
+            }
+          ]
+        }
+      }
     },
     "measure": {
       "$type": "dimension",
@@ -107,13 +132,38 @@
         "value": 40,
         "unit": "rem"
       },
-      "$description": "The widest comfortable line of reading text, about 65 to 75 characters at the body size."
+      "$description": "The widest comfortable line of reading text.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "typography.typeStudy.measure",
+              "as": "measure"
+            }
+          ]
+        }
+      }
     },
     "container": {
       "$type": "dimension",
       "$value": {
         "value": 75,
         "unit": "rem"
+      }
+    },
+    "containerQuery": {
+      "$type": "dimension",
+      "narrow": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 48,
+          "unit": "rem"
+        }
       }
     }
   },
@@ -125,7 +175,7 @@
         "piece": "Breakpoints",
         "tier": "base",
         "scenarios": [
-          "product"
+          "core"
         ],
         "decidedBy": [
           "layout",
@@ -183,6 +233,12 @@
     "comfortable": {
       "$value": {
         "value": 44,
+        "unit": "px"
+      }
+    },
+    "compact": {
+      "$value": {
+        "value": 32,
         "unit": "px"
       }
     }

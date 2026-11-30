@@ -1,7 +1,7 @@
 {
   "palette": {
     "$type": "color",
-    "$description": "A second brand in the family overrides its hues. Roles and components follow automatically.",
+    "$description": "A second brand in the family overrides its hues. Roles and components follow.",
     "primary": {
       "100": {
         "$value": {

@@ -1,7 +1,7 @@
 {
   "color": {
     "$type": "color",
-    "$description": "Overrides for people who ask for more contrast (prefers-contrast: more).",
+    "$description": "Overrides for prefers-contrast: more.",
     "text": {
       "$value": "{palette.neutral.100}"
     },

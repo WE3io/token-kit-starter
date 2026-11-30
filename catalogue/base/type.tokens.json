@@ -22,7 +22,17 @@
           "Georgia",
           "serif"
         ],
-        "$description": "Headings and brand moments. Lead with a distinctive family."
+        "$description": "Display: headings and brand moments. Lead with a distinctive family.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "fonts.roles.display",
+                "as": "fontFamily"
+              }
+            ]
+          }
+        }
       },
       "secondary": {
         "$value": [
@@ -30,7 +40,17 @@
           "system-ui",
           "sans-serif"
         ],
-        "$description": "Reading and interface text."
+        "$description": "Body: reading and interface text.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "fonts.roles.body",
+                "as": "fontFamily"
+              }
+            ]
+          }
+        }
       },
       "tertiary": {
         "$value": [
@@ -38,18 +58,16 @@
           "system-ui",
           "sans-serif"
         ],
-        "$description": "An optional accent voice, such as labels or numbers.",
+        "$description": "Utility: labels, times and figures.",
         "$extensions": {
           "io.github.we3io.kit": {
-            "piece": "Tertiary family",
-            "tier": "base",
-            "scenarios": [
-              "core"
-            ],
-            "decidedBy": [
-              "fonts"
-            ],
-            "optional": true
+            "optional": true,
+            "fedBy": [
+              {
+                "field": "fonts.roles.utility",
+                "as": "fontFamily"
+              }
+            ]
           }
         }
       },
@@ -60,6 +78,84 @@
           "monospace"
         ],
         "$description": "Code and tabular data."
+      },
+      "math": {
+        "$value": [
+          "STIX Two Math",
+          "math"
+        ],
+        "$description": "Maths set in MathML.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "piece": "Specialist families",
+            "tier": "base",
+            "scenarios": [
+              "specialist"
+            ],
+            "decidedBy": [
+              "science"
+            ]
+          }
+        }
+      },
+      "script": {
+        "$description": "A fallback per script the brand fonts don't cover, loaded with unicode-range.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "piece": "Script fallbacks",
+            "tier": "base",
+            "scenarios": [
+              "specialist"
+            ],
+            "decidedBy": [
+              "science"
+            ],
+            "fedBy": [
+              {
+                "field": "science.productStudy.language",
+                "as": "note",
+                "note": "Add a family for each language the book marks."
+              }
+            ]
+          }
+        },
+        "arabic": {
+          "$value": [
+            "Noto Naskh Arabic",
+            "serif"
+          ]
+        },
+        "devanagari": {
+          "$value": [
+            "Noto Sans Devanagari",
+            "sans-serif"
+          ]
+        }
+      }
+    },
+    "file": {
+      "$type": "file",
+      "$description": "Font files in the asset folder. A kit extension: the format lists file as a likely future type.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Font files",
+          "tier": "base",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "fonts"
+          ],
+          "fedBy": [
+            {
+              "field": "fonts.font",
+              "as": "file"
+            }
+          ]
+        }
+      },
+      "primary": {
+        "$value": "assets/fonts/primary.woff2"
       }
     },
     "weight": {
@@ -77,9 +173,34 @@
         "$value": 700
       }
     },
+    "style": {
+      "$type": "fontStyle",
+      "$description": "A kit extension: the format lists font style as a likely future type.",
+      "normal": {
+        "$value": "normal"
+      },
+      "italic": {
+        "$value": "italic"
+      }
+    },
     "size": {
       "$type": "dimension",
-      "$description": "A modular scale with a ratio of 1.25 from a 1rem base. Use rem so text follows the reader's settings.",
+      "$description": "A modular scale from a 1rem base. Use rem so text follows the reader's settings.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "rule": {
+            "base": 1,
+            "ratio": 1.25,
+            "scale": "editorial"
+          },
+          "fedBy": [
+            {
+              "field": "typography.typeStudy.scale",
+              "as": "typeScale"
+            }
+          ]
+        }
+      },
       "xs": {
         "$value": {
           "value": 0.75,
@@ -131,7 +252,7 @@
     },
     "lineHeight": {
       "$type": "number",
-      "$description": "Multipliers of the font size, as the typography type expects.",
+      "$description": "Multipliers of the font size.",
       "tight": {
         "$value": 1.15
       },
@@ -144,7 +265,7 @@
     },
     "tracking": {
       "$type": "dimension",
-      "$description": "Letter spacing. The format allows only px and rem, so em values are converted at the base size.",
+      "$description": "Letter spacing in rem, because the format allows only px and rem.",
       "tight": {
         "$value": {
           "value": -0.02,
@@ -162,6 +283,16 @@
           "value": 0.05,
           "unit": "rem"
         }
+      }
+    },
+    "features": {
+      "$type": "string",
+      "$description": "OpenType feature settings, as CSS font-feature-settings. A kit extension type.",
+      "tabular": {
+        "$value": "\"tnum\" 1"
+      },
+      "noLigatures": {
+        "$value": "\"liga\" 0, \"calt\" 0"
       }
     }
   }

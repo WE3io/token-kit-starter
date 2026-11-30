@@ -189,7 +189,7 @@ We ran axe-core in Chrome against the WCAG 2.2 A and AA rules. Both themes had *
 
 ## In the token files
 
-- **Component tokens** for each part and state (`field.border.hover`, `toast.bg`), pointing only at roles. A build check fails any that point at the palette.
+- **Component tokens** for each part and state (`field.border.hover`, `toast.background`), pointing only at roles. A build check fails any that point at the palette.
 - **Sizes and density:** control heights, insets and targets for comfortable and compact.
 - **Composite types:** DTCG's `border`, `shadow` and `typography` types fit component parts well.
 - **Contracts** live beside the components, as documents, not tokens.

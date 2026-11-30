@@ -127,7 +127,7 @@
         "piece": "Shadows",
         "tier": "base",
         "scenarios": [
-          "product"
+          "core"
         ],
         "decidedBy": [
           "graphics",
@@ -143,7 +143,7 @@
         "piece": "Opacity",
         "tier": "base",
         "scenarios": [
-          "product"
+          "core"
         ],
         "decidedBy": [
           "interaction"
@@ -155,6 +155,12 @@
     },
     "scrim": {
       "$value": 0.6
+    },
+    "hover": {
+      "$value": 0.08
+    },
+    "pressed": {
+      "$value": 0.16
     }
   },
   "z": {

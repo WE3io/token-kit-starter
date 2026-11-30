@@ -45,6 +45,25 @@
       }
     }
   },
+  "shape": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Corner shape",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ]
+      }
+    },
+    "corner": {
+      "$type": "string",
+      "$value": "round",
+      "$description": "CSS corner-shape keyword, such as round, squircle or bevel. A kit extension type."
+    }
+  },
   "borderWidth": {
     "$type": "dimension",
     "$extensions": {
@@ -103,6 +122,243 @@
         ],
         "lineCap": "round"
       }
+    },
+    "dotted": {
+      "$value": "dotted"
+    }
+  },
+  "motif": {
+    "$description": "The brand motif as a recipe: the build draws it from these values.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Motif",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ]
+      }
+    },
+    "shape": {
+      "$type": "string",
+      "$value": "stitch",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.motif",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "seed": {
+      "$type": "number",
+      "$value": 7,
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.seed",
+              "as": "number"
+            }
+          ]
+        }
+      }
+    },
+    "crop": {
+      "$type": "string",
+      "$value": "band",
+      "$description": "Where the motif may appear, such as a header band or side margin.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.crop",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "ground": {
+      "$type": "string",
+      "$value": "paper",
+      "$description": "The ground it sits on.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.ground",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "count": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "The most repeats on one surface."
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "file": {
+      "$type": "file",
+      "$value": "assets/graphics/motif.svg",
+      "$description": "An uploaded motif, when the brand draws its own.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.image",
+              "as": "file"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "gradient": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Gradients",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ]
+      }
+    },
+    "brand": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{palette.primary.700}",
+          "position": 0
+        },
+        {
+          "color": "{palette.secondary.500}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "angle": 135,
+          "interpolation": "oklch"
+        }
+      },
+      "$description": "The format does not yet say linear, radial or conic, so the angle and colour space are extensions."
+    }
+  },
+  "glass": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Glass",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ]
+      }
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "tint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.975,
+          0.005,
+          250
+        ],
+        "hex": "#f4f7fa",
+        "alpha": 0.7
+      }
+    }
+  },
+  "cursor": {
+    "$type": "string",
+    "$description": "Cursor keywords by job. Keep custom cursors for brand moments.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Cursors",
+        "tier": "base",
+        "scenarios": [
+          "product"
+        ],
+        "decidedBy": [
+          "graphics",
+          "interaction"
+        ]
+      }
+    },
+    "action": {
+      "$value": "pointer"
+    },
+    "text": {
+      "$value": "text"
+    },
+    "disabled": {
+      "$value": "not-allowed"
+    },
+    "move": {
+      "$value": "grab"
+    }
+  },
+  "loader": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Loaders",
+        "tier": "base",
+        "scenarios": [
+          "product"
+        ],
+        "decidedBy": [
+          "graphics",
+          "interaction"
+        ]
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
+    "delay": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "Show a loader only after this wait."
     }
   }
 }
