@@ -11,12 +11,9 @@ const referenceGroups = [
     { publisher:"Starter toolkit", title:"Tools for checking what you build", url:"https://github.com/WE3io/token-kit-starter#tools-for-checking-what-you-build", topics:["components","accessibility","evidence","icons","website","colour"], note:"Locate the checks for tokens, palettes, assets, links and rendered pages." }
   ] },
   { name: "Brand strategy and writing", entries: [
-    { publisher: "Map & Fire", title: "Brand Guide (2022)",
-      url: "https://mapandfire.com/wp-content/uploads/2016/08/map-and-fire-brand-guide-2022.pdf",
-      topics: ["audiences", "value", "positioning", "voice", "photography"], note: "A worked guide moving from customer situations and benefits to messages, tone and image choices." },
-    { publisher: "Map & Fire", title: "Brand foundations",
-      url: "https://mapandfire.com/blog/how-to-make-sense-and-use-of-your-brands-core-purpose-vision-mission-and-values/",
-      topics: ["purpose", "mission", "vision", "values"], note: "Distinguishes the lasting purpose of a business, its present work, its intended future and the values that guide decisions." },
+    { publisher: "Workshop study", title: "Brand strategy workshop study",
+      url: "https://github.com/WE3io/token-kit-starter/blob/main/references/brand-strategy-study.md",
+      topics: ["purpose", "mission", "vision", "values", "audiences", "value", "positioning", "voice", "photography"], note: "Follow one customer decision from audience and value to positioning, then test the promise in words and photographs." },
     { publisher: "StoryBrand", title: "Messaging field guide",
       url: "https://storybrand.com/storybrand-your-business-field-guide/",
       topics: ["about", "positioning", "onramp"], note: "Frames a message around the customer’s goal and the next action the business invites them to take." },
