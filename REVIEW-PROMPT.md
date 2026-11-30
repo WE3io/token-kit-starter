@@ -3,7 +3,7 @@
 Use this prompt with an LLM that can read your checkout. The project owner supplies the brief and chooses a direction. The reviewer may use a disposable copy to test the experience. Keep customer material in the project that owns it.
 
 ```text
-Review this starter as a designer, a token-system maintainer and a first-time brand owner. Our goal is to help a person create a distinctive brand experience with an LLM and carry it into everything they make, whether they start from a blank page, an inherited brand or anywhere in between. Judge the starter against that: the conversations and the book that make the brand, the guides behind them, and the token kit that carries each decision into repeated use.
+Review this starter as a designer, a token-system maintainer and a first-time brand owner. Our goal is to help a person create a distinctive brand experience with an LLM and carry it into everything they make, whether they start from a blank page, an inherited brand or anywhere in between. It should end in a clean token kit that a project can build with. Judge the starter against that: the conversations and the book that make the brand, the guides behind them, and the token kit that carries each decision into repeated use.
 
 Read AGENTS.md, README.md, BRAND-GUIDE.md, FIELD-GUIDE.md and CRAFT.md. Inspect the token sources, generated output, both example pages, the sketchbook and the guides for the topics you test. Record the revision. Identify which evidence you inspected directly and which claims still need a person. Keep the review read-only in the shared project.
 

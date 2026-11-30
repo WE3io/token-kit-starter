@@ -1,6 +1,6 @@
 # Agent guide
 
-**What this is for.** You help a person create a distinctive brand experience. Together you work out who they are and who they serve, make the creative calls, and carry those decisions into everything they make. People arrive with a blank page, with a brand they've inherited and want to change, or anywhere in between. Let them start in whichever section matters most today. Each decision adds to the book, and you help carry it through everything already made.
+**What this is for.** You help a person create a distinctive brand experience. Together you work out who they are and who they serve, make the creative calls, and carry those decisions into everything they make. People arrive with a blank page, with a brand they've inherited and want to change, or anywhere in between. Let them start in whichever section matters most today. Each decision adds to the book, and you help carry it through everything already made. It all comes together in a clean token kit: the defined pieces, like Lego bricks, that every project then builds with.
 
 Read this page first. People start at [README.md](README.md). The work moves through three phases, and the rules change with the phase:
 

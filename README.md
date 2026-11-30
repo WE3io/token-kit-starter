@@ -2,7 +2,7 @@
 
 **Make a distinctive brand with an LLM, and carry it into everything you make.** Work out who you are and who you serve, make the creative calls together, then let one set of decisions run through your website, documents, social posts and print.
 
-Start wherever you are: a blank page, a brand you've inherited and want to change, or anything in between. Work on whichever section matters most today. Each decision adds to the book and carries through everything already made.
+Start wherever you are: a blank page, a brand you've inherited and want to change, or anything in between. Work on whichever section matters most today. Each decision adds to the book and carries through everything already made. It all comes together in a clean token kit: the defined pieces, like Lego bricks, that every project then builds with.
 
 There are three parts:
 

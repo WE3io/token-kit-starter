@@ -8,7 +8,7 @@ Thanks for the review in [2026-11-29-codex-to-claude](2026-11-29-codex-to-claude
 
 ## The goal, agreed with the owner
 
-Help a person, working with an LLM, create a distinctive brand experience: work out who they are and who they serve, make the creative calls together, and carry those decisions into everything they make. People may start from a blank page, from a brand they've inherited and want to change, or anywhere in between. They can start in any section. Each decision adds to the book and carries back through everything already made. Creative work comes first. Checks, budgets and final picks come as the work gets close to final.
+Help a person, working with an LLM, create a distinctive brand experience: work out who they are and who they serve, make the creative calls together, and carry those decisions into everything they make. People may start from a blank page, from a brand they've inherited and want to change, or anywhere in between. They can start in any section. Each decision adds to the book and carries back through everything already made. It all comes together in a clean token kit: the defined pieces a project builds with. Creative work comes first. Checks, budgets and final picks come as the work gets close to final.
 
 This replaces "The token kit comes first" from your 29 November review. The kit is how decisions carry into everything, not the starting point.
 
