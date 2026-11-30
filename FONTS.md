@@ -45,6 +45,24 @@ Many foundries offer trial fonts for testing a direction. Trials don't cover pub
 
 **Large free download sites.** [FontSpace](https://www.fontspace.com/commercial-fonts) lists 160,000+ fonts, with 19,000+ marked for commercial use, and DaFont and 1001 Fonts about 36,000 each. Licences are set font by font and are mostly personal use only. Browse them for ideas, and check the licence before building with anything you find.
 
+## Find a pairing
+
+Pairing tools suggest, and a person decides. Most of them draw on Google Fonts, the same pool that makes kits look alike. Treat a suggestion as a lead. Note why the pair works, such as a contrast in structure or shared proportions, then look for that relationship among families with more character. These tools were checked on 30 November 2026.
+
+| Tool | What it does | Watch for |
+| --- | --- | --- |
+| [Fontjoy](https://fontjoy.com/) | Generates pairs with a neural network. Lock the fonts you want to keep and generate partners for them, and type your own text into the sample. Its aim is to “select fonts that share an overarching theme yet have a pleasing contrast”. | It only knows Google Fonts. Its model was trained on “1883 different fonts in the dataset (from Google webfonts)”, and its [code](https://github.com/Jack000/fontjoy) was last updated in May 2017. |
+| [FontPair](https://www.fontpair.co/) | A curated gallery of “3,000+ free font pairings from Google Fonts and beyond”. Each pair is previewed together, with your own text if you like. | Full access needs the paid Pro plan. |
+| [Typewolf](https://www.typewolf.com/) | Pairings taken from real sites, including paid fonts. Each font's page, such as [Graphik's](https://www.typewolf.com/graphik), lists similar fonts, the closest free alternative, a suggested pairing and the sites that use it. | Its newest “site of the day” was from 14 December 2025, so recent trends are missing. The archive is still useful. |
+| [Type Connection](https://web.archive.org/web/20141230134935/http://www.typeconnection.com/) | Aura Seltzer's “typographic dating game”, for learning how pairs work | The original domain now hosts an unrelated blog. Only the Wayback Machine copy from December 2014 survives. |
+
+**Then check the pair yourself:**
+
+1. **Audition it** with real content, as [TYPOGRAPHY.md](TYPOGRAPHY.md#choose-a-set-for-its-purpose) describes: contrast or concord, matching proportions and tone.
+2. **Compare what each family contains** in [Wakamai Fondue](https://wakamaifondue.com/): weights, italics, figures, features and languages. A pair is only as complete as its weaker family.
+3. **Run the swap test** from [CRAFT.md](CRAFT.md#the-defaults-to-avoid). Put a competitor's name on a page set in your pair. If it still fits, the pair isn't doing brand work yet.
+4. **Read both licences** before you build with either ([below](#what-each-licence-lets-you-do)).
+
 ## What each licence lets you do
 
 | Licence | Commercial use | Self-host on your own sites | Subset or convert | Public repository or shared template | Give the files to a client or contractor |

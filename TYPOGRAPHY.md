@@ -145,7 +145,7 @@ Technical and multilingual pages need characters and layouts that the brand font
 | --- | --- |
 | **Choose a scale** | [Modular Scale](https://www.modularscale.com/), [Typescale](https://typescale.com/) (scale and CSS; some features are paid) |
 | **Make it fluid** | [Utopia type calculator](https://utopia.fyi/type/calculator/), [Fluid Type Scale calculator](https://www.fluid-type-scale.com/) (free, open source) |
-| **Find pairings** | [Fontjoy](https://fontjoy.com/) (machine-learning pairings), [Typewolf](https://www.typewolf.com/) (fonts on live sites), [Fonts In Use](https://fontsinuse.com/) |
+| **Find pairings** | [Fontjoy](https://fontjoy.com/) (machine-learning pairings), [FontPair](https://www.fontpair.co/) (curated Google Fonts pairs), [Typewolf](https://www.typewolf.com/) (fonts on live sites), [Fonts In Use](https://fontsinuse.com/). [FONTS.md](FONTS.md#find-a-pairing) compares them and says how to check a pair. |
 | **Inspect a font** | [Wakamai Fondue](https://wakamaifondue.com/) |
 | **Fallbacks and trimming** | [Capsize](https://seek-oss.github.io/capsize/) (MIT), [Fontaine](https://github.com/unjs/fontaine) (MIT), [Font Style Matcher](https://meowni.ca/font-style-matcher/) |
 

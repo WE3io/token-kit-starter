@@ -25,6 +25,7 @@ Agent loops, from a framing of six pieces: trigger, rules, maker, checker, gate 
 
 - [ ] Add `evals/rule-changes.md` to the catalogue in `docs/references.js`, beside the other two evals.
 - [ ] The **Mood & craft** toolkit could mention the separate checker: a fresh session that reads only the book and the repo, and sends weak options back before the owner sees them.
+- [ ] FONTS.md has a new section, [Find a pairing](../FONTS.md#find-a-pairing), covering Fontjoy, FontPair, Typewolf and the archived Type Connection, plus four checks for a pair. The sketchbook's type topic could point to it, and `docs/references.js` could list FontPair.
 
 ## Also
 
