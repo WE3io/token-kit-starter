@@ -100,13 +100,14 @@ Use the page I selected as the visual reference. Identify its recurring text, ba
 - **Writing the words?** The [writing sheet](WRITING.md) covers voice and tone, plain language, buttons, links and error messages, inclusive language, and writing for translation and right-to-left scripts.
 - **Taking the kit beyond the website?** The [channels sheet](CHANNELS.md) covers email and dark mode, social and link-preview sizes, print colour, bleed and PDF/X, slides, video captions, signage and merchandise.
 - **Keeping it fast?** The [performance sheet](PERFORMANCE.md) covers Core Web Vitals, budgets, fonts, images, motion and the W3C's Web Sustainability Guidelines. Use it in an optimisation pass once the design is close to final.
+- **Want the LLM to push your thinking?** The [partner sheet](PARTNER.md) covers being a sounding board rather than an order-taker, a rhythm of opening up and narrowing down, a deck of twelve moves for when a page stalls, and habits such as flagging the generic and parking good tangents. The [partner test](evals/partner.md) checks whether a model does it.
 - **Working with a coding agent?** Point it at [AGENTS.md](AGENTS.md). It sets out the goal and three phases: explore the brand, build it into roles and pages, then check and choose. The [cold-start test](evals/cold-start.md) checks whether a fresh agent can use your kit from that page alone.
 
 ## How the sheets fit together
 
 ```mermaid
 flowchart TB
-  M["Method<br>FIELD-GUIDE · BRAND-GUIDE · AGENTS"] --> F["Foundations<br>COLOUR · TYPOGRAPHY · FONTS · LAYOUT · LOGOS · ICONS"]
+  M["Method<br>FIELD-GUIDE · BRAND-GUIDE · AGENTS · PARTNER"] --> F["Foundations<br>COLOUR · TYPOGRAPHY · FONTS · LAYOUT · LOGOS · ICONS"]
   F --> E["Brand elements<br>GRAPHICS · ILLUSTRATION · PHOTOGRAPHY · MOTION"]
   F --> P["Product<br>COMPONENTS · DATA"]
   E --> CH["CHANNELS<br>email · social · print · slides · video · signage"]
@@ -114,7 +115,7 @@ flowchart TB
   X["Across everything<br>CRAFT · WRITING · ACCESSIBILITY · PERFORMANCE"] -.-> E & P & CH
 ```
 
-Foundations hold the values. Brand elements and product components are built from them, and channels carry both into email, print, slides and beyond. Four sheets apply everywhere: craft and writing make the work good, and accessibility and performance make it work for everyone. The field guide, the worksheet and the agent guide explain the method behind all of it.
+Foundations hold the values. Brand elements and product components are built from them, and channels carry both into email, print, slides and beyond. Four sheets apply everywhere: craft and writing make the work good, and accessibility and performance make it work for everyone. The field guide, the worksheet, the agent guide and the partner sheet explain the method behind all of it.
 
 ## Tools for checking what you build
 
@@ -128,7 +129,7 @@ Each tool runs with Node.js 22 after `npm ci`, needs no account, and writes anyt
 | `npm run palette -- "#hex,…" --surface "#hex"` | A chart palette's lightness, chroma and contrast, and how far apart neighbouring colours stay with colour blindness ([DATA.md](DATA.md)) |
 | `npm run icons -- icons/ [--sheet]` | Icons against the written style in `icons/style.json`, with an optional contact sheet ([ICONS.md](ICONS.md)) |
 | `npm run assets -- assets/` | A record of where every image, video and font came from, with a source link, plus each font's family and version |
-| [evals/](evals/) | Not code: the [taste rubric](evals/taste-rubric.md) for judging expressive work, the [cold-start test](evals/cold-start.md) for the start page and the [rule-change check](evals/rule-changes.md) for corrections written into the rules |
+| [evals/](evals/) | Not code: the [taste rubric](evals/taste-rubric.md) for judging expressive work, the [cold-start test](evals/cold-start.md) for the start page, the [rule-change check](evals/rule-changes.md) for corrections written into the rules, and the [partner test](evals/partner.md) for whether an LLM pushes the thinking |
 | `npm run freshness` | Links and headings between files, and each sheet's “checked on” date. `--claims` lists dated claims to re-verify, `--external` requests outside links and `--baseline <feature>` looks up browser support |
 
 ## Specifications and implementation resources

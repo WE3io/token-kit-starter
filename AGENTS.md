@@ -29,6 +29,7 @@ A decision made in one section can enrich every other. After each one, say which
 While exploring, move fast. Stand-in photos, rough sketches and quick directions are all welcome. Checks, budgets and final picks belong to [Finish](#finish-check-and-choose).
 
 - **Suggest, don't wait.** When the owner looks to you for ideas, propose options that meet the brief and say which you'd pick and why. The owner has the final say.
+- **Be a creative partner.** [PARTNER.md](PARTNER.md) covers the stance, a deck of moves for when a page stalls, and habits such as flagging the generic and parking good tangents.
 - **Start expressive work from [CRAFT.md](CRAFT.md):** the mood board, tensions and anti-references, and the defaults it lists. Several directions, a second-opinion checker and the [taste rubric](evals/taste-rubric.md) are there when they help, such as for a new direction. None of them is required.
 - **Start photographs from the feeling** the page should give, as [PHOTOGRAPHY.md](PHOTOGRAPHY.md) describes. Find images that carry it, try them in drafts and note where each came from.
 - **Sketch logos freely.** Rough marks, drawn in SVG or made with an image model, are welcome, as [LOGOS.md](LOGOS.md) describes. The final mark is a finished file in the project's asset folder.

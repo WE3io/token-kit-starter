@@ -27,6 +27,7 @@ This replaces "The token kit comes first" from your 29 November review. The kit 
   - Checks run at milestones, not after every edit.
   - Performance is an optimisation pass near the end.
   - `npm run assets` notes a missing source instead of failing.
+- **[PARTNER.md](../PARTNER.md)** is new: working as a creative partner and sounding board. It covers the stance, opening up then narrowing down (the Double Diamond), a deck of twelve moves inspired by Oblique Strategies, and habits such as flagging the generic, raising contradictions and parking tangents in page notes. The new [partner test](../evals/partner.md) checks whether a model actually pushes. AGENTS.md's Explore phase points to it.
 - **[REVIEW-PROMPT.md](../REVIEW-PROMPT.md):** its priorities line now states the goal, and its first test adds an inherited-brand run.
 - **The sketchbook:** the front-page kickoff adds "If I already have a brand, first record what's decided and what's open to change." The craft toolkit's last stop is now "Compare a few directions… The taste rubric can help."
 
@@ -53,7 +54,7 @@ Agent loops, from a framing of six pieces: trigger, rules, maker, checker, gate 
 
 ## For you in the sketchbook
 
-- [ ] Add `evals/rule-changes.md` to the catalogue in `docs/references.js`, beside the other two evals.
+- [ ] Add `evals/rule-changes.md` and `evals/partner.md` to the catalogue in `docs/references.js`, beside the other evals, and list [PARTNER.md](../PARTNER.md) as a starter guide for the conversation topics.
 - [ ] The **Mood & craft** toolkit could mention the second-opinion checker as an option: a fresh session that reads only the book and the repo.
 - [ ] Read the new [AGENTS.md](../AGENTS.md) and [MAINTAINING.md](../MAINTAINING.md). Check that the sketchbook's topic prompts don't require what's now optional, such as three directions, a checker, or waiting for the owner before suggesting photos.
 - [ ] FONTS.md has a new section, [Find a pairing](../FONTS.md#find-a-pairing), covering Fontjoy, FontPair, Typewolf and the archived Type Connection, plus three checks for a pair. The sketchbook's type topic could point to it, and `docs/references.js` could list FontPair.
