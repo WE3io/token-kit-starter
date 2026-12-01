@@ -6,7 +6,7 @@ Start wherever you are: a blank page, a brand you've inherited and want to chang
 
 There are three parts:
 
-- **The [brand sketchbook](https://token-kit-starter.vercel.app/)** is where the brand gets made. Its six chapters run from purpose and audience to applications, and each page starts with a conversation.
+- **The [brand sketchbook](https://we3io.github.io/token-kit-starter/)** is where the brand gets made. Its six chapters run from purpose and audience to applications, and each page starts with a conversation.
 - **The sheets,** such as [CRAFT.md](CRAFT.md), [WRITING.md](WRITING.md) and [COLOUR.md](COLOUR.md), hold the know-how an LLM draws on for each page.
 - **The token kit** gives each recurring decision a name and keeps its value in one place. A button asks for the **action** colour, and each theme decides what that colour is, so one edit changes every page that uses it.
 
@@ -14,11 +14,11 @@ Checks for quality, accessibility and speed come in as the work gets close to fi
 
 ## The brand sketchbook
 
-[Open the interactive brand sketchbook](https://token-kit-starter.vercel.app/) or its [References index](https://token-kit-starter.vercel.app/#references). For offline use, open `docs/index.html` from your clone. Each dot matrix page explains a brand decision, why it matters and one way to begin. Write your mission, try two palette swatches, preview a typeface or place your mark. Untouched pages keep their prompts. The optional product chapter goes deeper into interaction, evidence and accessibility.
+[Open the interactive brand sketchbook](https://we3io.github.io/token-kit-starter/) or its [References index](https://we3io.github.io/token-kit-starter/#references). For offline use, open `docs/index.html` from your clone. Each dot matrix page explains a brand decision, why it matters and one way to begin. Write your mission, try two palette swatches, preview a typeface or place your mark. Untouched pages keep their prompts. The optional product chapter goes deeper into interaction, evidence and accessibility.
 
 **Download book** saves your local answers and attachments as `content.js` for your clone. One brand works immediately; a family can share selected pages. [Editing and sharing a book](docs/README.md) · [Sketchbook design tokens](tokens/sketchbook.tokens.json) · [Brand guide worksheet](BRAND-GUIDE.md).
 
-**Starting a new project with an LLM?** Hand your agent [this repository](https://github.com/WE3io/token-kit-starter) and [the sketchbook](https://token-kit-starter.vercel.app/). Open **Start a brand with your LLM** on the front page for a copyable kickoff. Begin with your audience and purpose, or bring the material you already have. Move between topics as decisions arise. The agent can record choices in your own project copy or give you the exact page and wording to save. Each topic leads with the page you are making. Its tools, worked example and sources open underneath. **Read brand book** gathers the included entries from this browser or clone into a reading edition. [Review the whole system with an LLM](REVIEW-PROMPT.md)
+**Starting a new project with an LLM?** Hand your agent [this repository](https://github.com/WE3io/token-kit-starter) and [the sketchbook](https://we3io.github.io/token-kit-starter/). Open **Start a brand with your LLM** on the front page for a copyable kickoff. Begin with your audience and purpose, or bring the material you already have. Move between topics as decisions arise. The agent can record choices in your own project copy or give you the exact page and wording to save. Each topic leads with the page you are making. Its tools, worked example and sources open underneath. **Read brand book** gathers the included entries from this browser or clone into a reading edition. [Review the whole system with an LLM](REVIEW-PROMPT.md)
 
 ## Start a new project
 
@@ -26,16 +26,17 @@ This repository is the method: the sheets, the tools, the agent rules and the sk
 
 1. **Copy the starter.** Use the latest tagged release if there is one, or `main` until then. Note in the project's README which one you started from.
 2. **Clear out the starter's own history.** Delete `handoffs/`, `TODO.md` and `MAINTAINING.md`. Delete the Field Notes example pages once your own pages replace them.
-3. **Fill in the sketchbook.** Copy **Start a brand with your LLM** from the sketchbook's front page. The agent then follows [Starting or resuming a brand conversation](AGENTS.md#starting-or-resuming-a-brand-conversation): it starts from purpose and audience, or from whatever you bring, and asks one question at a time. Inheriting a brand? Bring its guide, site or files, and the agent records what's already decided before anything changes. Start in any chapter, and each new decision carries back through the pages already made. When you reach the visual pages, [CRAFT.md](CRAFT.md) helps with a mood board, tensions and anti-references.
+3. **Put the book online, if you want to.** In the copy's settings on GitHub, open **Pages**, choose **Deploy from a branch**, then `main` and `/docs`. Each push then updates the book at `https://<owner>.github.io/<repository>/` within a few minutes, so you can see what the agent writes. A Pages site is public even when the repository is private, unless the organisation uses GitHub Enterprise Cloud. If the brand must stay private until launch, open `docs/index.html` from the copy instead, or use a host with access control. `vercel.json` is ready for Vercel.
+4. **Fill in the sketchbook.** Copy **Start a brand with your LLM** from the sketchbook's front page. The agent then follows [Starting or resuming a brand conversation](AGENTS.md#starting-or-resuming-a-brand-conversation): it starts from purpose and audience, or from whatever you bring, and asks one question at a time. Inheriting a brand? Bring its guide, site or files, and the agent records what's already decided before anything changes. Start in any chapter, and each new decision carries back through the pages already made. When you reach the visual pages, [CRAFT.md](CRAFT.md) helps with a mood board, tensions and anti-references.
 
    Fill pages in the browser and use **Download book**. An agent can also write `docs/content.js` directly while you talk, and you review it in the browser.
-4. **Turn decisions into the kit.** Run `npm run build`. It builds `docs/kit/` from the book: every decision lands in a token, the book or an asset. `docs/kit/report.md` shows what's decided, what's still the sketch, and anything without a home ([KIT.md](KIT.md)). The sketchbook and your pages then wear the brand.
-5. **Check and record** as the work gets close to final. Run `npm run check` and `npm run review`. Write the project's own start page from [AGENTS.md](AGENTS.md).
+5. **Turn decisions into the kit.** Run `npm run build`. It builds `docs/kit/` from the book: every decision lands in a token, the book or an asset. `docs/kit/report.md` shows what's decided, what's still the sketch, and anything without a home ([KIT.md](KIT.md)). The sketchbook and your pages then wear the brand.
+6. **Check and record** as the work gets close to final. Run `npm run check` and `npm run review`. Write the project's own start page from [AGENTS.md](AGENTS.md).
 
 | Yours: replace and keep | From the starter: keep, and update from newer releases |
 | --- | --- |
 | `docs/content.js` and its attachments | The sheets (`*.md`) and `evals/` |
-| `tokens/` and the generated CSS | `tools/`, `build.mjs`, `theme-css.mjs`, `contrast.mjs` |
+| `docs/kit/`, which `npm run build` makes from your book | `tools/`, `catalogue/`, `tokens/`, `build.mjs`, `theme-css.mjs`, `contrast.mjs` |
 | Your brand notes: mood board, tensions, voice, taste log, past briefs | The sketchbook app in `docs/` |
 | Your pages, assets and their provenance records | The rules in AGENTS.md, which your start page builds on |
 
@@ -46,7 +47,8 @@ To take a later release, compare it with the one you started from and copy over 
 ```text
 Copy https://github.com/WE3io/token-kit-starter into this project and read AGENTS.md first.
 Note in our README which release or commit you copied. Remove handoffs/, TODO.md and
-MAINTAINING.md. Then start the brand conversation as AGENTS.md describes, from wherever I am,
+MAINTAINING.md. Ask me whether the book can be public. If it can, turn on GitHub Pages for
+main and /docs. Then start the brand conversation as AGENTS.md describes, from wherever I am,
 and write my answers into docs/content.js; don't invent them. When we reach the visual pages,
 use CRAFT.md with me. Turn decisions into tokens as they settle, following COLOUR.md,
 FONTS.md and TYPOGRAPHY.md, and run npm run check and npm run review at milestones.

@@ -13,4 +13,4 @@ This page is for people and agents changing the starter itself, `WE3io/token-kit
 
 ## Publishing the upstream starter
 
-During active development of `WE3io/token-kit-starter`, publish each verified, requested change to GitHub and the existing WE3 Vercel sketchbook at `token-kit-starter.vercel.app` as part of the same task. Check the live result. Keep private reference files and working notes outside the release. Projects cloning the starter set their own publishing destination and workflow.
+During active development of `WE3io/token-kit-starter`, publish each verified, requested change by pushing to `main`. GitHub Pages serves `docs/` at [we3io.github.io/token-kit-starter](https://we3io.github.io/token-kit-starter/) and updates within a few minutes of a push. Check the live result. `docs/.nojekyll` tells Pages to serve the files as they are. Keep private reference files and working notes outside the release. Projects cloning the starter set their own publishing destination and workflow.
