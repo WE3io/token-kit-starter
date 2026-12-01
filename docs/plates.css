@@ -510,8 +510,7 @@ span.icon-sample { background:currentColor; mask-repeat:no-repeat; mask-position
 .spread-marks img { width:100%; height:5rem; object-fit:contain; }
 .spread-marks figcaption { font:600 .78rem var(--mono); }
 .spread-feature>.graphic-ticket { width:100%; min-height:3.5rem; }
-.topic-sources a,.start-conversation { display:inline-block; padding-block:.25rem; }
-.start-conversation { margin-top:.8rem; font-weight:700; }
+.topic-sources a { display:inline-block; padding-block:.25rem; }
 .reader-cover { padding-block:clamp(1.4rem,5vw,4rem); border-block-end:var(--line); }
 .reader-cover img { display:block; max-width:min(13rem,80%); max-height:5rem; margin-block-end:1.25rem; }
 body:has(#reader:not([hidden])) { background:var(--sheet); min-height:100vh; }
@@ -525,7 +524,8 @@ body:has(#reader:not([hidden])) { background:var(--sheet); min-height:100vh; }
 .bar .repo-link:hover { text-decoration:underline; }
 .kickoff { margin-top:.9rem; max-width:37rem; }
 .kickoff-label { display:block; margin:.75rem 0 .25rem; font-weight:650; }
-.kickoff-hint { margin:.35rem 0 .75rem; font-size:.9rem; }
+.kickoff :is(input,select) { width:100%; min-width:0; padding:.45rem; border:var(--line); background:var(--sheet); color:var(--ink); font:inherit; }
+.kickoff .colour-controls { margin-block:.85rem; }
 @media(max-width:36rem) {
   .mast .bar { display:grid; justify-content:start; gap:.35rem; padding-block:.6rem; }
   .mast nav { justify-content:start; }

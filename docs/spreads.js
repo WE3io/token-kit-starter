@@ -154,7 +154,8 @@ function topicGuidance(topic,page) {
   prompt.append(el('summary','Discuss '+topic.name.toLowerCase()+' with your LLM'));
   const mission = pageFor({id:'mission'})?.title, audience = pageFor({id:'audiences'})?.title;
   const content = [
-    'Help me decide '+topic.name.toLowerCase()+' for '+(brand.name === 'My brand' ? 'my project' : brand.name)+'.',
+    projectRepositoryLine(),
+    'Help me decide '+topic.name.toLowerCase()+' for '+(brand.name === 'My brand' ? 'my project' : brand.name)+'. Start with this section. Look at any relevant existing brand work and ask what I want to keep or change.',
     mission && 'Our stated mission: '+mission, audience && 'Our stated audience: '+audience,
     has(page) && 'I have already started this page. Ask which parts I have chosen and which are experiments.',
     languages().length > 1 && 'We publish in '+languages().map(languageName).join(', ')+'. The first is the main language.',
@@ -194,6 +195,10 @@ function topicGuidance(topic,page) {
 function bindPromptCopy(button,box,receipt) {
   button.onclick = async () => {
     try {await navigator.clipboard.writeText(box.value); receipt.textContent = 'Copied.';}
-    catch {box.focus(); box.select(); receipt.textContent = 'Prompt selected. Use your device’s copy command.';}
+    catch {
+      const drawer = box.closest('details');
+      if (drawer) drawer.open = true;
+      box.focus(); box.select(); receipt.textContent = 'Prompt selected. Use your device’s copy command.';
+    }
   };
 }

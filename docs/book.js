@@ -304,7 +304,7 @@ function renderReader() {
     reader.append(section);
   }
   if (reader.children.length === 1) {
-    const start = el('a','Start with your purpose'); start.href = '#direction/purpose';
+    const start = el('a','Choose where to start'); start.href = '#top';
     reader.append(el('p','Your first saved decision will appear here.'),start);
   }
 }
@@ -356,13 +356,42 @@ function handToLLM(topicId, receipt, summary, values, files = []) {
   else fallback();
   return note;
 }
-// A pasted repository link goes into the kickoff, so the agent knows which copy to work in.
-const kickoffText = $('kickoff-prompt').value;
-$('kickoff-repo').oninput = () => {
+// Keep the project link in the page so it follows the owner into a topic conversation.
+function projectRepositoryLine() {
   const repo = $('kickoff-repo').value.trim();
-  $('kickoff-prompt').value = repo ? kickoffText.replace(/^My project’s repository \(optional\):.*$/m, 'My project’s repository: ' + repo) : kickoffText;
+  return repo ? 'My project’s repository: ' + repo : '';
+}
+
+const kickoffTopic = $('kickoff-topic');
+for (const chapter of chapters) {
+  const group = el('optgroup'); group.label = chapter.name;
+  for (const topic of chapter.topics) group.append(new Option(topic.name, chapter.id + '/' + topic.id));
+  kickoffTopic.append(group);
+}
+
+function updateKickoff() {
+  const repo = projectRepositoryLine();
+  const route = kickoffTopic.value;
+  const topic = kickoffTopic.selectedOptions[0].text;
+  const link = $('open-kickoff-topic');
+  link.hidden = !route;
+  if (route) { link.href = '#' + route; link.textContent = 'Open ' + topic; }
+  else link.removeAttribute('href');
+  $('kickoff-prompt').value = [
+    repo || 'Help me start or continue my brand project.',
+    route && 'I want to start with ' + topic + '. Start our conversation there.',
+    repo ? 'Work in that repository. Look for an existing brand book, assets or pages relevant to our starting point. Briefly tell me what you find. If you cannot open the repo, ask me for the relevant files.' :
+      'Ask whether I have a repository or materials to share. If I need a new repository and you can use GitHub, offer to create one from the starter.',
+    route ? 'Ask what I want to make or change in this section and which existing choices to keep.' :
+      'If the project is empty, ask what I want to make first. If it already has brand work, ask what to keep, extend or revisit. Help me choose a section or offer a broader audit if that would help.',
+    'Use https://github.com/WE3io/token-kit-starter for the guides and https://we3io.github.io/token-kit-starter/ for the sketchbook. Ask one question at a time.',
+    'When we agree on a decision, record it in my project’s docs/content.js and run npm run build once the starter is in place. Ask before making the site public. If you cannot edit my files, keep the book in our conversation and give me a complete docs/content.js when we pause.'
+  ].filter(Boolean).join('\n\n');
   $('kickoff-status').textContent = '';
-};
+}
+$('kickoff-repo').oninput = updateKickoff;
+kickoffTopic.onchange = updateKickoff;
+updateKickoff();
 bindPromptCopy($('copy-kickoff'),$('kickoff-prompt'),$('kickoff-status'));
 chosenLanguage = rememberedLanguage();
 selectBrand(brands); render();

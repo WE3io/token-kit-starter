@@ -39,24 +39,18 @@
   <main id="top" class="wrap">
     <div class="hero">
       <div><h1>Brand<br><em>sketchbook.</em></h1>
-        <p>Start with one conversation about who you serve. Each decision fills a page of your brand book and gives the next person something to build with.</p>
-        <details class="book-drawer conversation kickoff">
-          <summary>Start a brand with your LLM</summary>
-          <label for="kickoff-repo" class="kickoff-label">Your project’s repository (optional)</label>
-          <input id="kickoff-repo" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/you/your-project" aria-describedby="kickoff-repo-hint">
-          <p id="kickoff-repo-hint" class="kickoff-hint">Paste its link and it goes into the prompt. Leave it blank if you don’t have one yet: the agent can make one from this starter.</p>
-          <textarea id="kickoff-prompt" aria-label="New project conversation starter" readonly rows="9">Help me build a brand book and token kit for my project. Use https://github.com/WE3io/token-kit-starter for the guides.
-
-My project’s repository (optional):
-
-If I give a repository, work in it. Read what’s already there, record each choice in its docs/content.js, run npm run build, and show me the pages on its own site. Ask me before making that site public. If I leave it blank and you can use GitHub, offer once to make a repository from the starter. Otherwise, use https://we3io.github.io/token-kit-starter/ to show me the pages, keep my book in our conversation, and give me a complete docs/content.js when we pause.
-
-Start by asking who I’m building for and what I already have. Ask one question at a time. Begin with purpose if we’re starting from scratch. If I already have a brand, first record what’s decided and what’s open to change. If I bring a logo, a draft page or a decision I need to make today, jump there and return to earlier questions when they matter.
-
-When I choose something, tell me where it belongs, why it fits and what it changes on a real page. When we pause, tell me what we decided, what’s open and where to resume.</textarea>
-          <div class="colour-controls"><button id="copy-kickoff" type="button">Copy kickoff prompt</button><span id="kickoff-status" role="status"></span></div>
-        </details>
-        <a class="start-conversation" href="#direction/purpose">Start with your purpose →</a>
+        <p>Bring your project’s repository and choose where to begin. Your LLM can work with an empty repo, a few brand assets, or a finished brand book.</p>
+        <section class="kickoff" aria-label="Start or continue a project with your LLM">
+          <label for="kickoff-repo" class="kickoff-label">Project repository (optional)</label>
+          <input id="kickoff-repo" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/you/your-project">
+          <label for="kickoff-topic" class="kickoff-label">Where would you like to start?</label>
+          <select id="kickoff-topic"><option value="">Decide with my LLM</option></select>
+          <div class="colour-controls"><button id="copy-kickoff" type="button">Copy kickoff prompt</button><a id="open-kickoff-topic" hidden></a><span id="kickoff-status" role="status"></span></div>
+          <details class="book-drawer conversation">
+            <summary>Read the prompt</summary>
+            <textarea id="kickoff-prompt" aria-label="Project kickoff prompt" readonly rows="7"></textarea>
+          </details>
+        </section>
       </div>
       <div class="illustration" aria-hidden="true"><div class="print-disc"></div><div class="notebook"><i></i><i></i><i></i></div><div class="pencil"></div></div>
     </div>
