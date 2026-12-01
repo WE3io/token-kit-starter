@@ -1,6 +1,6 @@
 # Kit report: My brand
 
-Generated from `docs/content.js` into `docs/kit/`, with `kit.css` (434 custom properties). Scenarios: core, modes, languages.
+Generated from `docs/content.js` into `docs/kit/`, with `kit.css` (435 custom properties). Scenarios: core, modes, languages.
 
 **Pieces:** 0 decided, 45 still the catalogue's example, 20 that live in the book.
 

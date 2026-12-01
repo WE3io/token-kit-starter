@@ -14,9 +14,10 @@
 .plate h4,.exercise h4,.your-entry h4 { font:800 1.12rem/1.15 var(--sketch-display); margin:.6rem 0 .2rem; letter-spacing:-.025em; }
 .plate p,.plate small,.exercise p { margin:0; }
 .plate p { font-size:.94rem; }
-.palette-strip { display:grid; grid-template-columns:1.2fr 1fr .85fr; gap:.75rem; }
+.palette-strip { display:grid; grid-template-columns:1.2fr 1fr 1fr .85fr; gap:.75rem; }
 .ink-sample { display:flex; align-items:flex-end; aspect-ratio:1.4; min-height:4.5rem; background:var(--ink-fill); border:1px solid var(--ink); padding:.4rem; }
 .ink-primary { --ink-fill:var(--sketch-study-primary); }
+.ink-neutral { --ink-fill:var(--palette-neutral-500); }
 .ink-secondary { --ink-fill:var(--sketch-study-secondary); }
 .ink-tertiary { --ink-fill:var(--sketch-study-tertiary); }
 .chip-label { background:var(--sheet); color:var(--ink); border:1px solid; font:700 .72rem var(--mono); padding:.2rem .3rem; }
@@ -530,3 +531,22 @@ body:has(#reader:not([hidden])) { background:var(--sheet); min-height:100vh; }
   .mast .bar { display:grid; justify-content:start; gap:.35rem; padding-block:.6rem; }
   .mast nav { justify-content:start; }
 }
+/* The colour set (colour-study.js): the brand colours decided together, with their checks. */
+.colour-set { margin-top:1.25rem; padding:1rem; border:var(--line); background:var(--sheet); }
+.colour-set h5, .colour-set h6 { margin:0 0 .4rem; font:bold .9rem var(--mono); }
+.colour-set-hint { margin:0 0 .75rem; }
+.colour-set-slots { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.75rem; margin:0 0 1rem; padding:0; list-style:none; }
+.colour-set-slots li { display:grid; grid-template-columns:2.6rem 1fr; gap:.25rem .6rem; align-items:start; }
+.colour-set-slots i { width:2.6rem; height:2.6rem; border:1px solid var(--ink); }
+.colour-set-slots i.empty { background:repeating-linear-gradient(45deg,transparent 0 4px,var(--sketch-palette-grid) 4px 5px); }
+.colour-set-slots div { display:grid; gap:.1rem; font-size:.85rem; }
+.colour-set-slots small { font-family:var(--mono); }
+.colour-set-slots button { grid-column:2; justify-self:start; padding:.2rem .5rem; border:var(--line); background:var(--sheet); color:var(--ink); font:.75rem var(--mono); cursor:pointer; }
+.colour-set-contrast { width:100%; margin:0 0 1rem; border-collapse:collapse; font-size:.85rem; }
+.colour-set-contrast caption { text-align:start; font:bold .8rem var(--mono); padding-bottom:.3rem; }
+.colour-set-contrast :is(th,td) { padding:.3rem .4rem; border-bottom:1px solid var(--sketch-palette-grid); text-align:start; }
+.colour-set-vision { margin:0 0 1rem; }
+.colour-set-vision > div { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.25rem 0; }
+.colour-set-vision small { width:7.5rem; font:.75rem var(--mono); }
+.colour-set-vision i { width:2rem; height:1.4rem; border:1px solid var(--ink); }
+.colour-set-balance { display:flex; height:2rem; margin:0 0 1rem; border:1px solid var(--ink); }

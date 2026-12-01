@@ -1,8 +1,11 @@
 // Worked examples belong to the textbook. Only deliberate edits enter a brand's export.
+// A brand decides its colour set up front, in this order (COLOUR.md): three brand colours and a
+// neutral tinted toward the primary. The kit is still built in stages. "tertiary" is the accent's key.
 const paletteRoles = [
-  ['primary','Primary','The colour people come to recognise. Try it on a large, recurring surface, such as a masthead.'],
-  ['secondary','Secondary','A supporting colour that widens the range. Add it when a real surface needs one, such as a quieter section or an illustration.'],
-  ['tertiary','Tertiary','An optional accent for a small moment of emphasis. Try a date marker or a single illustration detail.']
+  ['primary','Primary','The colour people recognise the brand by, usually from the logo. It leads: brand moments and key surfaces.'],
+  ['neutral','Neutral','Greys for text, surfaces and borders, tinted toward the primary so they belong to it. They fill most of every screen.'],
+  ['secondary','Secondary','Supports the primary and widens the range: quieter sections, illustration and marketing.'],
+  ['tertiary','Accent','A contrasting colour for highlights. It can be the action colour, so keep it rare.']
 ];
 const pageColourRoles = [
   ['lightPage','Light page','The background on which you want to test light-theme lettering and icons.'],

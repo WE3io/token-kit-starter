@@ -624,7 +624,21 @@
           "hex": "#161615"
         }
       },
-      "$description": "Warm greys. Pages, text and borders come from here."
+      "$description": "Warm greys. Pages, text and borders come from here.",
+      "$root": {
+        "$value": "{palette.neutral.500}",
+        "$description": "The brand's neutral: a grey tinted toward the primary. When the book sets it, the ramp is rebuilt around it.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "colour.roles.neutral",
+                "as": "rampRoot"
+              }
+            ]
+          }
+        }
+      }
     },
     "status": {
       "$description": "Hues reserved for state. Never reuse them for decoration or chart series.",

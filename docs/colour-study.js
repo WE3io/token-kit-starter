@@ -69,6 +69,27 @@ const colourStudy = (() => {
     return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
   }
   const ratioLabel = ratio => (Math.floor(ratio*100)/100).toFixed(2) + ':1';
+  // Colour-vision simulation: Machado, Oliveira and Fernandes (2009), full severity, in linear sRGB.
+  const VISION = {
+    protanopia: [[.152286,1.052583,-.204868],[.114503,.786281,.099216],[-.003882,-.048116,1.051998]],
+    deuteranopia: [[.367322,.860646,-.227968],[.280085,.672501,.047413],[-.01182,.04294,.968881]],
+    tritanopia: [[1.255528,-.076749,-.178779],[-.078411,.930809,.147602],[.004733,.691367,.3039]]
+  };
+  function simulate(colour,matrix) {
+    const rgb = linearRGB(colour);
+    return '#' + matrix.map(row => row.reduce((sum,k,i) => sum + k*rgb[i],0)).map(c => {
+      c = Math.min(1,Math.max(0,c));
+      const channel = c <= .0031308 ? 12.92*c : 1.055*c**(1/2.4)-.055;
+      return Math.round(255*channel).toString(16).padStart(2,'0');
+    }).join('');
+  }
+  // Distance in OKLab, times 100. Below about 8, two colours are hard to tell apart.
+  function distance(x,y) {
+    const p = toLch(x), q = toLch(y);
+    return 100*Math.hypot(p.light-q.light,p.chroma*Math.cos(p.hue)-q.chroma*Math.cos(q.hue),p.chroma*Math.sin(p.hue)-q.chroma*Math.sin(q.hue));
+  }
+  // The brand's set while it's being decided, per book. It lives only in this page: the LLM records it.
+  const drafts = new Map();
   const readableInk = colour => contrast('#ffffff',colour) >= contrast('#000000',colour) ? '#ffffff' : '#000000';
 
   function specimen(name,ground,colour) {
@@ -128,21 +149,89 @@ const colourStudy = (() => {
     for (const [key,name] of [...paletteRoles,...pageColourRoles]) role.add(new Option(name,key));
     const nextRole = paletteRoles.find(([key]) => !page.roles?.[key]);
     role.value = nextRole?.[0] || draft.role || 'primary';
-    const keep = el('button','Copy for your LLM');
-    keep.id = 'keep-study-colour';
+    const keep = el('button','Put in your set');
+    keep.id = 'keep-study-colour'; keep.type = 'button';
     const status = el('p',draft.notice,'colour-notice');
     status.setAttribute('role','status');
+    const key = (typeof brand !== 'undefined' && brand?.id) || 'main';
+    if (!drafts.has(key)) drafts.set(key,Object.fromEntries([...paletteRoles,...pageColourRoles].map(([k]) => [k,hex(page.roles?.[k])]).filter(([,v]) => v)));
+    const set = drafts.get(key);
     keep.onclick = () => {
-      const name = role.selectedOptions[0].text;
-      const choice = (lab.querySelector('[aria-pressed=true]')?.getAttribute('aria-label') || '').replace(selected,'').trim();
-      const from = choice.endsWith('· base') ? ' This is the base swatch.' : choice ? ' I found it as ' + (/^\d+$/.test(choice) ? 'step ' + choice + ' of the ramp' : 'the ' + choice.toLowerCase()) + ' from ' + pick.value + '.' : '';
-      handToLLM('colour',status,'I\'d use ' + selected + ' as the ' + name.toLowerCase() + ' colour.' + from,
-        {roles:{[role.value]:selected}});
+      set[role.value] = selected;
+      status.textContent = role.selectedOptions[0].text + ' is ' + selected + ' in your set.';
+      drawSet();
     };
     const actions = el('div','','colour-controls');
     const assign = el('label','Use as ');
     assign.append(role); actions.append(assign,keep);
-    lab.append(form,status,strip,el('h5','Colour-wheel partners'),wheel,current,proofs,actions);
+    const setPanel = el('section','','colour-set');
+    lab.append(form,status,strip,el('h5','Colour-wheel partners'),wheel,current,proofs,actions,setPanel);
+    // The whole set at once, with the three checks from COLOUR.md: contrast, colour vision and balance.
+    function drawSet() {
+      setPanel.replaceChildren(el('h5','Your set'),el('p','Decide the brand colours together, in this order. Nothing here is saved until your LLM records it.','colour-set-hint'));
+      const slots = el('ol','','colour-set-slots');
+      for (const [k,name,job] of paletteRoles) {
+        const slot = el('li'); const chip = el('i'); if (set[k]) chip.style.backgroundColor = set[k]; else chip.className = 'empty';
+        const text = el('div'); text.append(el('strong',name),el('small',set[k] || 'Not chosen yet'),el('span',job));
+        slot.append(chip,text);
+        if (set[k]) { const clear = el('button','Clear'); clear.type = 'button'; clear.setAttribute('aria-label','Clear ' + name.toLowerCase()); clear.onclick = () => { delete set[k]; drawSet(); }; slot.append(clear); }
+        slots.append(slot);
+      }
+      setPanel.append(slots);
+      const tools = el('div','','colour-controls');
+      if (set.primary) {
+        const tint = el('button','Tint a neutral from the primary'); tint.type = 'button';
+        tint.onclick = () => { set.neutral = inGamut(.66,.015,toLch(set.primary).hue); setBase(set.neutral); status.textContent = 'Neutral is ' + set.neutral + ', a grey with the primary\'s hue.'; drawSet(); };
+        tools.append(tint);
+      }
+      const brandKeys = paletteRoles.map(([k]) => k).filter(k => set[k]);
+      const filled = brandKeys.map(k => [k,paletteRoles.find(r => r[0] === k)[1],set[k]]);
+      if (filled.length) {
+        // 1. Contrast on both pages: 4.5:1 for text, 3:1 for icons and large marks.
+        const table = el('table','','colour-set-contrast');
+        const head = el('tr'); for (const h of ['Colour','On the light page','On the dark page']) head.append(el('th',h));
+        table.append(el('caption','Contrast: 4.5:1 for text, 3:1 for icons and large marks'),head);
+        const failures = [];
+        for (const [,name,colour] of filled) {
+          const row = el('tr'); row.append(el('th',name));
+          for (const [pageName,ground] of [['light',set.lightPage || lightPage],['dark',set.darkPage || darkPage]]) {
+            const ratio = contrast(colour,ground);
+            row.append(el('td',ratioLabel(ratio) + (ratio >= 4.5 ? ' · text' : ratio >= 3 ? ' · icons only' : ' · decoration only')));
+            if (ratio < 3) failures.push(name + ' on the ' + pageName + ' page (' + ratioLabel(ratio) + ')');
+          }
+          table.append(row);
+        }
+        setPanel.append(table);
+        // 2. Colour vision: pairs that become hard to tell apart.
+        const vision = el('div','','colour-set-vision');
+        vision.append(el('h6','As people with colour-vision deficiencies may see it'));
+        const alike = [];
+        for (const [kind,matrix] of Object.entries(VISION)) {
+          const row = el('div'); row.append(el('small',kind[0].toUpperCase() + kind.slice(1)));
+          const seen = filled.map(([,name,colour]) => [name,simulate(colour,matrix)]);
+          for (const [name,colour] of seen) { const chip = el('i'); chip.style.backgroundColor = colour; chip.title = name; row.append(chip); }
+          for (let i = 0; i < seen.length; i++) for (let j = i + 1; j < seen.length; j++) if (distance(seen[i][1],seen[j][1]) < 8) alike.push(seen[i][0] + ' and ' + seen[j][0].toLowerCase() + ' (' + kind + ')');
+          vision.append(row);
+        }
+        vision.append(el('p',alike.length ? 'Hard to tell apart: ' + alike.join('; ') + '. Don\'t let colour alone carry their difference.' : 'Every pair stays distinct.'));
+        setPanel.append(vision);
+        // 3. Balance: about 60% neutral, 30% primary, 10% accent, as a starting point.
+        if (set.primary) {
+          const balance = el('div','','colour-set-balance'); balance.setAttribute('aria-hidden','true');
+          const neutralSurface = set.neutral ? inGamut(.95,toLch(set.neutral).chroma*.4,toLch(set.neutral).hue) : (set.lightPage || lightPage);
+          for (const [share,colour] of [[60,neutralSurface],[30,set.primary],[10,set.tertiary || set.secondary || set.primary]]) { const part = el('span'); part.style.flexGrow = share; part.style.backgroundColor = colour; balance.append(part); }
+          setPanel.append(el('h6','Balance: about 60% neutral, 30% primary, 10% accent'),balance);
+        }
+        const copy = el('button','Copy the set for your LLM'); copy.type = 'button'; copy.id = 'copy-colour-set';
+        copy.onclick = () => handToLLM('colour',receipt,'My colour set so far: ' + filled.map(([,name,colour]) => name.toLowerCase() + ' ' + colour).join(', ') + '.' +
+          (filled.length < paletteRoles.length ? ' Still open: ' + paletteRoles.filter(([k]) => !set[k]).map(([,name]) => name.toLowerCase()).join(', ') + '.' : '') +
+          (failures.length ? ' Below 3:1: ' + failures.join('; ') + '.' : '') + (alike.length ? ' Hard to tell apart: ' + alike.join('; ') + '.' : ''),
+          {roles:Object.fromEntries(Object.entries(set).filter(([,v]) => v))});
+        tools.append(copy);
+      }
+      const receipt = el('p','','colour-set-receipt'); receipt.setAttribute('role','status');
+      setPanel.append(tools,receipt);
+    }
     function swatchButton(name,colour) {
       const button = el('button',name);
       button.style.setProperty('--swatch',colour);
@@ -165,8 +254,8 @@ const colourStudy = (() => {
         const button = swatchButton(String(entry.step),entry.colour);
         if (entry.anchor) {
           pinned = button;
-          button.append(el('small','Base'));
-          button.setAttribute('aria-label',entry.step + ' · base ' + base);
+          button.append(' ',el('small','Base'));
+          button.setAttribute('aria-label',entry.step + ' Base · ' + base);
         }
         strip.append(button);
       }
@@ -181,6 +270,7 @@ const colourStudy = (() => {
     pick.oninput = () => setBase(pick.value);
     pick.onchange = () => { if (input.value !== pick.value) setBase(pick.value); };
     setBase(startingColour);
+    drawSet();
     if (draft.choice) {
       const choice = Array.from(lab.querySelectorAll('button[data-colour]')).find(button => button.getAttribute('aria-label') === draft.choice);
       if (choice) preview(choice.dataset.colour,choice);

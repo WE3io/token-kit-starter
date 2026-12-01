@@ -49,6 +49,7 @@
   --palette-neutral-800: #3d3d3a;
   --palette-neutral-900: #222221;
   --palette-neutral-950: #161615;
+  --palette-neutral: var(--palette-neutral-500);
   --palette-status-error-50: #ffffff;
   --palette-status-error-100: #fef1f0;
   --palette-status-error-200: #fee2de;

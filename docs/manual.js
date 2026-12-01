@@ -203,8 +203,8 @@ const chapters = [
       {
         "id": "colour",
         "name": "Colour palette",
-        "purpose": "A palette works as a system: neutrals fill most of every screen, one brand colour leads, and secondary and tertiary colours join when a surface needs them. Try them on the ticket below to see which colour leads, which supports it and where a small accent helps.",
-        "start": "Start small: mix a scale from one brand colour, and choose your light and dark pages from a neutral one. Click through the steps and record which can serve as text, as icons or only as decoration on each page, and whether a white or black label reads on it as a button. Add a secondary or tertiary from the colour-wheel partners only when a real surface needs one, and tell your LLM each colour’s job.",
+        "purpose": "A brand decides its colours as a set: a primary that leads, a neutral tinted toward it that fills most of every screen, a secondary that widens the range, and an accent for highlights. Judged together, each one earns its place. Status and chart colours stay separate.",
+        "start": "Build the set in four steps, and check each one before the next. 1. Primary: the colour people recognise you by. Mix its scale and check it at 4.5:1 for text and 3:1 for icons on both pages. 2. Neutral: tint a grey toward the primary, and choose the light and dark pages from it. 3. Secondary: pick from the colour-wheel partners for quieter sections and illustration, and check it stays distinct from the primary for people with colour-vision deficiencies. 4. Accent: a contrasting colour for highlights, which can be the action colour. Check the balance: about 60% neutral, 30% primary, 10% accent. Tell your LLM each colour’s job.",
         "label": "Palette notes",
         "detail": "Additional colour roles and hex values, one per line",
         "kind": "palette",

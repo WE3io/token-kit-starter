@@ -8,7 +8,7 @@ A brand palette is a few colours someone chose. A token kit needs those colours 
 | --- | --- | --- |
 | **Primary** | The colour people recognise the brand by, usually from the logo | Brand moments, key surfaces and often the main action |
 | **Secondary** | Supports the primary and widens the range: sections, illustration, marketing | Less than the primary |
-| **Tertiary, or accent** | A contrasting colour for highlights and emphasis | Sparingly |
+| **Accent** (the tertiary) | A contrasting colour for highlights and emphasis. It can be the action colour. | Sparingly |
 | **Neutrals** | Greys for text, surfaces and borders. They can lean slightly toward the primary's hue. | Most of every screen |
 | **Status** | Success, warning, error and information, with the same meaning everywhere | Only where status is shown |
 | **Data visualisation** | Categorical, sequential and diverging scales for charts | Only in charts |
@@ -17,13 +17,22 @@ Keep status and chart colours apart from brand colours. A green brand colour sho
 
 Material Design names three brand roles, primary, secondary and tertiary. Each comes in a stronger and a softer “container” version, and every role has an “on” colour for the content placed on it ([Material roles](https://m3.material.io/styles/color/roles); the [Material web docs](https://github.com/material-components/material-web/blob/main/docs/theming/color.md) list every token).
 
-## Start small
+## Decide the set, build the kit in stages
 
-Grow a palette in stages, as the [field guide](FIELD-GUIDE.md) grows a kit.
+**A brand decides its colours as a set: three brand colours and a neutral.** Decide them together in the book, in this order, and check each before the next:
 
-1. **One brand colour, a neutral ramp and the core roles:** page, text, link, action, on-action and focus.
+1. **Primary:** the colour people recognise the brand by. Check it at 4.5:1 for text and 3:1 for icons, on the light and the dark page.
+2. **Neutral:** a grey ramp tinted toward the primary, for text, surfaces and borders. It fills most of every screen, and the light and dark pages come from it.
+3. **Secondary:** widens the range for quieter sections and illustration. Check that it stays distinct from the primary for people with colour-vision deficiencies.
+4. **Accent:** a contrasting colour for highlights. It can be the action colour, so keep it rare. Check the balance against the 60–30–10 rule of thumb above.
+
+Status and chart colours stay separate, as above. Three brand colours matches Material's primary, secondary and tertiary roles, and gives enough range to be recognisable. A palette grown one colour at a time, only when a surface asks for one, tends to stop at one colour and greys, and the work comes out bland. The sketchbook's colour study holds the whole set at once and runs these checks.
+
+**Then build the kit in stages,** as the [field guide](FIELD-GUIDE.md) grows a kit:
+
+1. **The primary, the neutral ramp and the core roles:** page, text, link, action, on-action and focus.
 2. **Status colours**, plus raised and sunken surfaces, borders and muted text. The other sheets use these names, which become `--color-…` variables in CSS: `color.surface`, `color.surface-raised`, `color.surface-sunken`, `color.border`, `color.text-muted`, `color.error`, `color.warning`, `color.success` and `color.info`. This starter's example has stages 1 and 2. Its JSON writes the longer names in camel case, like `onAction`, so `surfaceRaised` becomes `--color-surface-raised`.
-3. **Secondary and tertiary colours** when a real surface needs them, such as illustration, a marketing section or a chart.
+3. **Secondary and accent roles** where surfaces use them, such as illustration, a marketing section or a highlight.
 4. **Chart palettes, dark-theme tuning and further brands.** With several brands, each brand file gives its value for every role in both themes.
 
 The **action colour** is where a visitor starts: the one colour that says “do this next”. Keep it for actions and links, and don't spend it on decoration. Everywhere else it appears, it competes with the button.
