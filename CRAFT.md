@@ -164,6 +164,23 @@ Once a page has real copy and a palette or type choice the owner likes, open it 
 
 > Open our page with the current brand kit. On a phone, does the accent colour draw your eye to the action we want someone to take? Show me the current version beside one alternative using the same palette. Tell me which you’d keep and why. Once we agree, record the choice and what we tried in the project book, rebuild, and show me where it changed in our sketchbook.
 
+### More tools from the video
+
+The first four repositories above cover critique and art direction. The rest solve more specific problems. The timestamps follow the [original Chase AI video](https://www.youtube.com/watch?v=N-vO8lhdxS4).
+
+| Time | Resource | When it helps |
+| --- | --- | --- |
+| 4:30 | [Site Clone](https://github.com/cth9191/site-clone) | Analyses a live page and checks a reconstruction against screenshots. Use the teardown to understand how a reference handles a detail such as its navigation at phone width. |
+| 5:14 | [React Bits](https://github.com/DavidHDev/react-bits) | A library of interactive React components. If a React project needs a particular interaction, try one component with the brand’s own colours, type and motion settings. |
+| 5:59 | [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) | A collection of design-system write-ups about existing brands. Compare how two describe typography or colour roles, then use the clearest example to help write your own rule. |
+| 6:58 | [Oil Motion](https://github.com/oil-oil/oil-motion) | Connects animation to scrolling, dragging or pointer movement. Try it when the reader controls the pace, such as scrolling through the stages of a process. |
+| 7:15 | [Animate](https://github.com/cth9191/animate) | Creates short, scripted canvas animations that can be rendered to video. Use it for a brand explainer and review a storyboard frame before committing to the full sequence. |
+| 8:16 | [AnyMachine](https://github.com/apekshik/anymachine) | Adds controllable moving parts to a 3D model. Useful when showing how an object folds, opens or moves would explain the product better than a still. |
+| 8:16 | [Blender to Web](https://github.com/cth9191/blender-to-web) | Takes a Blender asset into an interactive browser scene using Three.js. Use it when readers need to turn an object and inspect a detail themselves. |
+| 9:26 | [Blueprint](https://github.com/Nyxera0x/blueprint) | Builds a 3D house in Blender from a sketch, floor plan or visual references. Useful for testing the form of a space in an architectural presentation. |
+
+**Creator links.** The accompanying Claude Code training is at [Master Claude Code](https://chaseai.io/plus). The creator’s main site gathers tutorials and other learning resources at [Chase AI](https://www.chaseai.io).
+
 ## Where to find great work
 
 Look widely and annotate what you keep. These sources are for learning *why* something works, not for copying.
