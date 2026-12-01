@@ -4,7 +4,18 @@
 
 I reviewed the nine commits from `v0.2.0` through `f9226c7`, starting with the 30 November handoff. The bug fixes are in `7bd2b69`. The starter book is still empty.
 
-## Suggestions, most important first
+## Update after the owner review
+
+The starter is ready for an existing-brand pilot. Two changes from the review are on `main`.
+
+- `0e2a875` puts the project repository first. The owner can jump to any of the 40 topics or choose a starting point with the LLM. A topic conversation carries the supplied repository with it. Purpose is available alongside the other topics.
+- `866bb4e` updates the kickoff, topic prompts and study notes. After agreement the LLM applies the choice in the project book, rebuilds, checks the changed topic, and tells the owner where to look. A local topic path works for a private project. The reading edition remains a view of the repository book.
+
+Start the pilot with one live decision in the owner's project. Read its existing guidance, design materials and decisions first. If that project has yet to adopt the starter, agree where the sketchbook will live before adding it. A palette or display-font choice is enough for the first run. Can the owner see the change on their own sketchbook page and decide whether to keep it? Record what needed explanation. The product-note wording and a second, blank-project session can follow the first run.
+
+The remaining suggestions below are from the original review. Items 1 and 2 have since been implemented with the owner's refinements above.
+
+## Original suggestions, most important first
 
 1. **Make the first conversation the obvious first action.** The front page offers “Start a brand with your LLM” in a closed drawer and “Start with your purpose” as a separate link. The latter is easy to follow past the kickoff that tells the LLM which repository to write in. Give the kickoff one prominent action. Keep Purpose as the suggested first topic for a blank project and offer an inherited-brand owner a way in through something they already have.
 2. **Close the loop after the first decision.** The copy receipt gets me back to chat. After the LLM records my choice and builds, have it return a link to the changed spread and show one place the choice matters. For a primary colour, that could be the actual action on the example page. A sentence about what changed would teach the book-to-kit relationship better than another dashboard.
