@@ -334,15 +334,24 @@ function triedList(page) {
   for (const item of tried) list.append(el('li',String(item)));
   box.append(list); return box;
 }
+// All three prompts return the owner to the project copy that received the decision.
+function showSketchbookChange(topicId) {
+  const chapter = chapters.find(c => c.topics.some(t => t.id === topicId));
+  const page = chapter ? 'docs/index.html#' + chapter.id + '/' + topicId : 'docs/index.html with the changed topic’s hash';
+  return 'Once we agree, apply the choice in my project’s docs/content.js and run npm run build. Open the rebuilt sketchbook and check what changed. Link me to the changed topic on my project’s site if it shows this build, or point me to ' + page + ' in my local copy. Tell me what to look for there. If the choice also changes something elsewhere in the sketchbook, point out one place you verified. If you cannot edit, build or preview it, say which steps remain.';
+}
+
 // A study doesn't save anything. It copies what you chose as a note for your LLM, which talks it
 // through with you and records it in docs/content.js, with what you compared and why the others lost.
 function handToLLM(topicId, receipt, summary, values, files = []) {
   const topic = topics.find(t => t.id === topicId) || {name:topicId};
   const note = [
+    projectRepositoryLine(),
     topic.name + ' page. ' + summary,
-    'If it holds up, merge these fields into the ' + topicId + ' page for brand ' + JSON.stringify(brand.id) + ' in docs/content.js: ' + JSON.stringify(values) + '. Ask what I compared. Add the alternatives I actually tried and my reasons to the page\'s tried list.',
+    'Once we agree, merge these fields into the ' + topicId + ' page for brand ' + JSON.stringify(brand.id) + ' in docs/content.js: ' + JSON.stringify(values) + '. Ask what I compared. Add the alternatives I actually tried and my reasons to the page\'s tried list.',
     files.length && 'I tried my own ' + (files.length === 1 ? 'file' : 'files') + ': ' + files.join(', ') + '. Ask me for ' + (files.length === 1 ? 'it' : 'them') + ', put ' + (files.length === 1 ? 'it' : 'them') + ' in docs/assets/' + topicId + '/ with a record beside each, and point the page at the path.',
-    'Question the choice before you record it if the reason isn\'t clear.'
+    'Question the choice before you record it if the reason isn\'t clear.',
+    showSketchbookChange(topicId)
   ].filter(Boolean).join('\n\n');
   const show = text => { if (receipt) receipt.textContent = text; };
   // Without clipboard access, show the note selected so it can be copied by hand.
@@ -385,7 +394,8 @@ function updateKickoff() {
     route ? 'Ask what I want to make or change in this section and which existing choices to keep.' :
       'If the project is empty, ask what I want to make first. If it already has brand work, ask what to keep, extend or revisit. Help me choose a section or offer a broader audit if that would help.',
     'Use https://github.com/WE3io/token-kit-starter for the guides and https://we3io.github.io/token-kit-starter/ for the sketchbook. Ask one question at a time.',
-    'When we agree on a decision, record it in my project’s docs/content.js and run npm run build once the starter is in place. Ask before making the site public. If you cannot edit my files, keep the book in our conversation and give me a complete docs/content.js when we pause.'
+    showSketchbookChange(route.split('/')[1]),
+    'Ask before making the site public. If you cannot edit my files, keep the book in our conversation and give me a complete docs/content.js when we pause.'
   ].filter(Boolean).join('\n\n');
   $('kickoff-status').textContent = '';
 }

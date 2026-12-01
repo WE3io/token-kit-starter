@@ -22,7 +22,7 @@ On a pause, leave a short recap of decisions, open questions and the next useful
 
 ### Let each decision wash through
 
-A decision made in one section can enrich every other. After each one, say which pages and outputs it touches. Values held in tokens carry through on their own. Copy, compositions, images and applications don't, so offer a pass over the ones it affects. For example, a sharper audience can change the website's headline, the social layouts and the photo brief. Run `npm run build` to carry saved decisions into the kit. If one has no home, give it one in the catalogue ([KIT.md](KIT.md#every-decision-has-a-home)).
+A decision made in one section can enrich every other. After an agreed choice, rebuild and open the changed topic in the owner’s sketchbook. Give the owner the topic link on their site if it serves that build, or the local path with its topic hash. Say what they can see there. For a palette or font decision, also point to one swatch, heading or other element elsewhere if you verified it changed. If you lack access for a step, tell the owner what remains to be applied or checked. Values held in tokens carry through on their own. Copy, compositions, images and applications don't, so offer a pass over the ones it affects. For example, a sharper audience can change the website's headline, the social layouts and the photo brief. Run `npm run build` to carry saved decisions into the kit. If one has no home, give it one in the catalogue ([KIT.md](KIT.md#every-decision-has-a-home)).
 
 ### Explore freely
 
