@@ -139,7 +139,7 @@ const chapters = [
         "id": "colour",
         "name": "Colour palette",
         "purpose": "Primary, secondary and tertiary colours give an identity its range. Try them on the ticket below to see which colour leads, which supports it and where a small accent helps.",
-        "start": "Mix a scale from your primary colour. Try a darker step as lettering on the light page, then try a lighter step on the dark page. Save a shade or colour-wheel partner when you know its job.",
+        "start": "Mix a scale from your primary colour. Try a darker step as lettering on the light page, then try a lighter step on the dark page. Copy the shade or colour-wheel partner for your LLM when you know its job.",
         "label": "Palette notes",
         "detail": "Additional colour roles and hex values, one per line",
         "kind": "palette"
@@ -157,7 +157,7 @@ const chapters = [
         "id": "typography",
         "name": "Typography",
         "purpose": "A reader sees the headline first, settles into the paragraph and scans the small print for details. Give each of those jobs a text style you can use again.",
-        "start": "Proof the longest headline and a real paragraph from your project. Save a scale and line length, then use the page notes to record where this hierarchy belongs.",
+        "start": "Proof the longest headline and a real paragraph from your project. Copy the scale and line length for your LLM, and discuss where this hierarchy belongs.",
         "label": "Text role",
         "detail": "Settings and sample text"
       },
@@ -199,7 +199,7 @@ const chapters = [
         "id": "graphics",
         "name": "Graphic elements",
         "purpose": "Which detail would still feel like your brand if you covered the logo? A repeated shape can make two pieces feel related. A line can tell a reader where to look or what has changed. Give each a specific job.",
-        "start": "Try a shape from your own brand in the header or margin. Save a recipe you would use again. In the motif notes, record where others may repeat or crop it and which areas need to stay quiet.",
+        "start": "Try a shape from your own brand in the header or margin. Copy a recipe you would use again. Tell your LLM where others may repeat or crop it and which areas need to stay quiet.",
         "label": "Motif name and purpose",
         "detail": "Source, permitted uses, and rules for repetition and cropping",
         "kind": "image"

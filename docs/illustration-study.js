@@ -75,8 +75,11 @@ function illustrationStudy(page) {
   const save = el('button','Copy for your LLM'); save.id = 'save-illustration-proof';
   const receipt = el('span'); receipt.id = 'illustration-receipt'; receipt.setAttribute('role','status');
   save.onclick = () => {
-    handToLLM('illustration',$('illustration-receipt'),'I chose the ' + source.selectedOptions[0].text.toLowerCase() + ' drawing, ' + (tint.checked ? 'with a brand colour on one detail' : 'in ink only') + '.',
-      {illustrationStudy:{source:source.value,accent:tint.checked}});
+    const own = source.value === 'own';
+    const drawing = source.value === 'spot' ? 'the spool for a confirmation' : 'the sewing tin for an invitation';
+    const choice = own ? 'my own artwork' : drawing + (tint.checked ? ', with a coloured thread' : ', in ink only');
+    handToLLM('illustration',$('illustration-receipt'),'I chose ' + choice + '.',
+      {illustrationStudy:{source:source.value,accent:!own && tint.checked}});
   };
   source.onchange = paint; tint.onchange = paint;
   lab.append(library,controls,title,reading,sheet,save,receipt);

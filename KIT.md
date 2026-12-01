@@ -11,7 +11,7 @@ The catalogue is written in the W3C Design Tokens Community Group format, [2025.
 | Module | What the catalogue uses |
 | --- | --- |
 | [Format](https://www.designtokens.org/TR/2025.10/format/) | All seven types (colour, dimension, font family, font weight, duration, cubic Bézier and number) and all six composites (stroke style, border, transition, shadow, gradient and typography). Groups carry `$type`, `$description` and `$extensions`. `$root` gives each hue the brand's own colour, `$extends` makes a variant from another component, and `$deprecated` retires a token. A property-level `$ref` (JSON Pointer) lets the illustration paper follow the primary hue. Empty groups mark where book-only decisions live. |
-| [Color](https://www.designtokens.org/TR/2025.10/color/) | OKLCH values with a hex fallback, numbered ramps from 100 to 950, and the module's three categories (base, alias and component) as tiers. |
+| [Color](https://www.designtokens.org/TR/2025.10/color/) | OKLCH values with a hex fallback, numbered ramps from 50 to 950, and the module's three categories (base, alias and component) as tiers. |
 | [Resolver](https://www.designtokens.org/TR/2025.10/resolver/) | Sets, plus modifiers for brand, density, motion and theme (with more contrast). `catalogue.resolver.json` puts them in order. |
 
 The format is a framework, not a fence. Where it doesn't yet cover something a brand needs, the kit extends it, and says so:
@@ -152,6 +152,8 @@ The starter's own CSS uses the same engine: `npm run build` writes the example's
 
 `ios`, `android` and `js` are the default. Choose others with `--platforms ios,android,compose,flutter,js,scss`.
 
+With no arguments, the exporter uses the standalone kit in `kit/` if present, or the book built in `docs/kit/`. It writes to `kit/platforms/`. Pass an explicit resolver to select a kit when both exist.
+
 Native platforms get plain values:
 - durations in milliseconds;
 - each easing as four numbers, `x1`, `y1`, `x2` and `y2`;
@@ -163,7 +165,7 @@ Gradients, file paths, keywords and italic have no platform format. The web keep
 ## Names
 
 - **Groups by kind,** in camelCase: `palette`, `font`, `spacing`, `color`, `text`, `button`.
-- **Ramps are numbered** from 100 to 950. `$root` holds the brand's own colour.
+- **Ramps are numbered** from 50 to 950. `$root` holds the brand's own colour.
 - **Roles are named by job,** never by value: `color.action`, not `color.green`.
 - **The sketchbook's words are used where it has them:**
   - durations are `quick`, `measured` and `deliberate`;

@@ -9,15 +9,17 @@
 //   <platform>/<context>/…           Style Dictionary's output for that platform
 // Android's dark theme goes to values-night, so the system picks it up. The web keeps kit.css
 // (npm run kit:css): it carries the themes, attributes and media queries a stylesheet needs.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import StyleDictionary from 'style-dictionary';
 import { NS, SPEC_TYPES, isObj, isToken, alias, get, loadResolver, applyExtends, resolvePointers, resolveAlias, linearRgb } from './kit-lib.mjs';
 
 const args = process.argv.slice(2);
 const opt = name => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
-const resolverPath = args.find((a, i) => !a.startsWith('--') && !['--platforms', '--out'].includes(args[i - 1])) ?? 'kit/kit.resolver.json';
-const outDir = opt('--out') ?? join(dirname(resolverPath), 'platforms');
+const suppliedResolver = args.find((a, i) => !a.startsWith('--') && !['--platforms', '--out'].includes(args[i - 1]));
+const projectResolver = 'kit/kit.resolver.json';
+const resolverPath = suppliedResolver ?? (existsSync(projectResolver) ? projectResolver : 'docs/kit/kit.resolver.json');
+const outDir = opt('--out') ?? join(dirname(suppliedResolver ?? projectResolver), 'platforms');
 const platforms = (opt('--platforms') ?? 'ios,android,js').split(',').filter(Boolean);
 
 const PLATFORMS = {

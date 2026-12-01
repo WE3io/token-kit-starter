@@ -95,12 +95,12 @@ const colourStudy = (() => {
   function create(topic,page,draft = {}) {
     const lab = el('section','','colour-lab');
     const style = getComputedStyle(document.documentElement);
-    const token = name => hex(style.getPropertyValue('--sketch-' + name));
-    const lightPage = hex(page.roles?.lightPage) || token('palette-sheet');
-    const darkPage = hex(page.roles?.darkPage) || token('palette-ink');
+    const token = name => hex(style.getPropertyValue(name));
+    const lightPage = hex(page.roles?.lightPage) || token('--palette-neutral-50');
+    const darkPage = hex(page.roles?.darkPage) || token('--palette-neutral-900');
     const saved = paletteRoles.map(([key,name]) => ({name,hex:page.roles?.[key]})).concat(swatches(page.notes || ''));
     const colours = saved.filter(item => hex(item.hex));
-    const startingColour = hex(draft.base) || hex(colours[0]?.hex) || token('study-secondary');
+    const startingColour = hex(draft.base) || hex(colours[0]?.hex) || token('--sketch-study-secondary');
     let selected = startingColour;
     lab.append(el('h4','Mix a colour scale'),el('p','The scale varies perceptual lightness in OKLCH and keeps your starting hex at the nearest step. Choose a swatch to see where it reads well.'));
     const form = el('form','','colour-controls');
@@ -135,8 +135,8 @@ const colourStudy = (() => {
     keep.onclick = () => {
       const name = role.selectedOptions[0].text;
       const choice = (lab.querySelector('[aria-pressed=true]')?.getAttribute('aria-label') || '').replace(selected,'').trim();
-      const from = choice ? ' I found it as ' + (/^\d+$/.test(choice) ? 'step ' + choice + ' of the ramp' : 'the ' + choice.toLowerCase()) + ' from ' + pick.value + '.' : '';
-      handToLLM('colour',status,'I\'d use ' + selected + ' as the ' + name.toLowerCase() + ' colour.' + from + ' I checked it on the light and dark proofs.',
+      const from = choice.endsWith('· base') ? ' This is the base swatch.' : choice ? ' I found it as ' + (/^\d+$/.test(choice) ? 'step ' + choice + ' of the ramp' : 'the ' + choice.toLowerCase()) + ' from ' + pick.value + '.' : '';
+      handToLLM('colour',status,'I\'d use ' + selected + ' as the ' + name.toLowerCase() + ' colour.' + from,
         {roles:{[role.value]:selected}});
     };
     const actions = el('div','','colour-controls');

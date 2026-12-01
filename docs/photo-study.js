@@ -119,7 +119,7 @@ function photoStudy(topic,page) {
   const primary = ink('primary','ink'), secondary = ink('secondary','wash');
   const upload = el('input'); upload.type = 'file'; upload.id = 'photo-upload'; upload.accept = 'image/jpeg,image/png,image/webp';
   const label = el('label','Choose your photograph'); label.htmlFor = upload.id;
-  const hint = el('small','JPEG, PNG or WebP, up to 20 MB. The book saves a smaller copy.');
+  const hint = el('small','JPEG, PNG or WebP, up to 20 MB. This preview stays here. Give your LLM the original file to keep it.');
   hint.id = 'photo-file-hint'; upload.setAttribute('aria-describedby',hint.id);
   const remove = el('button','Remove photo');
   const fileRow = el('div','','photo-file'); fileRow.append(label,upload,remove,hint);
@@ -196,7 +196,7 @@ function photoStudy(topic,page) {
     upload.disabled = save.disabled = remove.disabled = true;
     try {
       changeImage(await photoPreview(file)); fileName = file.name;
-      status.textContent = 'Photo ready. Check the crops and add the credit before saving.';
+      status.textContent = 'Photo ready. Check the crops and add the credit before copying the note.';
     } catch (error) { status.textContent = error.message; }
     finally { upload.disabled = save.disabled = remove.disabled = false; }
   };
@@ -205,9 +205,9 @@ function photoStudy(topic,page) {
   save.onclick = () => {
     const photoStudy = {treatment:treatment.value,scrim:scrim.checked,x:Number(x.value),y:Number(y.value),headline:headline.value};
     if (source) Object.assign(photoStudy,{alt:alt.value,credit:credit.value,source:origin.value});
-    const tried = source.startsWith('data:');
+    const tried = Boolean(fileName);
     const values = {photoStudy};
-    if (source) values.image = tried ? 'assets/photography/' + fileName : source;
+    if (source || page.image) values.image = tried ? 'assets/photography/' + fileName : source;
     handToLLM('photography',$('photo-receipt'),'I chose the ' + treatment.selectedOptions[0].text.toLowerCase() + ' treatment' + (scrim.checked ? ' with a shade behind the headline' : '') + (source ? ', focused ' + x.value + '% across and ' + y.value + '% down' : '') + '.',
       values,tried ? [fileName] : []);
   };

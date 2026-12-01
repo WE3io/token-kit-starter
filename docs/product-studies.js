@@ -158,8 +158,8 @@ function evidenceProof({field,proof,palette}) {
     if (problem) return;
     const dark = theme.value === 'Dark';
     const tokens = getComputedStyle(document.documentElement);
-    const base = key=>colourStudy.hex(tokens.getPropertyValue('--sketch-palette-'+key));
-    const paper = colourStudy.hex(dark ? palette.darkPage : palette.lightPage) || base(dark?'ink':'sheet');
+    const base = step => colourStudy.hex(tokens.getPropertyValue('--palette-neutral-'+step));
+    const paper = colourStudy.hex(dark ? palette.darkPage : palette.lightPage) || base(dark ? 900 : 50);
     const ink = colourStudy.readableInk(paper);
     const series = colourStudy.hex(seriesFields[theme.value].value) || colourStudy.hex(palette.primary) || ink;
     const ratio = colourStudy.contrast(series,paper);

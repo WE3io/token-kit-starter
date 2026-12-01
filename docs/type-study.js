@@ -74,8 +74,7 @@ function typeStudy(topic,page) {
   }
   for (const control of [scale,measure,headline,copy,spaced]) control.oninput = update;
   keep.onclick = () => {
-    const others = [...scale.options].filter(o => o.value !== scale.value).map(o => o.value);
-    handToLLM('typography',notice,'I chose the ' + scale.value + ' type scale' + (others.length ? ' over the ' + others.join(' and ') + ' one' : '') + ', with a ' + measure.value + '-character line.',
+    handToLLM('typography',notice,'I chose the ' + scale.value + ' type scale with a ' + measure.value + '-character line.',
       {typeStudy:{scale:scale.value,measure:measure.value,headline:headline.value,copy:copy.value}});
   };
   const glyphs = el('details');

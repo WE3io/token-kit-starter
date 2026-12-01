@@ -93,10 +93,11 @@ function drawSpread(topic, page) {
   const shown = inLanguage(page, lang);
   wordsIn = lang;
   let spread;
-  try { spread = brandSpread(topic, shown.page, shown.status === 'none' ? main : lang); }
+  try { spread = brandSpread(topic, shown.page, main); }
   finally { wordsIn = null; }
   if (has(page) && shown.status !== 'full') {
     const note = el('p', '', 'translation-status');
+    note.lang = document.documentElement.lang;
     if (shown.status === 'none') note.append('Not written in ', languageNameIn(lang), ' yet. Showing ', languageNameIn(main), '.');
     else note.append('Partly written in ', languageNameIn(lang), '. The rest shows in ', languageNameIn(main), '.');
     spread.prepend(note);
@@ -132,10 +133,20 @@ function chooseLanguage(tag) {
   const url = new URL(location.href);
   if (tag === languages()[0]) url.searchParams.delete('lang'); else url.searchParams.set('lang', tag);
   history.replaceState(history.state, '', url);
-  render();
+  renderLanguageSwitch();
+  if (!$('reader').hidden) renderReader();
+  if (!$('spread').hidden) {
+    const topic = topics.find(item => item.id === $('topics').dataset.topic);
+    const page = storedPageFor(topic) || {};
+    $('topics').querySelector('.brand-spread').replaceWith(drawSpread(topic, page));
+    const previous = $('topics').querySelector('.conversation');
+    const {prompt} = topicGuidance(topic, page);
+    prompt.open = previous.open;
+    previous.replaceWith(prompt);
+  }
   $('current-language')?.focus();
 }
-function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean) || Object.values(page.translations || {}).some(hasWords) || page.tried?.length)); }
+function has(page) { return !!(page && (page.title || page.notes || page.languages?.length || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean) || Object.values(page.translations || {}).some(hasWords) || page.tried?.length)); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -150,14 +161,14 @@ function swatches(value = '') {
 }
 function safeImage(url) {
   return typeof url === 'string' && (/^data:image\/(png|jpeg|webp|svg\+xml);base64,[a-z0-9+/=]+$/i.test(url) ||
-    /^[\w-]+(?:\/[\w.-]+)+\.(?:png|jpe?g|webp|svg)$/i.test(url));
+    !url.split('/').includes('..') && /^[\w-]+(?:\/[\p{L}\p{N} _.()-]+)+\.(?:png|jpe?g|webp|svg)$/iu.test(url));
 }
 const faces = new Map();
 async function renderFont(sample, data) {
   let font = faces.get(data);
   try {
     if (!font) {
-      font = new FontFace('BookFace' + faces.size, 'url(' + data + ')');
+      font = new FontFace('BookFace' + faces.size, 'url(' + JSON.stringify(data) + ')');
       faces.set(data, font);
       await font.load();
       document.fonts.add(font);
@@ -172,6 +183,9 @@ function selectBrand(list) {
   for (const item of list) $('brand').add(new Option(item.name, item.id));
   $('brand').onchange = () => {
     brand = brands.find(item => item.id === $('brand').value);
+    // kit:book names each additional brand's CSS context from its ID.
+    if (brand === brands[0]) delete document.documentElement.dataset.brand;
+    else document.documentElement.dataset.brand = brand.id.toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'icon';
     chosenLanguage = rememberedLanguage();
     render();
   };
@@ -272,7 +286,7 @@ function renderReader() {
   const aboutTitle = lang ? inLanguage(about, lang).page?.title : about?.title;
   const name = brand.name === 'My brand' ? aboutTitle || 'Brand book' : brand.name;
   const title = el('h1',name); title.tabIndex = -1;
-  const titleLang = lang && hasWords(about?.translations?.[lang]) ? lang : languages()[0];
+  const titleLang = lang && about?.translations?.[lang]?.title ? lang : languages()[0];
   if (brand.name === 'My brand' && aboutTitle && titleLang) title.lang = titleLang;
   const cover = el('header','','reader-cover');
   const mark = pageFor({id:'logos'});
@@ -326,7 +340,7 @@ function handToLLM(topicId, receipt, summary, values, files = []) {
   const topic = topics.find(t => t.id === topicId) || {name:topicId};
   const note = [
     topic.name + ' page. ' + summary,
-    'If it holds up, record it in docs/content.js on the ' + topicId + ' page: ' + JSON.stringify(values) + '. Add what I compared and why the others lost to the page\'s tried list.',
+    'If it holds up, merge these fields into the ' + topicId + ' page for brand ' + JSON.stringify(brand.id) + ' in docs/content.js: ' + JSON.stringify(values) + '. Ask what I compared. Add the alternatives I actually tried and my reasons to the page\'s tried list.',
     files.length && 'I tried my own ' + (files.length === 1 ? 'file' : 'files') + ': ' + files.join(', ') + '. Ask me for ' + (files.length === 1 ? 'it' : 'them') + ', put ' + (files.length === 1 ? 'it' : 'them') + ' in docs/assets/' + topicId + '/ with a record beside each, and point the page at the path.',
     'Question the choice before you record it if the reason isn\'t clear.'
   ].filter(Boolean).join('\n\n');

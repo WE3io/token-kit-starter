@@ -342,6 +342,46 @@
             {
               "field": "accessibility.productStudy.date",
               "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.automatic",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.automaticNotes",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.emulated",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.emulatedNotes",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.keyboard",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.keyboardNotes",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.reader",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.readerNotes",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.people",
+              "as": "book"
+            },
+            {
+              "field": "accessibility.productStudy.peopleNotes",
+              "as": "book"
             }
           ]
         }

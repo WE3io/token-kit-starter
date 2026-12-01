@@ -16,9 +16,18 @@ function brandSpread(topic,page,wordsLang) {
   if (filled) applyBookFace(title,'display',fonts);
   feature.append(title); spread.append(label,feature);
 
-  function image(src,alt,cls) {
+  function word(node, field, source = topic) {
+    const translation = wordsIn && storedPageFor(source)?.translations?.[wordsIn];
+    if (field && field.split('.').reduce((value, key) => value?.[key], translation)) node.lang = wordsIn;
+    return node;
+  }
+  if (page.title) word(title,'title');
+  else if (filled && page.websiteComposition && pageFor({id:'mission'})?.title) word(title,'title',{id:'mission'});
+  else ui(title);
+
+  function image(src,alt,cls,field) {
     if (!safeImage(src)) return;
-    const picture = el('img','',cls); picture.src = src; picture.alt = alt || ''; feature.append(picture);
+    const picture = el('img','',cls); picture.src = src; picture.alt = alt || ''; feature.append(word(picture,field));
   }
   if (!filled) {
     const sample = el('div','','sketch-sample');
@@ -34,10 +43,10 @@ function brandSpread(topic,page,wordsLang) {
     for (const ground of ['Light','Dark']) {
       const panel = el('figure'); panel.dataset.paper = ground;
       const mark = el('img'); mark.src = page.image; mark.alt = page.title || 'Brand mark';
-      panel.append(mark,ui(el('figcaption',ground+' ground'))); marks.append(panel);
+      panel.append(page.title ? word(mark,'title') : ui(mark),ui(el('figcaption',ground+' ground'))); marks.append(panel);
     }
     feature.append(marks);
-  } else image(page.image,page.illustrationAlt || page.photoStudy?.alt || page.title,'spread-image');
+  } else image(page.image,page.illustrationAlt || page.photoStudy?.alt || page.title,'spread-image',page.illustrationAlt ? 'illustrationAlt' : page.photoStudy?.alt ? null : 'title');
   image(page.favicon,'Small mark','spread-favicon');
   if (page.iconSet?.length) {
     const icons = el('div','','spread-icons');
@@ -65,21 +74,22 @@ function brandSpread(topic,page,wordsLang) {
     }
   }
   const notes = el('div','','spread-reading');
-  if (page.notes) notes.append(el('p',page.notes));
-  if (page.photoRationale) notes.append(el('p',page.photoRationale));
+  if (page.notes) notes.append(word(el('p',page.notes),'notes'));
+  if (page.photoRationale) notes.append(word(el('p',page.photoRationale),'photoRationale'));
   if (topic.id === 'website' && page.websiteComposition) {
     const headline = pageFor({id:'mission'})?.title, invitation = pageFor({id:'onramp'})?.title;
     image(pageFor({id:'logos'})?.image,'Brand mark','spread-favicon');
-    if (headline && title.textContent !== headline) feature.append(el('p',headline,'spread-font'));
-    if (invitation) feature.append(el('strong',invitation,'spread-invitation'));
+    if (headline && title.textContent !== headline) feature.append(word(el('p',headline,'spread-font'),'title',{id:'mission'}));
+    if (invitation) feature.append(word(el('strong',invitation,'spread-invitation'),'title',{id:'onramp'}));
   }
   const facts = el('dl','','spread-facts');
-  function fact(name,value) {
+  function fact(name,value,field) {
     if (value === undefined || value === null || value === '') return;
-    const part = el('div'); part.append(ui(el('dt',name)),el('dd',String(value))); facts.append(part);
+    const part = el('div'); part.append(ui(el('dt',name)),word(el('dd',String(value)),field)); facts.append(part);
   }
+  if (topic.id === 'about' && languages().length) fact('Languages',languages().map(languageName).join(', '));
   if (page.craft) {
-    fact('Annotated references',page.craft.board); fact('Tensions',page.craft.tensions); fact('Anti-references',page.craft.limits);
+    fact('Annotated references',page.craft.board,'craft.board'); fact('Tensions',page.craft.tensions,'craft.tensions'); fact('Anti-references',page.craft.limits,'craft.limits');
   }
   const type = page.typeStudy;
   if (type) {
@@ -108,12 +118,14 @@ function brandSpread(topic,page,wordsLang) {
   const graphic = page.graphicStudy;
   if (graphic) {
     if (['dot','stitch','arc','own'].includes(graphic.motif) && (graphic.motif !== 'own' || safeImage(page.image))) {
-      const ticket = el('div','','graphic-ticket'); ticket.dataset.ground = graphic.ground; ticket.dataset.crop = 'band';
+      const ticket = el('div','','graphic-ticket'); ticket.dataset.ground = graphic.ground; ticket.dataset.crop = graphic.crop;
       if (primary) ticket.style.setProperty('--graphic-accent',primary);
       const strip = el('div','','graphic-strip'), tiles = el('div','','graphic-tiles');
       strip.setAttribute('aria-hidden','true');
       if (safeImage(page.image)) tiles.style.setProperty('--graphic-image','url("'+page.image+'")');
-      graphicPattern(tiles,graphic.motif,graphic.seed); strip.append(tiles); ticket.append(strip); feature.append(ticket);
+      graphicPattern(tiles,graphic.motif,graphic.seed); strip.append(tiles); ticket.append(strip);
+      if (graphic.crop === 'edge') ticket.append(el('div',graphic.headline,'graphic-body'));
+      feature.append(ticket);
     }
     fact('Motif',graphic.motif); fact('Placement',graphic.crop); fact('Pattern seed',graphic.seed); fact('Heading',graphic.headline); }
   const drawing = page.illustrationStudy;
