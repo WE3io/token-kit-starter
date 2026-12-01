@@ -13,7 +13,7 @@
 body { margin: 0; }
 .wrap { width: min(100% - 2.5rem, 69rem); margin: 0 auto; }
 .mast { border-bottom: var(--line); background: var(--sheet); }
-.bar, .section-head, footer, .status, .actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bar, .section-head, footer, .status { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .bar { min-height: 3.75rem; }
 a { color: inherit; }
 .bar a { font: bold .86rem var(--mono); text-underline-offset: .2em; }
@@ -32,9 +32,6 @@ a { color: inherit; }
 .language-switch a { color: var(--language-switch-link); }
 .language-switch [aria-current] { color: var(--language-switch-current); }
 .translation-status { margin: 0 0 .75rem; font: .86rem var(--mono); }
-.source-words { margin: 1rem 0; padding-inline-start: 1rem; border-inline-start: var(--line); }
-.source-words p { margin: .25rem 0; }
-.source-words .source-label { font: bold .86rem var(--mono); }
 .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; align-items: center; padding: clamp(2rem,6vw,4.5rem) 0 2rem; }
 h1, h2, h3 { margin: 0; line-height: 1; }
 h1 { font: 1000 clamp(3.6rem,8.5vw,6.8rem)/.85 var(--sketch-display); letter-spacing: -.085em; }
@@ -77,16 +74,10 @@ progress { width: 5rem; height: .7rem; accent-color: var(--ink); }
 .panel-copy { display: block; margin-top: .35rem; overflow-wrap: anywhere; color: var(--sketch-palette-graphite); font: .95rem/1.4 var(--sketch-body); }
 footer { border-top: var(--line); margin: 0 0 2rem; padding-top: .75rem; }
 button, input, textarea { font: inherit; }
-footer button, .actions button, .quiet { padding: .55rem .85rem; border: var(--line); color: var(--ink); background: var(--sheet); cursor: pointer; }
-dialog { width: min(29rem,calc(100% - 2.5rem)); box-sizing: border-box; color: var(--ink); background: var(--sheet); border: var(--line); padding: 1.4rem; box-shadow: 5px 5px var(--ink); }
-dialog::backdrop { background: color-mix(in oklab,var(--ink) 48%,transparent); }
-dialog label { display: block; margin: .75rem 0 .25rem; font-weight: 650; }
 input:not([type=color]), textarea { width: 100%; padding: .45rem; border: 1px solid var(--ink); }
 textarea { resize: vertical; }
 input[type=color] { width: 4rem; height: 2rem; }
 .actions { justify-content: flex-start; margin-top: 1rem; }
-.actions button:first-child { color: var(--sheet); background: var(--ink); }
-.quiet { margin-top: .8rem; border: 0; padding-inline-start: 0; text-decoration: underline; }
 @media(max-width: 800px) { .panels { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 550px) {
   .hero { grid-template-columns: 1fr; position: relative; }
@@ -127,4 +118,3 @@ a.panel { text-decoration: none; }
 #art { max-width: 100%; }
 #art-field label input { width: auto; }
 
-.reader-choice input[type=checkbox] { width:auto; }

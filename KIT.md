@@ -75,7 +75,7 @@ Each saved field in the sketchbook lands in one of four homes:
 | Home | What lives there | Example |
 | --- | --- | --- |
 | **Kit token** | Decisions with a job on a page | The primary colour, the type scale, the motion study's pace and easing, the icon colour mode |
-| **Book** | Words and reasoning | Purpose, positioning, interface copy, the craft board, each study's sample wording, and each page's words in other languages |
+| **Book** | Words and reasoning | Purpose, positioning, interface copy, the craft board, each study's sample wording, each page's words in other languages, and what was tried |
 | **Asset** | Files and what travels with them | A photograph's focal point, alt text, credit and source, in its record |
 | **Preview** | Settings that change only the sketchbook's preview | The layout study's frame width |
 

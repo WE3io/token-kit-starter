@@ -72,13 +72,11 @@ function illustrationStudy(page) {
       sheet.append(panel);
     }
   }
-  const save = el('button','Save drawing choices'); save.id = 'save-illustration-proof';
+  const save = el('button','Copy for your LLM'); save.id = 'save-illustration-proof';
   const receipt = el('span'); receipt.id = 'illustration-receipt'; receipt.setAttribute('role','status');
   save.onclick = () => {
-    const topic = {id:'illustration'};
-    const stored = writePage(topic,{...pageFor(topic),illustrationStudy:{source:source.value,accent:tint.checked}});
-    render(); $('save-illustration-proof')?.focus({preventScroll:true});
-    $('illustration-receipt').textContent = stored ? 'Drawing choices saved.' : 'Saved in this tab. Download your book to keep them.';
+    handToLLM('illustration',$('illustration-receipt'),'I chose the ' + source.selectedOptions[0].text.toLowerCase() + ' drawing, ' + (tint.checked ? 'with a brand colour on one detail' : 'in ink only') + '.',
+      {illustrationStudy:{source:source.value,accent:tint.checked}});
   };
   source.onchange = paint; tint.onchange = paint;
   lab.append(library,controls,title,reading,sheet,save,receipt);

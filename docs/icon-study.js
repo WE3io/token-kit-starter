@@ -57,8 +57,8 @@ function iconStudy(topic,page) {
 
   const list = el('div','','icon-list');
   const status = el('p'); status.setAttribute('role','status'); status.id = 'icon-status';
-  const save = el('button','Save icon set'); save.id = 'save-icon-set'; save.disabled = true;
-  function markEdited() { save.disabled = false; status.textContent = 'Unsaved changes.'; }
+  const save = el('button','Copy for your LLM'); save.id = 'save-icon-set'; save.disabled = true;
+  function markEdited() { save.disabled = false; status.textContent = ''; }
   function drawList() {
     list.replaceChildren();
     icons.forEach((icon,index) => {
@@ -94,15 +94,11 @@ function iconStudy(topic,page) {
     finally { upload.disabled = false; list.inert = false; }
   };
   save.onclick = () => {
-    const updated = {...pageFor(topic)};
-    if (icons.length) updated.iconSet = icons;
-    else delete updated.iconSet;
-    updated.iconStudy = {mode:mode.value};
-    const stored = writePage(topic,has(updated) ? updated : null);
-    render();
-    $('icon-files').focus({preventScroll:true});
-    const message = icons.length ? 'Icon set saved.' : 'Icon colour saved.';
-    $('icon-status').textContent = stored ? message : 'Saved in this tab. Download your book to keep these changes.';
+    // Icons tried from this computer aren't in the repository yet: the note names them, and the paths they'll take.
+    const fresh = icons.filter(icon => String(icon.src).startsWith('data:'));
+    const iconSet = icons.map(icon => ({name:icon.name,label:icon.label,src:String(icon.src).startsWith('data:') ? 'assets/icons/' + icon.name : icon.src}));
+    handToLLM('icons',status,'Icons take their colour from: ' + mode.selectedOptions[0].text.toLowerCase() + (icons.length ? ', with these actions: ' + icons.map(icon => (icon.label || 'unlabelled') + ' (' + icon.name + ')').join(', ') : '') + '.',
+      icons.length ? {iconStudy:{mode:mode.value},iconSet} : {iconStudy:{mode:mode.value}},fresh.map(icon => icon.name));
   };
   mode.onchange = () => { drawSheet(); markEdited(); }; hide.onchange = drawSheet;
   const controls = el('div','','icon-upload'); controls.append(add,upload,hint);

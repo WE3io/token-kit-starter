@@ -38,7 +38,7 @@ function motionStudy(topic,page) {
   const review = el('details'); review.append(el('summary','Inspect the frames'));
   const frames = el('div','','motion-frames');
   review.append(el('p','The middle frame freezes halfway through the selected duration.'),frames);
-  const save = el('button','Save motion proof'); save.id = 'save-motion-proof';
+  const save = el('button','Copy for your LLM'); save.id = 'save-motion-proof';
   const status = el('span'); status.id = 'motion-receipt'; status.setAttribute('role','status');
   const actions = el('div','','colour-controls'); actions.append(save,status);
   const colour = pageFor({id:'colour'})?.roles?.primary;
@@ -94,9 +94,7 @@ function motionStudy(topic,page) {
   trigger.onclick = () => { finished = !finished; showState(finished ? 'forward' : 'back'); };
   save.onclick = () => {
     const motionStudy = {scene:scene.value,pace:pace.value,ease:ease.value,still:still.checked,wording};
-    const stored = writePage(topic,{...pageFor(topic),motionStudy});
-    render(); $('save-motion-proof').focus({preventScroll:true});
-    $('motion-receipt').textContent = stored ? 'Motion proof saved.' : 'Saved in this tab. Download your book to keep it.';
+    handToLLM('motion',$('motion-receipt'),'For the "' + scene.selectedOptions[0].text.toLowerCase() + '" cue, I chose ' + (pace.value === 'auto' ? 'the suggested pace' : 'the ' + pace.selectedOptions[0].text.toLowerCase() + ' pace') + ' and "' + ease.selectedOptions[0].text.toLowerCase() + '" easing.',{motionStudy});
   };
   lab.append(controls,brief,resultLabel,preference,stage,playback,review,actions);
   settings();

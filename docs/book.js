@@ -5,11 +5,10 @@ const seed = window.sketchbookContent || {};
 const isNewBook = seed.version === 2 && seed.brands?.length > 0;
 const brands = isNewBook ? seed.brands : [{ id: 'main', name: 'My brand', pages: {} }];
 const shared = isNewBook ? seed.shared || {} : {};
-const oldKey = 'we3-sketchbook-v1/' + location.pathname;
-const localKey = id => 'we3-manual-v2/' + location.pathname + '/' + id;
 const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
-const sessionEdits = new Map();
-let brand = brands[0], edits, active, lastTrigger;
+// The book lives in the repository, in docs/content.js, and the LLM writes it as you talk.
+// The sketchbook only reads it: nothing is saved in the browser.
+let brand = brands[0];
 
 function migrate(data) {
   const names = {direction:'about', voice:'voice', colour:'colour', type:'typography', marks:'logos', applications:'website'};
@@ -25,19 +24,7 @@ function migrate(data) {
   return pages;
 }
 if (!isNewBook) brands[0].pages = migrate(seed);
-function loadEdits() {
-  if (sessionEdits.has(brand.id)) return sessionEdits.get(brand.id);
-  try {
-    const local = localStorage.getItem(localKey(brand.id));
-    if (local !== null) return JSON.parse(local) || {};
-    if (brand.id === 'main') return migrate(JSON.parse(localStorage.getItem(oldKey)));
-  } catch { $('storage').textContent = 'Browser storage is unavailable. Download your book to keep your work.'; }
-  return {};
-}
-edits = loadEdits();
-
 function storedPageFor(topic) {
-  if (own(edits, topic.id)) return edits[topic.id];
   if (own(brand.pages || {}, topic.id)) return brand.pages[topic.id];
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
@@ -148,7 +135,7 @@ function chooseLanguage(tag) {
   render();
   $('current-language')?.focus();
 }
-function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean) || Object.values(page.translations || {}).some(hasWords))); }
+function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean) || Object.values(page.translations || {}).some(hasWords) || page.tried?.length)); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -185,7 +172,6 @@ function selectBrand(list) {
   for (const item of list) $('brand').add(new Option(item.name, item.id));
   $('brand').onchange = () => {
     brand = brands.find(item => item.id === $('brand').value);
-    edits = loadEdits();
     chosenLanguage = rememberedLanguage();
     render();
   };
@@ -253,19 +239,6 @@ function render(colourDraft) {
   const heading = el('h3',topic.name);
   heading.tabIndex = -1;
   const {plate,proof} = createPlate(topic,page,colourDraft);
-  const button = el('button',has(page)?'Edit your page':'Make it yours');
-  if (topic.id === 'logos') button.textContent = has(page) ? 'Edit logo proof' : 'Add your logo';
-  if (topic.id === 'photography') button.textContent = 'Edit style card';
-  if (topic.id === 'illustration') button.textContent = has(page) ? 'Edit illustration card' : 'Add your illustration';
-  if (topic.id === 'graphics') button.textContent = 'Edit motif notes and artwork';
-  if (chapter.id === 'product') button.textContent = 'Edit page notes';
-  if (topic.id === 'motion') button.textContent = 'Edit motion brief';
-  if (topic.id === 'layout') button.textContent = 'Edit layout notes';
-  if (topic.id === 'icons') button.textContent = 'Edit family notes';
-  const writingIn = translating();
-  if (writingIn) button.replaceChildren(hasWords(page.translations?.[writingIn]) ? 'Edit the words in ' : 'Write this page in ', languageNameIn(writingIn));
-  button.id = 'edit-' + topic.id;
-  button.onclick = () => edit(topic,button.id);
   const {prompt,sources} = topicGuidance(topic,page);
   const tools = el('details','','book-drawer practice'); tools.open = Boolean(keepTools);
   tools.append(el('summary','Try the tools and worked example'));
@@ -274,18 +247,10 @@ function render(colourDraft) {
   const exercise = el('div','','exercise'), steps = el('div');
   steps.append(el('h4','Try it with your brand'),el('p',topic.start),el('h4','Check your work'),el('p',proof));
   exercise.append(steps); tools.append(exercise,toolkitFor(topic));
-  const editBar = el('div','','spread-actions colour-controls'); editBar.append(button);
-  if (topic.id === 'website' && !page.websiteComposition && ['mission','onramp','logos'].some(id=>has(pageFor({id})))) {
-    const compose = el('button','Compose from my brand pages');
-    compose.onclick = () => {
-      writePage(topic,{...page,websiteComposition:true});
-      render(); $('edit-website').focus();
-    };
-    editBar.append(compose);
-  }
-  if (brand.useShared?.includes(topic.id) && !own(edits,topic.id) && !own(brand.pages || {},topic.id))
-    editBar.append(el('small','From family foundations'));
-  lesson.replaceChildren(heading,drawSpread(topic,page),editBar,prompt,tools,sources);
+  const notes = el('div','','spread-actions');
+  if (brand.useShared?.includes(topic.id) && !own(brand.pages || {},topic.id)) notes.append(el('small','From family foundations'));
+  prompt.open = true;
+  lesson.replaceChildren(...[heading,drawSpread(topic,page),triedList(page),notes.children.length && notes,prompt,tools,sources].filter(Boolean));
   const n = chapter.topics.indexOf(topic);
   const turn = $('turn'); turn.replaceChildren();
   for (const [offset,dir] of [[-1,'← '],[1,' →']]) {
@@ -329,118 +294,6 @@ function renderReader() {
     reader.append(el('p','Your first saved decision will appear here.'),start);
   }
 }
-function roleDefinitions(topic) {
-  if (topic.kind === 'palette') return [...paletteRoles,...pageColourRoles];
-  if (topic.kind === 'font') return typeRoles;
-  return [];
-}
-function editRoleFields(topic,page) {
-  const fields = $('role-fields'); fields.replaceChildren();
-  for (const [key,name,reason] of roleDefinitions(topic)) {
-    const group = el('div','','role-row');
-    const label = el('label',name);
-    const input = el('input'); input.id = 'role-' + key;
-    label.htmlFor = input.id;
-    input.value = page.roles?.[key] || '';
-    input.maxLength = 120;
-    input.placeholder = 'Family, then fallbacks: Fraunces, Georgia, serif';
-    if (topic.kind === 'palette') {
-      input.placeholder = '#RRGGBB';
-      input.pattern = '#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})';
-      input.title = 'Use a 3- or 6-digit hex colour, or leave blank.';
-      const picker = el('input'); picker.type = 'color';
-      picker.setAttribute('aria-label','Choose ' + name.toLowerCase() + ' colour');
-      const token = {lightPage:'palette-sheet', darkPage:'palette-ink'}[key] || 'study-' + key;
-      const fallback = getComputedStyle(fields).getPropertyValue('--sketch-' + token).trim();
-      const sync = () => {
-        let hex = input.value || fallback;
-        if (/^#[0-9a-f]{3}$/i.test(hex)) hex = '#' + [...hex.slice(1)].map(c => c+c).join('');
-        if (/^#[0-9a-f]{6}$/i.test(hex)) picker.value = hex;
-      };
-      sync(); input.oninput = sync;
-      picker.oninput = () => { input.value = picker.value; };
-      group.append(label,picker,input);
-    } else group.append(label,input);
-    const hint = el('small',reason); hint.id = input.id + '-hint';
-    input.setAttribute('aria-describedby',hint.id);
-    group.append(hint); fields.append(group);
-  }
-}
-let editSession = 0, editingIn = null;
-const WORD_INPUTS = ['headline','notes','craft-board','craft-tensions','craft-limits','photo-reason','drawing-alt'];
-function edit(topic,trigger) {
-  editSession++;
-  active = topic; lastTrigger = trigger;
-  editingIn = translating();
-  const stored = pageFor(topic) || {};
-  const page = editingIn ? stored.translations?.[editingIn] || {} : stored;
-  if (editingIn) $('role-fields').replaceChildren(); else editRoleFields(topic,page);
-  $('edit-title').textContent = topic.name;
-  if (editingIn) $('edit-title').append(' · ', languageNameIn(editingIn));
-  // Translating shows the main language's words, and leaves colours, fonts and files to the main page.
-  const main = languages()[0], source = $('source-words');
-  source.hidden = !editingIn || !hasWords(stored);
-  source.replaceChildren();
-  if (!source.hidden) {
-    const words = el('div'); words.lang = main;
-    for (const text of [stored.title, stored.notes, stored.photoRationale, ...Object.values(stored.craft || {}), stored.illustrationAlt]) if (text) words.append(el('p',text));
-    source.append(el('p','In ' + languageName(main) + ', the main language:','source-label'),words);
-  }
-  for (const id of WORD_INPUTS) { if (editingIn || main) $(id).lang = editingIn || main; else $(id).removeAttribute('lang'); }
-  $('languages-field').hidden = topic.id !== 'about' || Boolean(editingIn);
-  $('languages').value = (parseLanguages(stored.languages) || []).join(', ');
-  $('languages').setCustomValidity('');
-  $('prompt').textContent = topic.purpose; $('method').textContent = topic.start;
-  $('headline-label').textContent = topic.label; $('notes-label').textContent = topic.detail;
-  $('headline').placeholder = topic.label; $('notes').placeholder = topic.kind === 'palette' ? 'One role and value per line, e.g. Link #215A48' : topic.detail;
-  $('show-in-book').checked = stored.showInBook !== false;
-  $('show-in-book').parentElement.hidden = Boolean(editingIn);
-  $('headline').value = page.title || ''; $('notes').value = page.notes || '';
-  $('craft-fields').hidden = topic.id !== 'craft';
-  for (const key of ['board','tensions','limits']) $('craft-'+key).value = page.craft?.[key] || '';
-  $('photo-reason-field').hidden = topic.id !== 'photography';
-  $('photo-reason').value = page.photoRationale || '';
-  const font = topic.kind === 'font';
-  $('art-field').hidden = Boolean(editingIn) || (!font && topic.kind !== 'image');
-  const logo = topic.id === 'logos';
-  const art = $('art');
-  const favicon = $('favicon');
-  document.querySelector('label[for=art]').textContent = logo ? 'Header logo' : font ? 'Display font file (optional)' : 'Artwork or specimen';
-  const drawing = topic.id === 'illustration';
-  $('drawing-alt-field').hidden = !drawing;
-  $('drawing-alt').value = page.illustrationAlt || '';
-  const vectorArt = logo || drawing || topic.id === 'graphics';
-  art.accept = vectorArt ? favicon.accept : font ? '.woff2' : 'image/png,image/jpeg,image/webp';
-  const formats = vectorArt ? 'SVG, PNG, JPEG or WebP' : font ? 'WOFF2' : 'PNG, JPEG or WebP';
-  $('file-hint').textContent = formats + ', up to 1 MB. Use files you have permission to share.';
-  $('favicon-field').hidden = !logo;
-  for (const input of [art,favicon]) {
-    input.value = '';
-    input.setCustomValidity('');
-  }
-  $('remove-art').checked = false;
-  $('remove-art').parentElement.hidden = !page.image && !page.font;
-  $('remove-favicon').checked = false;
-  $('remove-favicon').parentElement.hidden = !page.favicon;
-  $('clear').hidden = editingIn ? !hasWords(page) : !has(page);
-  $('clear').textContent = editingIn ? 'Remove the words in this language' : 'Return to sketch';
-  $('editor').showModal(); ($('role-fields').querySelector('input:not([type=color])') || $('headline')).focus();
-}
-function writePage(topic,page) {
-  edits[topic.id] = page;
-  sessionEdits.set(brand.id, edits);
-  try {
-    localStorage.setItem(localKey(brand.id),JSON.stringify(edits));
-    return true;
-  } catch {
-    $('storage').textContent = 'Changes are only in this tab. Download your book to keep them.';
-    return false;
-  }
-}
-function save(page) {
-  writePage(active,page);
-  $('editor').close(); render(); $(lastTrigger)?.focus();
-}
 async function readAttachment(file, isFont, accept) {
   const allowed = isFont ? /\.woff2$/i.test(file.name) : accept.split(',').includes(file.type);
   if (!allowed || file.size > 1_000_000) throw new Error('Choose a supported file of 1 MB or less.');
@@ -457,115 +310,38 @@ async function readAttachment(file, isFont, accept) {
   catch { throw new Error('This image could not be opened. Choose another file.'); }
   return data;
 }
-// The words on the form, in whichever language is being written.
-function formWords() {
-  const words = {title:$('headline').value.trim(), notes:$('notes').value.trim()};
-  if (active.id === 'illustration' && $('drawing-alt').value.trim()) words.illustrationAlt = $('drawing-alt').value.trim();
-  if (active.id === 'craft') {
-    const craft = {};
-    for (const key of ['board','tensions','limits']) {
-      const value = $('craft-'+key).value.trim();
-      if (value) craft[key] = value;
-    }
-    if (Object.keys(craft).length) words.craft = craft;
-  }
-  const rationale = $('photo-reason').value.trim();
-  if (active.id === 'photography' && rationale) words.photoRationale = rationale;
-  return words;
+// What was tried on a page, and why it lost: the trail of experiments, kept in the book.
+function triedList(page) {
+  const tried = (Array.isArray(page?.tried) ? page.tried : [page?.tried]).filter(Boolean);
+  if (!tried.length) return null;
+  const box = el('details','','book-drawer tried'); box.open = true;
+  box.append(el('summary','What we tried'));
+  const list = el('ul');
+  for (const item of tried) list.append(el('li',String(item)));
+  box.append(list); return box;
 }
-// A translation changes only that language's words. Everything else stays as the main page has it.
-function withTranslation(old, lang, words) {
-  const page = {...old}, translations = {...old.translations};
-  if (words && hasWords(words)) translations[lang] = words; else delete translations[lang];
-  if (Object.keys(translations).length) page.translations = translations; else delete page.translations;
-  return page;
+// A study doesn't save anything. It copies what you chose as a note for your LLM, which talks it
+// through with you and records it in docs/content.js, with what you compared and why the others lost.
+function handToLLM(topicId, receipt, summary, values, files = []) {
+  const topic = topics.find(t => t.id === topicId) || {name:topicId};
+  const note = [
+    topic.name + ' page. ' + summary,
+    'If it holds up, record it in docs/content.js on the ' + topicId + ' page: ' + JSON.stringify(values) + '. Add what I compared and why the others lost to the page\'s tried list.',
+    files.length && 'I tried my own ' + (files.length === 1 ? 'file' : 'files') + ': ' + files.join(', ') + '. Ask me for ' + (files.length === 1 ? 'it' : 'them') + ', put ' + (files.length === 1 ? 'it' : 'them') + ' in docs/assets/' + topicId + '/ with a record beside each, and point the page at the path.',
+    'Question the choice before you record it if the reason isn\'t clear.'
+  ].filter(Boolean).join('\n\n');
+  const show = text => { if (receipt) receipt.textContent = text; };
+  // Without clipboard access, show the note selected so it can be copied by hand.
+  const fallback = () => {
+    if (!receipt) return;
+    const box = el('textarea'); box.value = note; box.readOnly = true; box.rows = 6;
+    box.setAttribute('aria-label','Note for your LLM');
+    receipt.replaceChildren(el('span','Copy this note into your chat: '),box); box.focus(); box.select();
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(note).then(() => show('Copied. Paste it into your chat with your LLM.'),fallback);
+  else fallback();
+  return note;
 }
-$('languages').oninput = () => $('languages').setCustomValidity('');
-$('form').onsubmit = async event => {
-  event.preventDefault();
-  if (editingIn) { const page = withTranslation(pageFor(active) || {},editingIn,formWords()); save(has(page)?page:null); return; }
-  const {title,notes,...otherWords} = formWords();
-  const page = {title,notes};
-  if (!$('show-in-book').checked) page.showInBook = false;
-  Object.assign(page,otherWords);
-  if (active.id === 'about' && $('languages').value.trim()) {
-    const tags = parseLanguages($('languages').value);
-    if (!tags) {
-      $('languages').setCustomValidity('Write language tags separated by commas, the main language first, such as en, pt.');
-      $('languages').reportValidity();
-      return;
-    }
-    page.languages = tags;
-  }
-  const roles = {};
-  for (const [key] of roleDefinitions(active)) {
-    const value = $('role-' + key).value.trim();
-    if (value) roles[key] = value;
-  }
-  if (Object.keys(roles).length) page.roles = roles;
-  const old = pageFor(active) || {};
-  if (active.id === 'icons' && old.iconSet?.length) page.iconSet = old.iconSet;
-  if (active.id === 'icons' && old.iconStudy) page.iconStudy = old.iconStudy;
-  if (active.id === 'illustration' && old.illustrationStudy) page.illustrationStudy = old.illustrationStudy;
-  if (old.websiteComposition) page.websiteComposition = true;
-  if (old.translations) page.translations = old.translations;
-  if (old.productStudy) page.productStudy = old.productStudy;
-  if (active.id === 'graphics' && old.graphicStudy) page.graphicStudy = {...old.graphicStudy};
-  if (active.id === 'motion' && old.motionStudy) page.motionStudy = old.motionStudy;
-  if (active.id === 'layout' && old.layoutStudy) page.layoutStudy = old.layoutStudy;
-  if (active.id === 'photography' && old.photoStudy) page.photoStudy = old.photoStudy;
-  if (active.id === 'typography' && old.typeStudy) page.typeStudy = old.typeStudy;
-  if (old.image && !$('remove-art').checked) page.image = old.image;
-  if (old.font && !$('remove-art').checked) page.font = old.font;
-  const logo = active.id === 'logos';
-  if (logo && old.favicon && !$('remove-favicon').checked) page.favicon = old.favicon;
-  const artKey = active.kind === 'font' ? 'font' : 'image';
-  const uploads = [[$('art'),artKey]];
-  if (logo) uploads.push([$('favicon'),'favicon']);
-  const session = editSession;
-  const submit = event.submitter;
-  if (submit) submit.disabled = true;
-  try {
-    for (const [input,key] of uploads) {
-      if (!input.files.length) continue;
-      try { page[key] = await readAttachment(input.files[0],key === 'font',input.accept); }
-      catch (error) {
-        if (session === editSession && $('editor').open) {
-          input.setCustomValidity(error.message);
-          input.reportValidity();
-        }
-        return;
-      }
-      if (session !== editSession || !$('editor').open) return;
-    }
-  } finally { if (submit) submit.disabled = false; }
-  if (active.id === 'graphics' && page.graphicStudy) {
-    if (page.image && page.image !== old.image) page.graphicStudy.motif = 'own';
-    if (!page.image && page.graphicStudy.motif === 'own') page.graphicStudy.motif = 'stitch';
-  }
-  save(has(page)?page:null);
-};
-for (const input of [$('art'),$('favicon')]) input.onchange = () => input.setCustomValidity('');
-$('cancel').onclick = () => $('editor').close();
-$('clear').onclick = () => {
-  if (editingIn) { if (confirm('Remove the words in ' + languageName(editingIn) + ' from this page?')) { const page = withTranslation(pageFor(active) || {},editingIn,null); save(has(page)?page:null); } return; }
-  if (confirm('Clear this page in your book?')) save(null);
-};
-$('export').onclick = () => {
-  const current = brand, currentEdits = edits;
-  const books = brands.map(b => {
-    brand = b;
-    const local = b.id === current.id ? currentEdits : loadEdits();
-    const pages = {...b.pages};
-    for (const id of topicIds) if (own(local,id)) pages[id] = local[id];
-    return {...b,pages};
-  });
-  brand = current;
-  const content = {version:2, shared, brands:books};
-  const url = URL.createObjectURL(new Blob(['window.sketchbookContent = '+JSON.stringify(content,null,2)+';\n'],{type:'text/javascript'}));
-  const link = el('a'); link.href = url; link.download = 'content.js'; link.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-};
 // A pasted repository link goes into the kickoff, so the agent knows which copy to work in.
 const kickoffText = $('kickoff-prompt').value;
 $('kickoff-repo').oninput = () => {

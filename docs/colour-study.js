@@ -128,21 +128,19 @@ const colourStudy = (() => {
     for (const [key,name] of [...paletteRoles,...pageColourRoles]) role.add(new Option(name,key));
     const nextRole = paletteRoles.find(([key]) => !page.roles?.[key]);
     role.value = nextRole?.[0] || draft.role || 'primary';
-    const keep = el('button','Save colour');
+    const keep = el('button','Copy for your LLM');
     keep.id = 'keep-study-colour';
     const status = el('p',draft.notice,'colour-notice');
     status.setAttribute('role','status');
     keep.onclick = () => {
-      const roles = {...page.roles,[role.value]:selected};
       const name = role.selectedOptions[0].text;
-      const next = paletteRoles.find(([key]) => !roles[key]);
-      writePage(topic,{...page,roles});
-      render({base:pick.value, choice:lab.querySelector('[aria-pressed=true]')?.getAttribute('aria-label'),
-        role:role.value, notice:name + ' saved. ' + (next ? 'Pick a colour for ' + next[1].toLowerCase() + '.' : 'Your three identity colours are filled.')});
-      $('study-picker').focus();
+      const choice = (lab.querySelector('[aria-pressed=true]')?.getAttribute('aria-label') || '').replace(selected,'').trim();
+      const from = choice ? ' I found it as ' + (/^\d+$/.test(choice) ? 'step ' + choice + ' of the ramp' : 'the ' + choice.toLowerCase()) + ' from ' + pick.value + '.' : '';
+      handToLLM('colour',status,'I\'d use ' + selected + ' as the ' + name.toLowerCase() + ' colour.' + from + ' I checked it on the light and dark proofs.',
+        {roles:{[role.value]:selected}});
     };
     const actions = el('div','','colour-controls');
-    const assign = el('label','Save as ');
+    const assign = el('label','Use as ');
     assign.append(role); actions.append(assign,keep);
     lab.append(form,status,strip,el('h5','Colour-wheel partners'),wheel,current,proofs,actions);
     function swatchButton(name,colour) {

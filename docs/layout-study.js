@@ -83,7 +83,7 @@ function layoutStudy(topic,page) {
     editor.append(group);
     return {title,copy};
   });
-  const save = el('button','Save layout proof'); save.id = 'save-layout-proof';
+  const save = el('button','Copy for your LLM'); save.id = 'save-layout-proof';
   const status = el('span'); status.id = 'layout-status'; status.setAttribute('role','status');
   const actions = el('div','','colour-controls'); actions.append(save,status);
   function update() {
@@ -95,9 +95,7 @@ function layoutStudy(topic,page) {
   save.onclick = () => {
     const layoutStudy = {frame:frame.value,pattern:pattern.value,density:density.value,guides:guides.checked,
       panels:fields.map(({title,copy}) => ({title:title.value,copy:copy.value}))};
-    const stored = writePage(topic,{...pageFor(topic),layoutStudy});
-    render(); $('save-layout-proof').focus({preventScroll:true});
-    $('layout-status').textContent = stored ? 'Layout proof saved.' : 'Saved in this tab. Download your book to keep these changes.';
+    handToLLM('layout',$('layout-status'),'I chose the ' + pattern.selectedOptions[0].text.toLowerCase() + ' composition in the ' + frame.selectedOptions[0].text.toLowerCase() + ' frame, at ' + density.selectedOptions[0].text.toLowerCase() + ' density.',{layoutStudy});
   };
   lab.append(controls,inspector,preview,editor,actions);
   update();

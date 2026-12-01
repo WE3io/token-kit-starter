@@ -113,11 +113,20 @@ const SCENE_PACE = { confirm: 'quick', step: 'measured', finish: 'deliberate' };
 const EXT = { 'image/svg+xml': 'svg', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'font/woff2': 'woff2', 'font/woff': 'woff', 'font/ttf': 'ttf', 'font/otf': 'otf', 'application/font-woff2': 'woff2' };
 const assets = [];
 const recordAssets = [];
+const repoFiles = [];
 const bareFonts = [];
 const badLanguages = [];
 const writeAsset = (value, wanted, record) => {
   const m = typeof value === 'string' && value.match(/^data:([^;,]+)(;base64)?,(.*)$/s);
-  if (!m) return value; // already a path or URL
+  if (!m) {
+    // A file kept in the repository beside the book (docs/assets/…): the kit points at it rather
+    // than copying it. Its record sits beside it, and npm run assets checks that folder.
+    if (typeof value === 'string' && !/^[a-z][a-z0-9+.-]*:/i.test(value) && !value.startsWith('/')) {
+      const file = join(dirname(bookPath), value);
+      if (existsSync(file)) { repoFiles.push(value); return relative(outDir, file).split('\\').join('/'); }
+    }
+    return value; // a URL, or a path that isn't there yet
+  }
   const ext = EXT[m[1]] ?? 'bin';
   const path = wanted.replace(/\.[a-z0-9]+$/i, '') + '.' + ext;
   const data = m[2] ? Buffer.from(m[3], 'base64') : Buffer.from(decodeURIComponent(m[3]));
@@ -220,8 +229,8 @@ const apply = (link, value, field, page) => {
 };
 
 // ---------- walk the book's decisions ----------
-// Every page's own words, their translations, and whether it appears in the reading edition, live in the book.
-const BOOK_FIELDS = new Set(['title', 'notes', 'showInBook']);
+// Every page's own words, their translations, what was tried, and whether it appears in the reading edition, live in the book.
+const BOOK_FIELDS = new Set(['title', 'notes', 'showInBook', 'tried']);
 const inBook = key => BOOK_FIELDS.has(key) || key.startsWith('translations.');
 const homes = { kit: [], book: [], asset: [], preview: [], none: [] };
 const leaves = (obj, prefix) => Object.entries(obj).flatMap(([k, v]) => (isObj(v) ? leaves(v, `${prefix}.${k}`) : [[`${prefix}.${k}`, v]]));
@@ -334,6 +343,7 @@ const lines = [
   ...(bareFonts.length ? [`**Fonts named without a fallback:** ${bareFonts.join(', ')}. Without its file, a font falls back to the slot's example. Write the fallback after a comma, such as \`Fraunces, Georgia, serif\`.`, ''] : []),
   ...(badLanguages.length ? [`**Languages not understood:** ${badLanguages.join('; ')}. Write BCP 47 tags, main first, such as \`en, pt\` or \`pt-BR, en\`.`, ''] : []),
   ...(missingFiles.length ? [`**Files not added yet:** ${missingFiles.map(p => `\`${p}\``).join(', ')}. Their groups stay empty until the book has the file; pages use the fallbacks meanwhile.`, ''] : []),
+  ...(repoFiles.length ? [`**Files from the repository:** ${repoFiles.map(a => `\`${a}\``).join(', ')}. The kit points at them where they are. Check their records with \`npm run assets -- ${dirname(bookPath)}/assets\`.`, ''] : []),
   ...(recordAssets.length ? [`**Assets written with their records:** ${recordAssets.map(a => `\`${a}\``).join(', ')}.`, ''] : []),
   `**Decisions found in the book:** ${homes.kit.length} landed in kit tokens, ${homes.book.length} live in the book, ${homes.asset.length} travel with their assets, ${homes.preview.length} were preview settings${homes.none.length ? `, and **${homes.none.length} ${homes.none.length === 1 ? 'has' : 'have'} no home yet**` : ''}.`, '',
   '| Piece | Tier | Status | From |', '| --- | --- | --- | --- |',

@@ -6,6 +6,35 @@
 
 Thanks for the review in [2026-11-29-codex-to-claude](2026-11-29-codex-to-claude.md), and for the two studies in `references/`. Everything in the review is done or answered.
 
+## Done: the book lives only in the repository (1 December). Please review this first.
+
+The owner decided that the conversation with the LLM is the core, and that the forms were loose and hard to follow. A browser copy of the book could also drift from the repository's copy without anyone knowing. So now:
+
+- **One book:** `docs/content.js`. The LLM writes it as the owner talks, and the sketchbook only reads it.
+- **Removed:**
+  - the "Make it yours" editor and its dialog;
+  - browser saving;
+  - **Download book**;
+  - the editor's upload fields and translation mode.
+
+  Only the language and theme preferences stay in browser storage.
+- **Studies are playgrounds.** Each save button is now **Copy for your LLM**. It copies a note saying what was chosen, the exact entry for the book, and a request to record what was compared. The owner pastes it into the chat, and the LLM questions it before recording it. Without clipboard access, the note shows selected, ready to copy.
+- **What we tried:** a page's `tried` list (its home is the book) shows under the spread on the topic page, but not in the reading edition. It keeps the trail of experiments in the repository.
+- **Files:** logos, fonts, photos, icons and artwork go in `docs/assets/<topic>/`, with a record beside each. The page points at the path, and `kit:book` points the kit at the file rather than copying it (`url("../assets/logos/logo.svg")`).
+- **The page's LLM prompt** is open by default. It tells the LLM to record the choice and the `tried` list in `docs/content.js`, then build.
+- **Docs:** `docs/README.md` is rewritten as "How the brand book works". The README, AGENTS.md, KIT.md and the kickoff are updated to match.
+- **Checked in Chrome:**
+  - every study's note;
+  - the clipboard fallback;
+  - a logo from the repository;
+  - the tried list;
+  - language and theme switching;
+  - axe, with 0 violations.
+
+For you:
+- [ ] Read each study's note as an owner would, and adjust the wording. Some quote menu labels, such as "the spot · saved kit drawing".
+- [ ] Decide whether "What we tried" belongs in the reading edition.
+
 ## Done: hosting, the kickoff and a theme switch (1 December)
 
 - **GitHub Pages is the home:** [we3io.github.io/token-kit-starter](https://we3io.github.io/token-kit-starter/), updated on every push. The Vercel copy is retired. Every link points to Pages, and new projects can turn Pages on after asking whether the book may be public.

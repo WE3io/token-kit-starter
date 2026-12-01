@@ -84,13 +84,12 @@ function graphicStudy(topic,page) {
   motif.onchange = () => { redraw(); surface(); }; seed.oninput = redraw;
   vary.onclick = () => { seed.value = ((seed.valueAsNumber || 0) + 1) % 10000; redraw(); };
   ground.onchange = surface; crop.onchange = surface; headline.oninput = surface;
-  const save = el('button','Save graphic recipe'); save.id = 'save-graphic-recipe';
+  const save = el('button','Copy for your LLM'); save.id = 'save-graphic-recipe';
   save.onclick = () => {
     if (!seed.reportValidity()) return;
     const graphicStudy = {motif:motif.value,seed:seed.valueAsNumber,crop:crop.value,ground:ground.value,headline:headline.value.trim()};
-    const stored = writePage(topic,{...pageFor(topic),graphicStudy});
-    render(); $('save-graphic-recipe').focus({preventScroll:true});
-    $('graphic-receipt').textContent = stored ? 'Recipe saved in your book.' : 'Saved in this tab. Download your book to keep it.';
+    handToLLM('graphics',$('graphic-receipt'),'I chose the ' + motif.selectedOptions[0].text.toLowerCase() + ' motif with pattern seed ' + graphicStudy.seed + ', placed as a ' + crop.selectedOptions[0].text.toLowerCase() + ' on the ' + ground.selectedOptions[0].text.toLowerCase() + ' ground.',
+      {graphicStudy},graphicStudy.motif === 'own' && !safeImage(pageFor(topic)?.image) ? ['my own motif artwork'] : []);
   };
   const actions = el('div','','colour-controls'); actions.append(save,receipt);
   lab.append(el('h4','From one stitch to a repair ticket'),

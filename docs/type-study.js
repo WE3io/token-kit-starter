@@ -47,7 +47,7 @@ function typeStudy(topic,page) {
   const spaced = el('input'); spaced.type = 'checkbox';
   const spacingLabel = el('label','','type-spacing');
   spacingLabel.append(spaced,document.createTextNode('Try increased text spacing'));
-  const keep = el('button','Save type proof'); keep.id = 'save-type-proof';
+  const keep = el('button','Copy for your LLM'); keep.id = 'save-type-proof';
   const notice = el('span'); notice.setAttribute('role','status');
   const actions = el('div','','colour-controls'); actions.append(keep,notice);
   const sizing = el('details');
@@ -74,10 +74,9 @@ function typeStudy(topic,page) {
   }
   for (const control of [scale,measure,headline,copy,spaced]) control.oninput = update;
   keep.onclick = () => {
-    writePage(topic,{...page,typeStudy:{scale:scale.value,measure:measure.value,headline:headline.value,copy:copy.value}});
-    render();
-    $('save-type-proof').focus({preventScroll:true});
-    $('save-type-proof').nextElementSibling.textContent = 'Type proof saved.';
+    const others = [...scale.options].filter(o => o.value !== scale.value).map(o => o.value);
+    handToLLM('typography',notice,'I chose the ' + scale.value + ' type scale' + (others.length ? ' over the ' + others.join(' and ') + ' one' : '') + ', with a ' + measure.value + '-character line.',
+      {typeStudy:{scale:scale.value,measure:measure.value,headline:headline.value,copy:copy.value}});
   };
   const glyphs = el('details');
   const specimen = el('p','−5–12 °C · 3.4 km/h · H₂O · SO₄²⁻');

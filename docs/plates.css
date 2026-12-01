@@ -78,10 +78,6 @@
 .your-entry p { margin:.3rem 0; }
 .own-art { display:block; max-height:18rem; max-width:100%; margin:1rem 0; }
 #turn { display:flex; justify-content:space-between; gap:1rem; margin:1.3rem 0; padding-top:.75rem; border-top:var(--line); font:bold .85rem var(--mono); }
-.role-row { display:grid; grid-template-columns:auto minmax(5rem,1fr); gap:.35rem; margin:.6rem 0; }
-.role-row label,.role-row small { grid-column:1/-1; }
-.role-row input:only-of-type { grid-column:1/-1; }
-.role-row small { font-size:.82rem; }
 @media(max-width:720px) {
   .book-spread { display:block; }
   #lesson-index { display:flex; flex-wrap:wrap; gap:.3rem; }

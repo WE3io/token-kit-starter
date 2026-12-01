@@ -30,7 +30,7 @@ function productStudy(topic,page) {
   const context = {field,fields,proof,fonts,palette,recipe,name};
   const build = {components:componentProof,interaction:interactionProof,evidence:evidenceProof,science:specialistProof,accessibility:accessRecord}[topic.id];
   const {paint,saveLabel} = build(context);
-  const button = el('button',saveLabel); button.id = 'save-product-proof';
+  const button = el('button','Copy for your LLM'); button.id = 'save-product-proof';
   const receipt = el('span'); receipt.id = 'product-receipt'; receipt.setAttribute('role','status');
   const actions = el('div','','colour-controls'); actions.append(button,receipt);
   fields.addEventListener('input',()=>{ receipt.textContent = ''; paint(); });
@@ -38,9 +38,7 @@ function productStudy(topic,page) {
     paint();
     for (const input of Object.values(controls)) if (!input.reportValidity()) return;
     const productStudy = Object.fromEntries(Object.entries(controls).map(([key,input])=>[key,input.value]));
-    const stored = writePage(topic,{...pageFor(topic),productStudy});
-    render(); $('save-product-proof').focus({preventScroll:true});
-    $('product-receipt').textContent = stored ? 'Saved in your book.' : 'Saved in this tab. Download your book to keep it.';
+    handToLLM(topic.id,$('product-receipt'),saveLabel.replace(/^Save /,'Here is my ') + ', from the proof.',{productStudy});
   };
   lab.append(fields,proof,actions); paint(); return lab;
 }

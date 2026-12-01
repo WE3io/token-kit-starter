@@ -1,36 +1,60 @@
-# Editing a brand book
+# How the brand book works
 
-Open `index.html` to use the book offline. Choose a chapter and a page. Each page explains a brand decision, shows a worked example, and gives you an exercise with a way to check your work. The toolkit gives you practical tasks. Its References link opens the source index filtered to that topic. Choose **Make it yours** to add your own words, swatches, type or art. The worked examples stay available as teaching material and only your entries count toward progress.
+The book is one file, `docs/content.js`, in your project's repository. Your LLM writes it as you talk, and the sketchbook only reads it. Nothing is saved in the browser, so there is one book, and everyone sees the same one. Open `index.html` from your copy (it works offline) or your project's published site.
 
-**Try the distinction between mission and vision.** A fictional neighbourhood repair café might write “We run Saturday workshops where neighbours learn to fix household objects” as its mission. Its vision might be “Everyone on our street can find the help they need to repair something they love.” The first statement can be checked against this week’s calendar. The second helps someone choose what to work toward. These are examples, so the clone opens with both pages empty.
+Each page explains a brand decision, shows a worked example, and gives you an exercise with a way to check your work. Its **Discuss … with your LLM** prompt starts the conversation for that page. The LLM asks one question at a time, offers options, says which it would choose and why, and records what you decide.
+
+**Try the distinction between mission and vision.** A fictional neighbourhood repair café might write “We run Saturday workshops where neighbours learn to fix household objects” as its mission. Its vision might be “Everyone on our street can find the help they need to repair something they love.” The first statement can be checked against this week’s calendar. The second helps someone choose what to work toward. These are examples, so a new copy opens with both pages empty.
 
 ## Reading and making
 
-Open a topic to see its brand-book spread. A blank topic shows a dot-matrix sketch and the decision it asks for. A saved topic shows the owner’s words, artwork or recorded choices. **Discuss … with your LLM** gives a copyable question with the relevant guide and available context. **Try the tools and worked example** opens the existing proof. **Guides and references** draws that topic’s sources from the same catalogue as the index.
+Open a topic to see its brand-book spread. A blank topic shows a dot-matrix sketch and the decision it asks for. A filled topic shows the decision from the book. **What we tried** lists the options you compared and why they lost, so the reasoning stays with the decision. **Discuss … with your LLM** gives a copyable question with the relevant guide and context. **Try the tools and worked example** opens the studies. **Guides and references** draws that topic's sources from the same catalogue as the index.
 
-**Read brand book** gathers filled topics in chapter order. In the page editor, clear **Include this page in the reading edition** to keep an experiment in the sketchbook. Print the reading edition from the browser. To share your decisions with another person, export the book into your own clone. A link to the public reader opens the recipient’s own book.
+**Read brand book** gathers filled topics in chapter order. A page with `showInBook: false` stays out of the reading edition. Print it from the browser.
 
-## Move your work into a clone
+## Trying things
 
-- Edits stay in this browser on this site. **Download book** saves the current books as `content.js`. Put that file beside `index.html` in your clone and commit it when you are ready to share its contents. A later edit in the browser is local until you export it again.
-- On the [colour page](https://we3io.github.io/token-kit-starter/#visual/colour), enter any of the three identity colours to see it on a swatch and a sample ticket. Vacant roles stay grayscale. Choose **Pick a colour** to update the 11-step OKLCH scale live, or mix from a hex value or saved swatch. Select a shade or harmony to test regular text, meaningful icons and a button label. The light and dark test backgrounds are editable in the palette dialog. **Save colour** keeps the swatch and moves the destination to the next empty identity role. You can also choose any role to revise it. For additional swatches, include a name and hex value on a separate line in the notes, such as `Primary link #215A48`.
-- The [fonts page](https://we3io.github.io/token-kit-starter/#visual/fonts) previews display, body and utility families in a headline, paragraph and time label. A named family previews with the fonts available in the browser. Attach a WOFF2 file to see a specific face. Attach a PNG, JPEG or WebP image for artwork or page specimens. The export includes those attachments. A clone can also reference its own mark as `image: 'assets/logo.svg'`. Use assets you have permission to distribute.
-- On the [typography page](https://we3io.github.io/token-kit-starter/#visual/typography), compare two scales using your own headline, paragraph and saved font families. Change the line length or test increased text spacing. **Save type proof** keeps the copy, scale and measure in your book.
-- On the [Photography page](https://we3io.github.io/token-kit-starter/#visual/photography), read how one brand principle shapes a workshop shoot, then use **Edit style card** to record your style, audience rationale and shot rules. Try the credited photograph or choose your own, adjust its framing across three crops, and try a palette treatment and a separate headline gradient. **Save photo proof** keeps a web-sized copy, its credit and your settings in the book. Use **Compare photo layers** to audition selective focus, frosted glass, a palette tint, grain and a circle mask on the same crop.
-- On the [Motion page](https://we3io.github.io/token-kit-starter/#visual/motion), try a confirmation, a change of step or a completion mark with your own result wording. Compare pace and easing, inspect the frames and try the still version. **Save motion proof** keeps your choices in the book. **Edit motion brief** records the brand principle behind the cue.
-- On the [Illustration page](https://we3io.github.io/token-kit-starter/#visual/illustration), compare a spot and a scene made from the same spool. Try an accent on the thread, then attach your own artwork to check it at 144 and 36 px on light and dark paper. Your book keeps the original file, text alternative and style notes.
-- On the [Graphic elements page](https://we3io.github.io/token-kit-starter/#visual/graphics), proof a motif as a header band or side margin on a repair ticket. Try a built-in shape in your primary colour, or upload a motif with its original colours. Save the seed, placement, paper and ticket heading with **Save graphic recipe**. Use **Edit motif notes and artwork** for the source file and its usage rules.
-- On the [Layout & geometry page](https://we3io.github.io/token-kit-starter/#visual/layout), set a lead story and two supporting details in a responsive 4-, 8- or 12-column frame. Compare equal panels with a wider lead, adjust density, and toggle column guides. Under **Find the space**, choose a term to see its definition and the matching space hatched on the first panel. Choose it again to clear the highlight. **Save layout proof** keeps your copy and choices in the downloaded book. **Edit layout notes** holds the rationale and any existing specimen.
-- On the [Icons page](https://we3io.github.io/token-kit-starter/#visual/icons), add up to 12 SVG or raster files, label their actions, and compare them at 16, 24 and 48 px on light and dark grounds. Try original colours, theme ink or a blend from your palette. **Save icon set** includes your files and labels in the downloaded book. Use **Edit family notes** for the source and drawing rules.
-- On the Logos & marks page, attach a header logo to compare its appearance on a light and a dark surface. The 16-pixel tab uses the same artwork until you attach a separate favicon. Both logo fields accept SVG, PNG, JPEG or WebP up to 1 MB each and travel with the downloaded book.
-- The optional [Product system](https://we3io.github.io/token-kit-starter/#product) includes a component recipe, a form rehearsal that uses its saved action label, a count chart with an exact-value table, a specialist type specimen and an accessibility review record. Each exercise saves separately. Review results start untested. **Edit page notes** keeps earlier wording and attachments alongside the proof.
-- A filled page means someone has contributed. Record review or approval in its notes if your process needs that distinction. Swatches document brand choices; mapping them into the website’s theme tokens is a separate implementation decision.
+The studies are playgrounds. Nothing you do in them is kept, until you hand it over. When something works, choose **Copy for your LLM** and paste the note into your chat. The note says what you chose and gives the exact entry for the book. The LLM questions the choice, then records it with what you compared.
+
+- **[Colour](https://we3io.github.io/token-kit-starter/#visual/colour):** pick a colour to update the 11-step OKLCH scale live, or mix from a hex value or a colour already in the book. Select a shade or a colour-wheel partner to test text, icons and a button label on light and dark. The note names the swatch and the role it would fill.
+- **[Fonts](https://we3io.github.io/token-kit-starter/#visual/fonts):** previews the display, body and utility families named in the book, in a headline, a paragraph and a time label.
+- **[Typography](https://we3io.github.io/token-kit-starter/#visual/typography):** compare two scales with your own headline and paragraph. Change the line length or test increased text spacing.
+- **[Photography](https://we3io.github.io/token-kit-starter/#visual/photography):** read how one brand principle shapes a workshop shoot. Try the credited photograph or one of your own, adjust its framing across three crops, and try a palette treatment and a headline shade. **Compare photo layers** auditions selective focus, frosted glass, a tint, grain and a circle mask.
+- **[Motion](https://we3io.github.io/token-kit-starter/#visual/motion):** try a confirmation, a change of step or a completion mark with your own wording. Compare pace and easing, inspect the frames and try the still version.
+- **[Illustration](https://we3io.github.io/token-kit-starter/#visual/illustration):** compare a spot and a scene made from the same spool, with or without a brand colour on the thread, at 144 and 36 px on light and dark paper.
+- **[Graphic elements](https://we3io.github.io/token-kit-starter/#visual/graphics):** proof a motif as a header band or side margin on a repair ticket, in your primary colour. Try other seeds to rearrange it.
+- **[Layout & geometry](https://we3io.github.io/token-kit-starter/#visual/layout):** set a lead story and two details in a 4-, 8- or 12-column frame. Compare equal panels with a wider lead, adjust density and toggle the guides. **Find the space** hatches each term on the first panel.
+- **[Icons](https://we3io.github.io/token-kit-starter/#visual/icons):** try up to 12 of your own icons, label their actions, and compare them at 16, 24 and 48 px in theme ink, their original colours or a palette blend.
+- **[Product system](https://we3io.github.io/token-kit-starter/#product):** a component recipe, a form rehearsal, a count chart with an exact-value table, a specialist type specimen and an accessibility review record.
+
+**Files** go in the repository, not the browser. Logos, favicons, font files, photographs, icons and artwork live in `docs/assets/<topic>/`, each with a record beside it, such as `logo.svg` with `logo.md`, saying where it came from. The page points at the path, and `npm run build` points the kit at it. `npm run assets -- docs/assets` checks the records. A file you choose in a study is only previewed. Give it to your LLM to keep it.
+
+## The book's format
+
+```js
+window.sketchbookContent = {
+  version: 2,
+  shared: {},
+  brands: [{
+    id: 'main', name: 'Long Way Home',
+    pages: {
+      about: { title: 'Long Way Home', notes: 'Walking routes for people who take the long way back.', languages: ['en', 'pt'],
+        translations: { pt: { title: 'O Caminho Mais Longo' } } },
+      typography: { title: 'Editorial type', typeStudy: { scale: 'editorial', measure: '60' },
+        tried: ['Compact scale: felt cramped for people reading on the walk home.'] },
+      logos: { title: 'Long Way Home', image: 'assets/logos/logo.svg' }
+    }
+  }]
+};
+```
+
+Each page takes `title` and `notes`, plus its study's entry (the note from **Copy for your LLM** gives it), `tried`, `showInBook` and `translations`. The topic IDs and chapter order are in [manual.js](manual.js). Every field has a home in the kit or the book ([KIT.md](../KIT.md#every-decision-has-a-home)).
 
 ## One brand or a family
 
-The clone starts with one stable book ID, `main`. Change its display name in `content.js`. The single-book interface needs no brand switcher. To add a second brand, add a book with its own ID. The switcher appears automatically. Keep IDs stable across edits. Themes belong to the project’s token kit and can vary within either brand.
+A new copy starts with one book, `main`. Change its display name in `content.js`. To add a second brand, add a book with its own ID, and the brand switcher appears. Keep IDs stable.
 
-In this example both books draw on the same palette page. Each owns its mission. Editing an inherited page in a book creates a local override. To resume inheritance, remove its entry (including any explicit `null`) from that book’s exported `pages` object and open the revised seed in a fresh browser profile.
+In this example both books draw on the same palette page. A brand's own page replaces a shared one. Remove it to inherit again.
 
 ```js
 window.sketchbookContent = {
@@ -43,7 +67,7 @@ window.sketchbookContent = {
 };
 ```
 
-Only named shared pages are inherited. A missing page shows its instructions. For the topic IDs, chapter order and editable prompts, see [manual.js](manual.js). Books exported from the first six-panel edition can still supply starting content.
+Only named shared pages are inherited. A missing page shows its instructions. Books from the first six-panel edition can still supply starting content.
 
 ## Adding references
 
@@ -53,6 +77,6 @@ Add a source once in [references.js](references.js), under the subject where rea
 
 ## Product exercise verification
 
-The 29 November 2026 browser check covered the five Product system lesson panels. Chrome automation exercised save, reload, export, form recovery and navigation from Visual identity. An axe-core 4.10.3 scan using WCAG A/AA rule tags through 2.2 reported zero violations in the five panels, including a separate dark chart check. The panels fitted a 320 CSS-pixel viewport with forced colours and reduced motion emulated. Human keyboard, screen-reader and participant reviews remain open.
+The 29 November 2026 browser check covered the five Product system lesson panels, when they still saved in the browser. An axe-core 4.10.3 scan using WCAG A/AA rule tags through 2.2 reported zero violations in the five panels, including a separate dark chart check. The panels fitted a 320 CSS-pixel viewport with forced colours and reduced motion emulated. Human keyboard, screen-reader and participant reviews remain open.
 
-On Website, **Compose from my brand pages** uses your mission, first invitation, mark, display type and primary colour when available. Changes to those source pages flow into the composition. The reading-edition switch controls a section’s own spread. A decision deliberately reused on another included spread still appears there.
+On Website, the proof composes from your mission, first invitation, mark, display type and primary colour when the book sets `websiteComposition: true`. Changes to those pages flow into the composition.

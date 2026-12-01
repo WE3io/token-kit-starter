@@ -49,7 +49,7 @@
 
 My project’s repository (optional):
 
-If I give a repository, work in it. Read what’s already there, record each choice in its docs/content.js, run npm run build, and show me the pages on its own site. Ask me before making that site public. If I leave it blank and you can use GitHub, offer once to make a repository from the starter. Otherwise, show me the pages at https://we3io.github.io/token-kit-starter/ and give me the exact page and entry to save.
+If I give a repository, work in it. Read what’s already there, record each choice in its docs/content.js, run npm run build, and show me the pages on its own site. Ask me before making that site public. If I leave it blank and you can use GitHub, offer once to make a repository from the starter. Otherwise, use https://we3io.github.io/token-kit-starter/ to show me the pages, keep my book in our conversation, and give me a complete docs/content.js when we pause.
 
 Start by asking who I’m building for and what I already have. Ask one question at a time. Begin with purpose if we’re starting from scratch. If I already have a brand, first record what’s decided and what’s open to change. If I bring a logo, a draft page or a decision I need to make today, jump there and return to earlier questions when they matter.
 
@@ -84,50 +84,7 @@ When I choose something, tell me where it belongs, why it fits and what it chang
       <div id="reference-list"></div>
     </section>
     <noscript>Enable JavaScript to fill in your sketchbook. The repository also includes a Markdown brand guide worksheet.</noscript>
-    <footer><p id="storage" role="status">Your edits are saved in this browser.</p><button id="export" type="button">Download book ↓</button></footer>
+    <footer><p>This book is read from <code>docs/content.js</code> in your project. Your LLM writes it as you talk. The studies are for trying things: their <strong>Copy for your LLM</strong> buttons hand a choice to the conversation.</p></footer>
   </main>
-  <dialog id="editor" aria-labelledby="edit-title">
-    <form id="form">
-      <h2 id="edit-title"></h2><p id="prompt"></p>
-      <p id="method"></p>
-      <div id="source-words" class="source-words" hidden></div>
-      <div id="role-fields"></div>
-      <label for="headline" id="headline-label"></label><input id="headline" maxlength="240">
-      <div id="craft-fields" hidden>
-        <label for="craft-board">References and the detail to borrow</label>
-        <textarea id="craft-board" rows="4" maxlength="5000" placeholder="Start with one source and your reason. Grow the board to 8–15."></textarea>
-        <label for="craft-tensions">Three to five tensions</label>
-        <textarea id="craft-tensions" rows="3" maxlength="2000" placeholder="Which quality are you leaning towards? Where would it go too far?"></textarea>
-        <label for="craft-limits">Anti-references</label>
-        <textarea id="craft-limits" rows="2" maxlength="2000" placeholder="Name a direction you rejected and why."></textarea>
-      </div>
-      <div id="photo-reason-field" hidden>
-        <label for="photo-reason">Why does this style fit your brand?</label>
-        <textarea id="photo-reason" rows="3" maxlength="1500" placeholder="Which principle matters here? Who should see it, and what detail will help them believe it?"></textarea>
-      </div>
-      <label for="notes" id="notes-label"></label><textarea id="notes" rows="4" maxlength="5000"></textarea>
-      <div id="drawing-alt-field" hidden>
-        <label for="drawing-alt">What does the drawing tell the reader?</label>
-        <input id="drawing-alt" maxlength="500" placeholder="Leave blank if the drawing is decorative.">
-      </div>
-      <div id="languages-field" hidden>
-        <label for="languages">Languages</label>
-        <input id="languages" maxlength="120" autocomplete="off" spellcheck="false" placeholder="en, pt" aria-describedby="languages-hint">
-        <p id="languages-hint">Language tags, the main language first, such as en, pt or pt-BR, en. With two or more, the book gets a language switcher, and each page can be written in each language.</p>
-      </div>
-      <div id="art-field" hidden><label for="art">Artwork or specimen</label><input id="art" type="file" accept="image/png,image/jpeg,image/webp">
-      <p id="file-hint"></p>
-      <label><input id="remove-art" type="checkbox"> Remove attached file</label>
-      <div id="favicon-field" hidden>
-        <label for="favicon">Separate favicon artwork (optional)</label>
-        <input id="favicon" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-describedby="favicon-hint">
-        <p id="favicon-hint">The tab uses your header logo until you add a separate symbol. Same formats and size limit as the header.</p>
-        <label><input id="remove-favicon" type="checkbox"> Remove separate favicon</label>
-      </div></div>
-      <label class="reader-choice"><input id="show-in-book" type="checkbox"> Include this page in the reading edition</label>
-      <div class="actions"><button type="submit">Save to book</button><button id="cancel" type="button">Cancel</button></div>
-      <button id="clear" class="quiet" type="button">Return to sketch</button>
-    </form>
-  </dialog>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Keep the original on the photographer's device. The exported book carries a display copy.
+// The study previews a smaller copy of your photograph. To keep it, give the file to your LLM for docs/assets/photography/.
 async function photoPreview(file) {
   if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 20_000_000)
     throw new Error('Choose a JPEG, PNG or WebP file up to 20 MB.');
@@ -109,7 +109,7 @@ function photoDirection() {
 
 function photoStudy(topic,page) {
   const saved = page.photoStudy || {};
-  let source = safeImage(page.image) ? page.image : '';
+  let source = safeImage(page.image) ? page.image : '', fileName = '';
   const lab = el('section','','photo-study');
   const roles = pageFor({id:'colour'})?.roles || {};
   const tokens = getComputedStyle(document.documentElement);
@@ -165,7 +165,7 @@ function photoStudy(topic,page) {
   const credit = textField('credit',240), origin = textField('source',500), alt = textField('alt',500);
   record.append(field('Photographer or creator',credit),field('Original source or URL',origin),
     field('Alt text · what should a reader know?',alt));
-  const save = el('button','Save photo proof'); save.id = 'save-photo-proof';
+  const save = el('button','Copy for your LLM'); save.id = 'save-photo-proof';
   const status = el('p'); status.id = 'photo-status'; status.setAttribute('role','status');
   const receipt = el('span'); receipt.id = 'photo-receipt'; receipt.setAttribute('role','status');
   const actions = el('div','','colour-controls'); actions.append(save,receipt);
@@ -195,23 +195,21 @@ function photoStudy(topic,page) {
     if (!file) return;
     upload.disabled = save.disabled = remove.disabled = true;
     try {
-      changeImage(await photoPreview(file));
+      changeImage(await photoPreview(file)); fileName = file.name;
       status.textContent = 'Photo ready. Check the crops and add the credit before saving.';
     } catch (error) { status.textContent = error.message; }
     finally { upload.disabled = save.disabled = remove.disabled = false; }
   };
-  remove.onclick = () => { changeImage(''); status.textContent = 'Photo removed from this proof. Save to update your book.'; upload.focus(); };
+  remove.onclick = () => { changeImage(''); fileName = ''; status.textContent = 'Photo removed from this proof.'; upload.focus(); };
   for (const input of [treatment,scrim,x,y,headline,alt]) input.oninput = draw;
   save.onclick = () => {
-    const updated = {...pageFor(topic)};
-    updated.photoStudy = {treatment:treatment.value,scrim:scrim.checked,x:Number(x.value),y:Number(y.value),headline:headline.value};
-    if (source) {
-      updated.image = source;
-      Object.assign(updated.photoStudy,{alt:alt.value,credit:credit.value,source:origin.value});
-    } else delete updated.image;
-    const stored = writePage(topic,updated);
-    render(); $('save-photo-proof').focus({preventScroll:true});
-    $('photo-receipt').textContent = stored ? 'Photography proof saved.' : 'Saved in this tab. Download your book to keep it.';
+    const photoStudy = {treatment:treatment.value,scrim:scrim.checked,x:Number(x.value),y:Number(y.value),headline:headline.value};
+    if (source) Object.assign(photoStudy,{alt:alt.value,credit:credit.value,source:origin.value});
+    const tried = source.startsWith('data:');
+    const values = {photoStudy};
+    if (source) values.image = tried ? 'assets/photography/' + fileName : source;
+    handToLLM('photography',$('photo-receipt'),'I chose the ' + treatment.selectedOptions[0].text.toLowerCase() + ' treatment' + (scrim.checked ? ' with a shade behind the headline' : '') + (source ? ', focused ' + x.value + '% across and ' + y.value + '% down' : '') + '.',
+      values,tried ? [fileName] : []);
   };
   lab.append(photoInkFilter(primary,secondary),fileRow,status,title,sampleCredit,
     el('p','Shift the framing toward the detail you want to keep. Duotone maps shadows to your primary colour and highlights to your secondary. The shade behind the headline can be switched on with any treatment.'),
