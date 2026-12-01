@@ -5,8 +5,8 @@ import { dirname, join } from 'node:path';
 
 export const NS = 'io.github.we3io.kit';
 export const TIERS = ['base', 'alias', 'component', 'book'];
-export const SCENARIOS = ['core', 'product', 'data', 'print', 'email', 'social', 'slides', 'contact', 'merch', 'specialist', 'family', 'modes'];
-export const TRANSFORMS = ['rampRoot', 'colour', 'fontFamily', 'typeScale', 'measure', 'motionScene', 'string', 'number', 'boolean', 'density', 'file', 'iconSet', 'book', 'asset', 'preview', 'note'];
+export const SCENARIOS = ['core', 'product', 'data', 'print', 'email', 'social', 'slides', 'contact', 'merch', 'specialist', 'family', 'modes', 'languages'];
+export const TRANSFORMS = ['rampRoot', 'colour', 'fontFamily', 'typeScale', 'measure', 'motionScene', 'string', 'number', 'boolean', 'density', 'file', 'iconSet', 'locale', 'book', 'asset', 'preview', 'note'];
 // The format's seven types and six composites, plus the kit's extension types.
 export const SPEC_TYPES = ['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'number', 'strokeStyle', 'border', 'transition', 'shadow', 'gradient', 'typography'];
 export const KIT_TYPES = ['fontStyle', 'file', 'string'];

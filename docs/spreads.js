@@ -1,13 +1,16 @@
 // A spread presents recorded decisions. Teaching examples and controls live below it.
-function brandSpread(topic,page) {
+// wordsLang is the language of the brand's words. The sketchbook's labels keep the page's own language.
+function brandSpread(topic,page,wordsLang) {
   const filled = has(page);
   const spread = el('section','','brand-spread');
+  const ui = node => { if (spread.lang) node.lang = document.documentElement.lang; return node; };
+  if (filled && wordsLang) spread.lang = wordsLang;
   spread.dataset.state = filled ? 'filled' : 'sketch';
   spread.dataset.subject = topic.id;
   const fonts = pageFor({id:'fonts'}) || {};
   const primary = colourStudy.hex(pageFor({id:'colour'})?.roles?.primary);
   if (filled && primary) spread.style.setProperty('--brand-accent',primary);
-  const label = el('small',filled ? topic.name : 'Sketch · '+topic.name);
+  const label = ui(el('small',filled ? topic.name : 'Sketch · '+topic.name));
   const feature = el('div','','spread-feature');
   const title = el('p',filled ? page.title || (page.websiteComposition && pageFor({id:'mission'})?.title) || topic.name : topic.label,'spread-title');
   if (filled) applyBookFace(title,'display',fonts);
@@ -31,7 +34,7 @@ function brandSpread(topic,page) {
     for (const ground of ['Light','Dark']) {
       const panel = el('figure'); panel.dataset.paper = ground;
       const mark = el('img'); mark.src = page.image; mark.alt = page.title || 'Brand mark';
-      panel.append(mark,el('figcaption',ground+' ground')); marks.append(panel);
+      panel.append(mark,ui(el('figcaption',ground+' ground'))); marks.append(panel);
     }
     feature.append(marks);
   } else image(page.image,page.illustrationAlt || page.photoStudy?.alt || page.title,'spread-image');
@@ -58,7 +61,7 @@ function brandSpread(topic,page) {
     for (const [key,label] of typeRoles) {
       if (!page.roles?.[key] && !(key === 'display' && page.font)) continue;
       const sample = el('p',page.roles?.[key] || page.title || 'Aa','spread-font');
-      applyBookFace(sample,key,page); feature.append(el('small',label),sample);
+      applyBookFace(sample,key,page); feature.append(ui(el('small',label)),sample);
     }
   }
   const notes = el('div','','spread-reading');
@@ -73,7 +76,7 @@ function brandSpread(topic,page) {
   const facts = el('dl','','spread-facts');
   function fact(name,value) {
     if (value === undefined || value === null || value === '') return;
-    const part = el('div'); part.append(el('dt',name),el('dd',String(value))); facts.append(part);
+    const part = el('div'); part.append(ui(el('dt',name)),el('dd',String(value))); facts.append(part);
   }
   if (page.craft) {
     fact('Annotated references',page.craft.board); fact('Tensions',page.craft.tensions); fact('Anti-references',page.craft.limits);
@@ -142,6 +145,8 @@ function topicGuidance(topic,page) {
     'Help me decide '+topic.name.toLowerCase()+' for '+(brand.name === 'My brand' ? 'my project' : brand.name)+'.',
     mission && 'Our stated mission: '+mission, audience && 'Our stated audience: '+audience,
     has(page) && 'I have already started this page. Ask which parts I have chosen and which are experiments.',
+    languages().length > 1 && 'We publish in '+languages().map(languageName).join(', ')+'. The first is the main language.',
+    translating() && 'I am writing this page in '+languageName(translating())+'. Help me keep our voice in that language rather than translating word for word.',
     page.title && 'Current entry: '+page.title,
     page.notes && 'Notes from this page: '+page.notes,
     Object.keys(page.roles || {}).length && 'Recorded roles: '+Object.entries(page.roles).map(([key,value])=>key+' = '+value).join(', '),

@@ -48,6 +48,16 @@ if (any(['social', 'profiles'])) scenarios.add('social');
 if (filled('decks')) scenarios.add('slides');
 if (filled('contact')) scenarios.add('contact');
 if (any(['hoodie', 'bottle', 'stickers'])) scenarios.add('merch');
+// Languages are BCP 47 tags, main first, from the About page: ['en', 'pt'] or "en, pt".
+// A tag must be well formed and name a language Intl knows ("english" is well formed but isn't one).
+const known = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' });
+const tagsOf = v => {
+  try {
+    const tags = Intl.getCanonicalLocales((Array.isArray(v) ? v : String(v ?? '').split(/[\s,]+/)).filter(Boolean));
+    return tags.every(t => /^[a-z]{2,3}(-|$)/.test(t) && known.of(t)) ? tags : null;
+  } catch { return null; }
+};
+if ((tagsOf(pages.about?.languages) ?? []).length > 1) scenarios.add('languages');
 const family = brands.filter(b => b !== main && b.pages?.colour?.roles);
 if (family.length) scenarios.add('family');
 
@@ -104,6 +114,7 @@ const EXT = { 'image/svg+xml': 'svg', 'image/png': 'png', 'image/jpeg': 'jpg', '
 const assets = [];
 const recordAssets = [];
 const bareFonts = [];
+const badLanguages = [];
 const writeAsset = (value, wanted, record) => {
   const m = typeof value === 'string' && value.match(/^data:([^;,]+)(;base64)?,(.*)$/s);
   if (!m) return value; // already a path or URL
@@ -169,6 +180,13 @@ const apply = (link, value, field, page) => {
     case 'string': target.$value = String(value); break;
     case 'number': if (Number.isNaN(Number(value))) return false; target.$value = Number(value); break;
     case 'boolean': { const values = target.$extensions?.[NS]?.values ?? { true: 'true', false: 'false' }; target.$value = values[String(Boolean(value))]; break; }
+    case 'locale': {
+      const tags = tagsOf(value);
+      if (!tags?.length) { badLanguages.push(String(value)); return false; }
+      target.default.$value = tags[0];
+      target.supported.$value = tags.join(' ');
+      break;
+    }
     case 'density': resolver.modifiers.density.default = value === 'roomy' ? 'comfortable' : value; return true;
     case 'file': { if (!isToken(target)) return false; const topic = field.split('.')[0]; target.$value = writeAsset(value, target.$value, recordFor(topic, page, `${page.title || topic} (${field.split('.').pop()})`)); break; }
     case 'iconSet': {
@@ -202,8 +220,9 @@ const apply = (link, value, field, page) => {
 };
 
 // ---------- walk the book's decisions ----------
-// Every page's own words, and whether it appears in the reading edition, live in the book.
+// Every page's own words, their translations, and whether it appears in the reading edition, live in the book.
 const BOOK_FIELDS = new Set(['title', 'notes', 'showInBook']);
+const inBook = key => BOOK_FIELDS.has(key) || key.startsWith('translations.');
 const homes = { kit: [], book: [], asset: [], preview: [], none: [] };
 const leaves = (obj, prefix) => Object.entries(obj).flatMap(([k, v]) => (isObj(v) ? leaves(v, `${prefix}.${k}`) : [[`${prefix}.${k}`, v]]));
 const applyPage = (topic, page) => {
@@ -213,7 +232,7 @@ const applyPage = (topic, page) => {
     let list = links.get(field);
     if (!list) { const parent = [...links.keys()].filter(f => field.startsWith(f + '.')).sort((a, b) => b.length - a.length)[0]; list = parent && links.get(parent); }
     if (!list) {
-      if (BOOK_FIELDS.has(key)) { homes.book.push(field); continue; }
+      if (inBook(key)) { homes.book.push(field); continue; }
       homes.none.push(field); continue;
     }
     let landed = false;
@@ -313,6 +332,7 @@ const lines = [
   `Generated from \`${bookPath}\` into \`${outDir}/\`, with \`kit.css\` (${built.count} custom properties). Scenarios: ${[...scenarios].join(', ')}.${family.length ? ` Brands: ${[main, ...family].map(b => b.name ?? b.id).join(', ')}.` : ''}`, '',
   `**Pieces:** ${counts.decided ?? 0} decided, ${counts.example ?? 0} still the catalogue's example, ${counts.book ?? 0} that live in the book.`, '',
   ...(bareFonts.length ? [`**Fonts named without a fallback:** ${bareFonts.join(', ')}. Without its file, a font falls back to the slot's example. Write the fallback after a comma, such as \`Fraunces, Georgia, serif\`.`, ''] : []),
+  ...(badLanguages.length ? [`**Languages not understood:** ${badLanguages.join('; ')}. Write BCP 47 tags, main first, such as \`en, pt\` or \`pt-BR, en\`.`, ''] : []),
   ...(missingFiles.length ? [`**Files not added yet:** ${missingFiles.map(p => `\`${p}\``).join(', ')}. Their groups stay empty until the book has the file; pages use the fallbacks meanwhile.`, ''] : []),
   ...(recordAssets.length ? [`**Assets written with their records:** ${recordAssets.map(a => `\`${a}\``).join(', ')}.`, ''] : []),
   `**Decisions found in the book:** ${homes.kit.length} landed in kit tokens, ${homes.book.length} live in the book, ${homes.asset.length} travel with their assets, ${homes.preview.length} were preview settings${homes.none.length ? `, and **${homes.none.length} ${homes.none.length === 1 ? 'has' : 'have'} no home yet**` : ''}.`, '',

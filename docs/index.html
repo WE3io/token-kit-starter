@@ -32,6 +32,7 @@
       <a class="repo-link" href="https://github.com/WE3io/token-kit-starter">GitHub repository <span aria-hidden="true">↗</span></a>
       <a id="read-link" href="#book">Read brand book</a>
     </nav>
+    <nav id="language-switch" class="language-switch" aria-label="Language" hidden><ul></ul></nav>
   </div></header>
   <main id="top" class="wrap">
     <div class="hero">
@@ -80,6 +81,7 @@ When I choose something, tell me where it belongs, why it fits and what it chang
     <form id="form">
       <h2 id="edit-title"></h2><p id="prompt"></p>
       <p id="method"></p>
+      <div id="source-words" class="source-words" hidden></div>
       <div id="role-fields"></div>
       <label for="headline" id="headline-label"></label><input id="headline" maxlength="240">
       <div id="craft-fields" hidden>
@@ -98,6 +100,11 @@ When I choose something, tell me where it belongs, why it fits and what it chang
       <div id="drawing-alt-field" hidden>
         <label for="drawing-alt">What does the drawing tell the reader?</label>
         <input id="drawing-alt" maxlength="500" placeholder="Leave blank if the drawing is decorative.">
+      </div>
+      <div id="languages-field" hidden>
+        <label for="languages">Languages</label>
+        <input id="languages" maxlength="120" autocomplete="off" spellcheck="false" placeholder="en, pt" aria-describedby="languages-hint">
+        <p id="languages-hint">Language tags, the main language first, such as en, pt or pt-BR, en. With two or more, the book gets a language switcher, and each page can be written in each language.</p>
       </div>
       <div id="art-field" hidden><label for="art">Artwork or specimen</label><input id="art" type="file" accept="image/png,image/jpeg,image/webp">
       <p id="file-hint"></p>

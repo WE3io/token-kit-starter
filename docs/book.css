@@ -19,6 +19,18 @@ a { color: inherit; }
 .bar a { font: bold .86rem var(--mono); text-underline-offset: .2em; }
 .bar .wordmark { display: flex; align-items: center; gap: .5rem; text-decoration: none; font-size: 1rem; }
 .brandmark { font-size: 2rem; line-height: 1; }
+/* The language switcher (COMPONENTS.md): the kit's languageSwitch tokens, in the header's typewriter type. */
+.bar { flex-wrap: wrap; }
+.bar > nav[aria-label="Book navigation"] { margin-inline-start: auto; }
+.language-switch ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--language-switch-gap); margin: 0; padding: 0; list-style: none; }
+.language-switch li + li { border-inline-start: 1px solid var(--language-switch-separator); padding-inline-start: var(--language-switch-gap); }
+.language-switch :is(a,[aria-current]) { display: inline-flex; align-items: center; min-height: var(--language-switch-min-target); font: bold .86rem var(--mono); }
+.language-switch a { color: var(--language-switch-link); }
+.language-switch [aria-current] { color: var(--language-switch-current); }
+.translation-status { margin: 0 0 .75rem; font: .86rem var(--mono); }
+.source-words { margin: 1rem 0; padding-inline-start: 1rem; border-inline-start: var(--line); }
+.source-words p { margin: .25rem 0; }
+.source-words .source-label { font: bold .86rem var(--mono); }
 .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; align-items: center; padding: clamp(2rem,6vw,4.5rem) 0 2rem; }
 h1, h2, h3 { margin: 0; line-height: 1; }
 h1 { font: 1000 clamp(3.6rem,8.5vw,6.8rem)/.85 var(--sketch-display); letter-spacing: -.085em; }

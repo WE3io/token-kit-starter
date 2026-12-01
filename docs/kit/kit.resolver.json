@@ -2,7 +2,7 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
   "name": "My brand kit",
   "version": "2025.10",
-  "description": "Generated from docs/content.js by npm run kit:book. Scenarios: core, modes.",
+  "description": "Generated from docs/content.js by npm run kit:book. Scenarios: core, modes, languages.",
   "sets": {
     "base": {
       "description": "Base values",
@@ -27,6 +27,9 @@
         },
         {
           "$ref": "base/marks.tokens.json"
+        },
+        {
+          "$ref": "base/locale.tokens.json"
         }
       ]
     },

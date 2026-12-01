@@ -1,8 +1,8 @@
 # Kit report: My brand
 
-Generated from `docs/content.js` into `docs/kit/`, with `kit.css` (422 custom properties). Scenarios: core, modes.
+Generated from `docs/content.js` into `docs/kit/`, with `kit.css` (432 custom properties). Scenarios: core, modes, languages.
 
-**Pieces:** 0 decided, 43 still the catalogue's example, 20 that live in the book.
+**Pieces:** 0 decided, 45 still the catalogue's example, 20 that live in the book.
 
 **Files not added yet:** `font.file.primary`, `motif.file`, `logo.file.primary`, `logo.file.favicon`, `illustration.example`. Their groups stay empty until the book has the file; pages use the fallbacks meanwhile.
 
@@ -34,7 +34,9 @@ Generated from `docs/content.js` into `docs/kit/`, with `kit.css` (422 custom pr
 | `image` Image treatments | base | example |  |
 | `image` Image colours | alias | example |  |
 | `image` Image colours | alias | example |  |
+| `languageSwitch` Language switcher | component | example |  |
 | `layout` Layout | base | example |  |
+| `locale` Languages | base | example |  |
 | `logo` Logo rules | base | example |  |
 | `logo` Logo colours | alias | example |  |
 | `logo` Logo colours | alias | example |  |

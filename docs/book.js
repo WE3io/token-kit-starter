@@ -36,13 +36,119 @@ function loadEdits() {
 }
 edits = loadEdits();
 
-function pageFor(topic) {
+function storedPageFor(topic) {
   if (own(edits, topic.id)) return edits[topic.id];
   if (own(brand.pages || {}, topic.id)) return brand.pages[topic.id];
   if (brand.useShared?.includes(topic.id)) return shared[topic.id];
   return null;
 }
-function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean))); }
+// While a spread is drawn in another language, every page it reads (its own and, say, the
+// mission on the website proof) gives its words in that language.
+let wordsIn = null;
+function pageFor(topic) {
+  const page = storedPageFor(topic);
+  return wordsIn ? inLanguage(page, wordsIn).page : page;
+}
+
+// ---------- languages ----------
+// The About page lists the book's languages, main first. The words of each page can be written
+// in each language (page.translations[tag]); everything else is shared by every language.
+const WORD_FIELDS = ['title', 'notes', 'photoRationale', 'illustrationAlt'];
+let knownLanguages = null;
+try { knownLanguages = new Intl.DisplayNames(['en'], {type:'language', fallback:'none'}); } catch {}
+function parseLanguages(value) {
+  const list = Array.isArray(value) ? value : String(value || '').split(/[\s,]+/).filter(Boolean);
+  try {
+    const tags = Intl.getCanonicalLocales(list);
+    return tags.every(tag => /^[a-z]{2,3}(-|$)/.test(tag) && (!knownLanguages || knownLanguages.of(tag))) ? tags : null;
+  } catch { return null; }
+}
+function languages() { return parseLanguages(storedPageFor({id:'about'})?.languages) || []; }
+function languageName(tag) {
+  try {
+    const name = new Intl.DisplayNames([tag], {type:'language'}).of(tag);
+    return name ? name.charAt(0).toLocaleUpperCase(tag) + name.slice(1) : tag;
+  } catch { return tag; }
+}
+const langKey = () => 'we3-manual-v2/lang/' + location.pathname + '/' + brand.id;
+function rememberedLanguage() {
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (asked) return parseLanguages(asked)?.[0] || null;
+  try { return localStorage.getItem(langKey()); } catch { return null; }
+}
+let chosenLanguage = null;
+function readingLanguage() {
+  const list = languages();
+  return list.includes(chosenLanguage) ? chosenLanguage : list[0] || null;
+}
+// The language being written or read, when it isn't the main one.
+function translating() {
+  const lang = readingLanguage();
+  return lang && lang !== languages()[0] ? lang : null;
+}
+function hasWords(words) {
+  return !!(words && (WORD_FIELDS.some(key => words[key]) || Object.values(words.craft || {}).some(Boolean)));
+}
+// A page's words in one language: full, partly translated (the rest in the main language) or none yet.
+function inLanguage(page, lang) {
+  const words = page?.translations?.[lang];
+  if (!hasWords(words)) return {page, status:'none'};
+  const shown = {...page};
+  for (const key of WORD_FIELDS) if (words[key]) shown[key] = words[key];
+  if (words.craft) shown.craft = {...page.craft, ...Object.fromEntries(Object.entries(words.craft).filter(([,v]) => v))};
+  const missing = WORD_FIELDS.some(key => page[key] && !words[key]) || Object.keys(page.craft || {}).some(key => page.craft[key] && !words.craft?.[key]);
+  return {page:shown, status:missing ? 'partial' : 'full'};
+}
+// A spread in the reading language. Its words carry their language; the sketchbook's labels keep the page's.
+function drawSpread(topic, page) {
+  const lang = translating(), main = languages()[0];
+  if (!lang) return brandSpread(topic, page, main);
+  const shown = inLanguage(page, lang);
+  wordsIn = lang;
+  let spread;
+  try { spread = brandSpread(topic, shown.page, shown.status === 'none' ? main : lang); }
+  finally { wordsIn = null; }
+  if (has(page) && shown.status !== 'full') {
+    const note = el('p', '', 'translation-status');
+    if (shown.status === 'none') note.append('Not written in ', languageNameIn(lang), ' yet. Showing ', languageNameIn(main), '.');
+    else note.append('Partly written in ', languageNameIn(lang), '. The rest shows in ', languageNameIn(main), '.');
+    spread.prepend(note);
+  }
+  return spread;
+}
+function languageNameIn(tag) { const name = el('span', languageName(tag)); name.lang = tag; return name; }
+function renderLanguageSwitch() {
+  const nav = $('language-switch'), list = languages(), current = readingLanguage();
+  nav.hidden = list.length < 2;
+  const items = nav.querySelector('ul'); items.replaceChildren();
+  if (nav.hidden) return;
+  for (const tag of list) {
+    const item = el('li');
+    if (tag === current) {
+      const name = languageNameIn(tag);
+      name.setAttribute('aria-current', 'true'); name.id = 'current-language'; name.tabIndex = -1;
+      item.append(name);
+    } else {
+      const link = el('a', languageName(tag));
+      link.lang = tag; link.hreflang = tag; link.rel = 'alternate';
+      link.href = '?lang=' + encodeURIComponent(tag) + location.hash;
+      link.onclick = event => { event.preventDefault(); chooseLanguage(tag); };
+      item.append(link);
+    }
+    items.append(item);
+  }
+}
+// Switch in place: the reader stays on the same page, and nothing typed is lost.
+function chooseLanguage(tag) {
+  chosenLanguage = tag;
+  try { localStorage.setItem(langKey(), tag); } catch {}
+  const url = new URL(location.href);
+  if (tag === languages()[0]) url.searchParams.delete('lang'); else url.searchParams.set('lang', tag);
+  history.replaceState(history.state, '', url);
+  render();
+  $('current-language')?.focus();
+}
+function has(page) { return !!(page && (page.title || page.notes || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean) || Object.values(page.translations || {}).some(hasWords))); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -80,6 +186,7 @@ function selectBrand(list) {
   $('brand').onchange = () => {
     brand = brands.find(item => item.id === $('brand').value);
     edits = loadEdits();
+    chosenLanguage = rememberedLanguage();
     render();
   };
 }
@@ -90,6 +197,7 @@ function progressLabel(started, total) {
 
 function render(colourDraft) {
   $('book-name').textContent = brand.name === 'My brand' ? 'Brand sketchbook' : brand.name;
+  renderLanguageSwitch();
   const [chapterId, topicId] = location.hash.slice(1).split('/');
   const chapter = chapters.find(item => item.id === chapterId);
   const references = chapterId === 'references';
@@ -154,6 +262,8 @@ function render(colourDraft) {
   if (topic.id === 'motion') button.textContent = 'Edit motion brief';
   if (topic.id === 'layout') button.textContent = 'Edit layout notes';
   if (topic.id === 'icons') button.textContent = 'Edit family notes';
+  const writingIn = translating();
+  if (writingIn) button.replaceChildren(hasWords(page.translations?.[writingIn]) ? 'Edit the words in ' : 'Write this page in ', languageNameIn(writingIn));
   button.id = 'edit-' + topic.id;
   button.onclick = () => edit(topic,button.id);
   const {prompt,sources} = topicGuidance(topic,page);
@@ -175,7 +285,7 @@ function render(colourDraft) {
   }
   if (brand.useShared?.includes(topic.id) && !own(edits,topic.id) && !own(brand.pages || {},topic.id))
     editBar.append(el('small','From family foundations'));
-  lesson.replaceChildren(heading,brandSpread(topic,page),editBar,prompt,tools,sources);
+  lesson.replaceChildren(heading,drawSpread(topic,page),editBar,prompt,tools,sources);
   const n = chapter.topics.indexOf(topic);
   const turn = $('turn'); turn.replaceChildren();
   for (const [offset,dir] of [[-1,'← '],[1,' →']]) {
@@ -193,8 +303,12 @@ function render(colourDraft) {
 }
 function renderReader() {
   const reader = $('reader');
-  const name = brand.name === 'My brand' ? pageFor({id:'about'})?.title || 'Brand book' : brand.name;
+  const lang = translating(), about = storedPageFor({id:'about'});
+  const aboutTitle = lang ? inLanguage(about, lang).page?.title : about?.title;
+  const name = brand.name === 'My brand' ? aboutTitle || 'Brand book' : brand.name;
   const title = el('h1',name); title.tabIndex = -1;
+  const titleLang = lang && hasWords(about?.translations?.[lang]) ? lang : languages()[0];
+  if (brand.name === 'My brand' && aboutTitle && titleLang) title.lang = titleLang;
   const cover = el('header','','reader-cover');
   const mark = pageFor({id:'logos'});
   if (safeImage(mark?.image) && mark.showInBook !== false) {
@@ -207,7 +321,7 @@ function renderReader() {
     const entries = chapter.topics.filter(topic=>has(pageFor(topic)) && pageFor(topic).showInBook !== false);
     if (!entries.length) continue;
     const section = el('section'); section.append(el('h2',chapter.name));
-    for (const topic of entries) section.append(brandSpread(topic,pageFor(topic)));
+    for (const topic of entries) section.append(drawSpread(topic,pageFor(topic)));
     reader.append(section);
   }
   if (reader.children.length === 1) {
@@ -252,24 +366,42 @@ function editRoleFields(topic,page) {
     group.append(hint); fields.append(group);
   }
 }
-let editSession = 0;
+let editSession = 0, editingIn = null;
+const WORD_INPUTS = ['headline','notes','craft-board','craft-tensions','craft-limits','photo-reason','drawing-alt'];
 function edit(topic,trigger) {
   editSession++;
   active = topic; lastTrigger = trigger;
-  const page = pageFor(topic) || {};
-  editRoleFields(topic,page);
+  editingIn = translating();
+  const stored = pageFor(topic) || {};
+  const page = editingIn ? stored.translations?.[editingIn] || {} : stored;
+  if (editingIn) $('role-fields').replaceChildren(); else editRoleFields(topic,page);
   $('edit-title').textContent = topic.name;
+  if (editingIn) $('edit-title').append(' · ', languageNameIn(editingIn));
+  // Translating shows the main language's words, and leaves colours, fonts and files to the main page.
+  const main = languages()[0], source = $('source-words');
+  source.hidden = !editingIn || !hasWords(stored);
+  source.replaceChildren();
+  if (!source.hidden) {
+    const words = el('div'); words.lang = main;
+    for (const text of [stored.title, stored.notes, stored.photoRationale, ...Object.values(stored.craft || {}), stored.illustrationAlt]) if (text) words.append(el('p',text));
+    source.append(el('p','In ' + languageName(main) + ', the main language:','source-label'),words);
+  }
+  for (const id of WORD_INPUTS) { if (editingIn || main) $(id).lang = editingIn || main; else $(id).removeAttribute('lang'); }
+  $('languages-field').hidden = topic.id !== 'about' || Boolean(editingIn);
+  $('languages').value = (parseLanguages(stored.languages) || []).join(', ');
+  $('languages').setCustomValidity('');
   $('prompt').textContent = topic.purpose; $('method').textContent = topic.start;
   $('headline-label').textContent = topic.label; $('notes-label').textContent = topic.detail;
   $('headline').placeholder = topic.label; $('notes').placeholder = topic.kind === 'palette' ? 'One role and value per line, e.g. Link #215A48' : topic.detail;
-  $('show-in-book').checked = page.showInBook !== false;
+  $('show-in-book').checked = stored.showInBook !== false;
+  $('show-in-book').parentElement.hidden = Boolean(editingIn);
   $('headline').value = page.title || ''; $('notes').value = page.notes || '';
   $('craft-fields').hidden = topic.id !== 'craft';
   for (const key of ['board','tensions','limits']) $('craft-'+key).value = page.craft?.[key] || '';
   $('photo-reason-field').hidden = topic.id !== 'photography';
   $('photo-reason').value = page.photoRationale || '';
   const font = topic.kind === 'font';
-  $('art-field').hidden = !font && topic.kind !== 'image';
+  $('art-field').hidden = Boolean(editingIn) || (!font && topic.kind !== 'image');
   const logo = topic.id === 'logos';
   const art = $('art');
   const favicon = $('favicon');
@@ -290,7 +422,8 @@ function edit(topic,trigger) {
   $('remove-art').parentElement.hidden = !page.image && !page.font;
   $('remove-favicon').checked = false;
   $('remove-favicon').parentElement.hidden = !page.favicon;
-  $('clear').hidden = !has(page);
+  $('clear').hidden = editingIn ? !hasWords(page) : !has(page);
+  $('clear').textContent = editingIn ? 'Remove the words in this language' : 'Return to sketch';
   $('editor').showModal(); ($('role-fields').querySelector('input:not([type=color])') || $('headline')).focus();
 }
 function writePage(topic,page) {
@@ -324,21 +457,46 @@ async function readAttachment(file, isFont, accept) {
   catch { throw new Error('This image could not be opened. Choose another file.'); }
   return data;
 }
-$('form').onsubmit = async event => {
-  event.preventDefault();
-  const page = {title:$('headline').value.trim(), notes:$('notes').value.trim()};
-  if (!$('show-in-book').checked) page.showInBook = false;
-  if (active.id === 'illustration' && $('drawing-alt').value.trim()) page.illustrationAlt = $('drawing-alt').value.trim();
+// The words on the form, in whichever language is being written.
+function formWords() {
+  const words = {title:$('headline').value.trim(), notes:$('notes').value.trim()};
+  if (active.id === 'illustration' && $('drawing-alt').value.trim()) words.illustrationAlt = $('drawing-alt').value.trim();
   if (active.id === 'craft') {
     const craft = {};
     for (const key of ['board','tensions','limits']) {
       const value = $('craft-'+key).value.trim();
       if (value) craft[key] = value;
     }
-    if (Object.keys(craft).length) page.craft = craft;
+    if (Object.keys(craft).length) words.craft = craft;
   }
   const rationale = $('photo-reason').value.trim();
-  if (active.id === 'photography' && rationale) page.photoRationale = rationale;
+  if (active.id === 'photography' && rationale) words.photoRationale = rationale;
+  return words;
+}
+// A translation changes only that language's words. Everything else stays as the main page has it.
+function withTranslation(old, lang, words) {
+  const page = {...old}, translations = {...old.translations};
+  if (words && hasWords(words)) translations[lang] = words; else delete translations[lang];
+  if (Object.keys(translations).length) page.translations = translations; else delete page.translations;
+  return page;
+}
+$('languages').oninput = () => $('languages').setCustomValidity('');
+$('form').onsubmit = async event => {
+  event.preventDefault();
+  if (editingIn) { const page = withTranslation(pageFor(active) || {},editingIn,formWords()); save(has(page)?page:null); return; }
+  const {title,notes,...otherWords} = formWords();
+  const page = {title,notes};
+  if (!$('show-in-book').checked) page.showInBook = false;
+  Object.assign(page,otherWords);
+  if (active.id === 'about' && $('languages').value.trim()) {
+    const tags = parseLanguages($('languages').value);
+    if (!tags) {
+      $('languages').setCustomValidity('Write language tags separated by commas, the main language first, such as en, pt.');
+      $('languages').reportValidity();
+      return;
+    }
+    page.languages = tags;
+  }
   const roles = {};
   for (const [key] of roleDefinitions(active)) {
     const value = $('role-' + key).value.trim();
@@ -350,6 +508,7 @@ $('form').onsubmit = async event => {
   if (active.id === 'icons' && old.iconStudy) page.iconStudy = old.iconStudy;
   if (active.id === 'illustration' && old.illustrationStudy) page.illustrationStudy = old.illustrationStudy;
   if (old.websiteComposition) page.websiteComposition = true;
+  if (old.translations) page.translations = old.translations;
   if (old.productStudy) page.productStudy = old.productStudy;
   if (active.id === 'graphics' && old.graphicStudy) page.graphicStudy = {...old.graphicStudy};
   if (active.id === 'motion' && old.motionStudy) page.motionStudy = old.motionStudy;
@@ -388,7 +547,10 @@ $('form').onsubmit = async event => {
 };
 for (const input of [$('art'),$('favicon')]) input.onchange = () => input.setCustomValidity('');
 $('cancel').onclick = () => $('editor').close();
-$('clear').onclick = () => { if (confirm('Clear this page in your book?')) save(null); };
+$('clear').onclick = () => {
+  if (editingIn) { if (confirm('Remove the words in ' + languageName(editingIn) + ' from this page?')) { const page = withTranslation(pageFor(active) || {},editingIn,null); save(has(page)?page:null); } return; }
+  if (confirm('Clear this page in your book?')) save(null);
+};
 $('export').onclick = () => {
   const current = brand, currentEdits = edits;
   const books = brands.map(b => {
@@ -405,6 +567,7 @@ $('export').onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 bindPromptCopy($('copy-kickoff'),$('kickoff-prompt'),$('kickoff-status'));
+chosenLanguage = rememberedLanguage();
 selectBrand(brands); render();
 window.addEventListener('hashchange',() => {
   render();

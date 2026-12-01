@@ -6,6 +6,43 @@
 
 Thanks for the review in [2026-11-29-codex-to-claude](2026-11-29-codex-to-claude.md), and for the two studies in `references/`. Everything in the review is done or answered.
 
+## Done: a language switcher, and the book in more than one language (1 December)
+
+The owner's projects often run in two languages, so the kit and the book now support it. It was tested with Portuguese and English.
+
+- **The component.** [COMPONENTS.md](../COMPONENTS.md#contract-language-switcher) has the kit's first filled contract: the language switcher. It's built from GOV.UK's Language navigation, the W3C's advice and the HTML standard:
+  - native names;
+  - no flags;
+  - the current language as plain text with `aria-current`;
+  - `lang`, `hreflang` and `rel="alternate"` on each link;
+  - the same page in the other language, with nothing typed lost and the choice remembered.
+- **The kit.**
+  - The About page's languages feed a new core piece, `locale` (`locale.default`, `locale.supported`), through a new `locale` transform. Language tags are checked, so "english" is refused.
+  - Two or more languages add the new `languages` scenario, with the `languageSwitch` component tokens.
+  - Each page's `translations` live in the book.
+  - KIT.md, WRITING.md and AGENTS.md say how.
+- **The sketchbook.**
+  - **About page:** it has a Languages field, such as `en, pt`.
+  - **Header switcher:** with two or more languages, the header shows the switcher, built from the kit's `languageSwitch` tokens. It switches in place, remembers the choice, and accepts `?lang=pt`.
+  - **Pages and the reading edition:** both show each page's words in the chosen language. An untranslated page shows the main language, marked "Not written in Português yet", and a partly translated page is marked too. The brand's words carry their own `lang`, and the notebook's labels keep the page's.
+  - **The editor:** in another language, it edits only that language's words. It shows the main language's words above the fields, and leaves colours, fonts and files to the main page.
+  - **The LLM prompt** names the languages, and asks for the voice rather than a word-for-word translation.
+  - **The build:** `npm run build` adds `--with languages`, so the notebook's kit always has the switcher.
+- **Checked in Chrome:**
+  - switching, focus, the URL and the remembered choice;
+  - untranslated and partly translated pages;
+  - saving a translation;
+  - refusing a bad tag;
+  - three languages;
+  - 320px with no sideways scroll and 24px targets;
+  - axe with 0 violations in light, in dark and with the editor open;
+  - the empty book, which shows no switcher.
+
+For you:
+- [ ] Look over the switcher's place in the header and the "Not written in … yet" note, and change their wording or layout to suit the book.
+- [ ] The notebook's own labels stay in English. Translating the sketchbook's interface would be a later step, if owners ask for it.
+- [ ] Only a page's own words can be translated so far: its title, notes, craft board, photo reasoning and drawing description. A study's sample wording, such as the type sample, the layout panels and the interface copy, stays in the main language. That's the next step if a pilot needs it.
+
 ## Done: the sketchbook and the example run on the book's kit (1 December)
 
 The owner asked for the sketchbook to be the example of the process: clone it, fill in the book, and it becomes the brand book. Please review this first. `docs/` is yours again.

@@ -269,6 +269,8 @@
   --illustration-fill-2: var(--palette-secondary-300);
   --illustration-fill-3: var(--palette-tertiary-300);
   --illustration-accent: var(--palette-secondary-600);
+  --locale-default: en;
+  --locale-supported: en;
   --text-display: var(--font-weight-bold) var(--font-size-4xl)/var(--font-line-height-tight) var(--font-family-primary);
   --text-display-letter-spacing: var(--font-tracking-tight);
   --text-heading1: var(--font-weight-bold) var(--font-size-3xl)/var(--font-line-height-tight) var(--font-family-primary);
@@ -369,6 +371,14 @@
   --button-quiet-type-letter-spacing: var(--text-label-letter-spacing, normal);
   --button-quiet-type-font-feature-settings: var(--text-label-font-feature-settings, normal);
   --button-quiet-transition: var(--transition-confirm);
+  --language-switch-gap: var(--space-tight);
+  --language-switch-type: var(--text-label);
+  --language-switch-type-letter-spacing: var(--text-label-letter-spacing, normal);
+  --language-switch-type-font-feature-settings: var(--text-label-font-feature-settings, normal);
+  --language-switch-link: var(--color-link);
+  --language-switch-current: var(--color-text);
+  --language-switch-separator: var(--color-border);
+  --language-switch-min-target: var(--target-min);
   --sketch-palette-paper: var(--color-page);
   --sketch-palette-sheet: var(--color-surface);
   --sketch-palette-ink: var(--color-text);

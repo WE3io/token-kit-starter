@@ -100,5 +100,46 @@
       "$deprecated": "Use button.secondary. Kept to show how the format retires a token.",
       "$extends": "{button.secondary}"
     }
+  },
+  "languageSwitch": {
+    "$description": "The language switcher: a labelled list of links to the same page in each language. The current language is plain text, every language is named in itself, and there are no flags. See COMPONENTS.md.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Language switcher",
+        "tier": "component",
+        "scenarios": [
+          "languages"
+        ],
+        "decidedBy": [
+          "about"
+        ],
+        "status": "example"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.tight}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{text.label}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.link}"
+    },
+    "current": {
+      "$type": "color",
+      "$value": "{color.text}",
+      "$description": "The current language: plain text, marked with aria-current, not a link."
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{color.border}"
+    },
+    "minTarget": {
+      "$type": "dimension",
+      "$value": "{target.min}"
+    }
   }
 }

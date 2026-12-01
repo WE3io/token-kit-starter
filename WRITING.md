@@ -127,6 +127,12 @@ Short strings grow the most, so buttons, tabs and labels need flexible widths. �
 
 **Write so it translates.** Avoid idioms and metaphors, which are “difficult for translation” (Google). Keep sentences whole rather than assembling them from fragments, because word order changes between languages.
 
+**A brand in more than one language:**
+- **List the languages on the About page**, with the main one first, such as `en, pt`. With two or more, the sketchbook shows a language switcher, and the kit adds the switcher's tokens ([COMPONENTS.md](COMPONENTS.md#contract-language-switcher)).
+- **Write the main language first.** Then add each page's words in the other languages. A page that isn't translated yet shows the main language, marked as such.
+- **Give the voice and vocabulary a version in each language.** A voice translated word for word rarely sounds like the brand. Write the preferred and avoided words for each language, and have a native speaker read them aloud.
+- **Name each language in itself:** “Português”, never a flag.
+
 **Right-to-left scripts.** For Arabic, Hebrew, Persian and Urdu:
 - Set the direction in the markup: “Add dir="rtl" to the html tag any time the overall document direction is right-to-left.” The W3C advises: “Never use CSS to apply the base direction” ([W3C](https://www.w3.org/International/questions/qa-html-dir)).
 - Use `dir="auto"` on form fields and on text people enter.
@@ -143,6 +149,7 @@ Use curly quotes and apostrophes, en dashes for ranges, true ellipses and non-br
 - **Words aren't tokens.** Keep the voice principles, tone table and vocabulary list as a document beside the kit, for example `brand/voice.md`, and point to it from the start page.
 - **Component contracts include their words** ([COMPONENTS.md](COMPONENTS.md)): the default label, the error messages and the empty state. A component without its copy isn't finished.
 - **Keep strings out of layouts** wherever a product will be translated, so translators can work on them without touching markup.
+- **Languages are tokens; translations aren't.** `locale.default` and `locale.supported` hold the language tags for pages and apps. Each page's translated words live in the book.
 
 **Prompt for a coding assistant**
 

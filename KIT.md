@@ -53,6 +53,7 @@ Every piece names the scenarios that need it and the sketchbook page that decide
 | **specialist** | Specialist content | Maths and script fallback families |
 | **family** | More than one brand | A brand context per brand, overriding its hues |
 | **modes** | Always, unless removed | A more-contrast version of each theme |
+| **languages** | The About page lists two or more languages | The language switcher's tokens ([COMPONENTS.md](COMPONENTS.md#contract-language-switcher)). `locale.default` and `locale.supported` are in core. |
 
 ## The empty book is the sketch
 
@@ -74,7 +75,7 @@ Each saved field in the sketchbook lands in one of four homes:
 | Home | What lives there | Example |
 | --- | --- | --- |
 | **Kit token** | Decisions with a job on a page | The primary colour, the type scale, the motion study's pace and easing, the icon colour mode |
-| **Book** | Words and reasoning | Purpose, positioning, interface copy, the craft board, each study's sample wording |
+| **Book** | Words and reasoning | Purpose, positioning, interface copy, the craft board, each study's sample wording, and each page's words in other languages |
 | **Asset** | Files and what travels with them | A photograph's focal point, alt text, credit and source, in its record |
 | **Preview** | Settings that change only the sketchbook's preview | The layout study's frame width |
 
@@ -88,6 +89,7 @@ A piece declares what fills it with `fedBy`: the sketchbook field and how it lan
 | `typeScale`, `measure` | Computes the size scale, fluid web sizes and reading width |
 | `motionScene` | Writes the chosen pace and easing into the named transition |
 | `density` | Sets the default density |
+| `locale` | Sets the main language and the full list from the About page's language tags |
 | `file`, `iconSet` | Writes attachments to the asset folder and points the tokens at them |
 | `book`, `asset`, `preview`, `note` | Records where the decision lives |
 

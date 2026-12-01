@@ -1,0 +1,34 @@
+{
+  "locale": {
+    "$description": "The languages the brand publishes in, as BCP 47 tags. Pages set <html lang> from them; apps list them as supported locales.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Languages",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "about"
+        ],
+        "fedBy": [
+          {
+            "field": "about.languages",
+            "as": "locale"
+          }
+        ],
+        "status": "example"
+      }
+    },
+    "default": {
+      "$type": "string",
+      "$value": "en",
+      "$description": "The main language. Untranslated words fall back to it."
+    },
+    "supported": {
+      "$type": "string",
+      "$value": "en",
+      "$description": "Every language, main first, separated by spaces. Two or more add the language switcher (scenario: languages)."
+    }
+  }
+}

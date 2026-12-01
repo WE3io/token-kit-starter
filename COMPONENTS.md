@@ -131,6 +131,49 @@ Write one contract for each component before it's built. It's the brief a person
   200% zoom; reduced motion; a screen reader pass.
 ```
 
+## Contract: language switcher
+
+A filled contract, for when people can read the same pages in more than one language. When the About page lists two or more languages, `npm run kit:book` adds the `languages` scenario, with the switcher's tokens. The sketchbook uses this switcher in its header.
+
+- **Job:** to take the reader to the same page in another language. GOV.UK: “Do not use this component unless you can provide all the same key information on a page in another language” ([Language navigation](https://design-system.service.gov.uk/components/language-navigation/), a component in trial). It isn't for choosing a country, a currency or a reading level.
+- **Built on:** native elements, with no ARIA widget. It's a `<nav aria-label="Language">` holding a list. Every other language is a link, and the current one is plain text. When the list is too long for the header, put it behind a [disclosure button](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/). Don't use a menu, because menus are for actions.
+- **Anatomy:**
+  - **the list:** `languageSwitch.gap` between items and `languageSwitch.type` for the text;
+  - **each link:** `languageSwitch.link`, underlined, with the kit's focus ring;
+  - **the current language:** `languageSwitch.current`, as plain text rather than a link;
+  - **an optional separator:** `languageSwitch.separator`;
+  - **each target:** at least `languageSwitch.minTarget`.
+- **States:** resting, hover, focus and current. There's no disabled state. If a page doesn't exist in a language, leave that language out, or link to the nearest page in it and say so.
+- **Sizes and density:** the same in comfortable and compact. Targets are at least 24px (WCAG 2.5.8). At 320px the list wraps rather than scrolling.
+- **Keyboard:** Tab reaches each link, and Enter follows it. The current language isn't a tab stop.
+- **Screen reader:**
+  - The landmark is named “Language”.
+  - The current language has `aria-current="true"`.
+  - Each name carries its own `lang`, such as `lang="pt"` on “Português”, so a screen reader pronounces it in that language ([WCAG 3.1.2 Language of Parts](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html)).
+  - Each link has `rel="alternate"` and `hreflang`. The HTML standard calls `hreflang` “purely advisory” ([links](https://html.spec.whatwg.org/multipage/links.html)).
+- **Motion:** none.
+- **Content:**
+  - **Name each language in itself.** GOV.UK: “Use the native name of each language, such as Cymraeg for Welsh.” Start with a capital, as in a list of names: “Português”, not “português”.
+  - **No flags.** The W3C: “Don't use flags to indicate languages! Flags represent countries, not languages” ([Indicating the language of a link destination](https://www.w3.org/International/questions/qa-link-lang)).
+  - **Short codes** such as “PT” are only for tight spaces, and need the full name as visually hidden text.
+- **Behaviour:**
+  - **Stay on the same page.** Switching takes the reader to the same page in the other language. GOV.UK notes that “some users often switch languages throughout their journey as a way to check their understanding of a page”.
+  - **Keep what was typed.** GOV.UK: “Make sure the user does not lose any data they’ve entered when they navigate to another language.”
+  - **Remember the choice.** The W3C says to give readers “the opportunity to remember that choice and serve up subsequent pages in that language, overriding their browser settings” ([Guiding users to translated pages](https://www.w3.org/International/questions/qa-site-conneg)).
+  - **Keep it in one place.** GOV.UK: “Use the same placement throughout your service in all languages.” For a whole site, that's the header. For a few translated pages, it goes after the `h1`.
+- **The page around it:**
+  - `<html lang>` matches the page's language ([WCAG 3.1.1 Language of Page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html)).
+  - A `<link rel="alternate" hreflang>` in the head lists every version for search engines ([Google's guide](https://developers.google.com/search/docs/specialty/international/localized-versions)).
+  - The kit's `locale.default` and `locale.supported` hold the tags.
+  - A language that reads right to left needs `dir="rtl"`, and the layout must be checked in it.
+- **Checks:**
+  - no automated violations, and a keyboard path;
+  - every name has the right `lang`;
+  - contrast in both themes;
+  - the list wraps at 320px and at 200% zoom;
+  - switching in the middle of a form keeps what was typed;
+  - the longest name fits, such as “Português (Brasil)”.
+
 ## Generate components with an agent
 
 1. **Set the foundations first.** Colour roles, text styles, spacing, shapes, focus and motion must be approved before any component is built.
@@ -185,6 +228,7 @@ We ran axe-core in Chrome against the WCAG 2.2 A and AA rules. Both themes had *
 - **Patterns:** the [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/).
 - **Forms:** the [GOV.UK Design System](https://design-system.service.gov.uk/) and its [validation pattern](https://design-system.service.gov.uk/patterns/validation/); NN/g's [errors in forms](https://www.nngroup.com/articles/errors-forms-design-guidelines/); Luke Wroblewski's [inline validation study](https://alistapart.com/article/inline-validation-in-web-forms/).
 - **Feedback:** [Carbon notifications](https://carbondesignsystem.com/components/notification/usage/); Scott O'Hara's [accessible toasts](https://www.scottohara.me/blog/2019/07/08/a-toast-to-a11y-toasts.html); WCAG [4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) and [2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html).
+- **Languages:** GOV.UK's [Language navigation](https://design-system.service.gov.uk/components/language-navigation/); the W3C's [Internationalization articles](https://www.w3.org/International/articlelist), including [Text size in translation](https://www.w3.org/International/articles/article-text-size).
 - **Behaviour libraries and native research:** [React Aria](https://react-spectrum.adobe.com/react-aria/), [Radix Primitives](https://www.radix-ui.com/primitives), [Base UI](https://base-ui.com/), [Ariakit](https://ariakit.org/) and [Open UI](https://open-ui.org/).
 
 ## In the token files
@@ -193,3 +237,4 @@ We ran axe-core in Chrome against the WCAG 2.2 A and AA rules. Both themes had *
 - **Sizes and density:** control heights, insets and targets for comfortable and compact.
 - **Composite types:** DTCG's `border`, `shadow` and `typography` types fit component parts well.
 - **Contracts** live beside the components, as documents, not tokens.
+- **Languages:** `locale.default` and `locale.supported` come from the About page. With two or more, the kit adds the switcher's tokens, such as `languageSwitch.link` and `languageSwitch.current`.

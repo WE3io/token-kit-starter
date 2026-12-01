@@ -27,6 +27,9 @@
         },
         {
           "$ref": "base/marks.tokens.json"
+        },
+        {
+          "$ref": "base/locale.tokens.json"
         }
       ]
     },
