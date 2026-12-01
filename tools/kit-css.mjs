@@ -21,17 +21,24 @@ const MEDIA = {
 const GENERIC = ['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'math', 'emoji', 'fangsong'];
 const WEIGHTS = { thin: 100, hairline: 100, 'extra-light': 200, 'ultra-light': 200, light: 300, normal: 400, regular: 400, book: 400, medium: 500, 'semi-bold': 600, 'demi-bold': 600, bold: 700, 'extra-bold': 800, 'ultra-bold': 800, black: 900, heavy: 900, 'extra-black': 950, 'ultra-black': 950 };
 
+// A damped spring (stiffness, damping, mass) sampled into a CSS linear() curve, plus how long it takes to settle.
+export function springCurve({ stiffness = 170, damping = 26, mass = 1 } = {}) {
+  let x = 0, v = 0, t = 0; const dt = 1 / 1000, trace = [];
+  while (t < 5) {
+    const a = (-stiffness * (x - 1) - damping * v) / mass;
+    v += a * dt; x += v * dt; t += dt; trace.push(x);
+    if (Math.abs(x - 1) < 0.001 && Math.abs(v) < 0.001) break;
+  }
+  const samples = 32, points = Array.from({ length: samples + 1 }, (_, i) => (i === samples ? 1 : +trace[Math.round((i / samples) * (trace.length - 1))].toFixed(3)));
+  points[0] = 0;
+  return { curve: `linear(${points.join(', ')})`, duration: `${Math.round(t * 1000)}ms` };
+}
 const kebab = s => String(s).replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 export const cssVar = path => '--' + path.replace(/\.\$root$/, '').split('.').map(kebab).join('-');
 const n = x => +Number(x).toFixed(4);
 
-export function kitCss(resolverPath) {
-  const problems = [];
-  const kit = loadResolver(resolverPath, (w, m) => problems.push(`${w}: ${m}`));
-  const treeFor = choice => applyExtends(kit.build({ ...kit.defaults, ...choice }), (w, m) => problems.push(`${w}: ${m}`));
-
-  // Collect every token as a CSS custom property (and, for text styles, a class).
-  const declarations = tree => {
+// Collect every token in a resolved tree as a CSS custom property (and, for text styles, a class).
+export function declarations(tree, problems = []) {
     const out = new Map(), classes = new Map();
     const typeOf = path => {
       let node = tree, inherited;
@@ -51,7 +58,7 @@ export function kitCss(resolverPath) {
           const c = v.components.map(x => (x === 'none' ? 'none' : n(x)));
           const a = v.alpha !== undefined && v.alpha < 1 ? ` / ${n(v.alpha)}` : '';
           if (v.colorSpace === 'oklch') return `oklch(${c[0]} ${c[1]} ${c[2]}${a})`;
-          if (v.colorSpace === 'srgb') return a ? `rgb(${c.map(x => (x === 'none' ? x : n(x * 255))).join(' ')}${a})` : v.hex ?? `rgb(${c.map(x => n(x * 255)).join(' ')})`;
+          if (v.colorSpace === 'srgb') return a ? `rgb(${c.map(x => (x === 'none' ? x : n(x * 255))).join(' ')}${a})` : v.hex ?? '#' + c.map(x => Math.round((x === 'none' ? 0 : x) * 255).toString(16).padStart(2, '0')).join('');
           return `color(${v.colorSpace} ${c.join(' ')}${a})`;
         }
         case 'dimension': case 'duration': return isObj(v) ? `${n(v.value)}${v.unit}` : null;
@@ -66,7 +73,10 @@ export function kitCss(resolverPath) {
         case 'gradient': {
           const ext = get(tree, where)?.$extensions?.['io.github.we3io.kit'] ?? {};
           const stops = v.map(s => (alias(s) ? ref(s) : `${value(s.color, 'color', where)} ${n((typeof s.position === 'number' ? s.position : 0) * 100)}%`));
-          return `linear-gradient(${ext.angle ?? 180}deg in ${ext.interpolation ?? 'oklab'}, ${stops.join(', ')})`;
+          const space = `in ${ext.interpolation ?? 'oklab'}`;
+          if (ext.kind === 'radial') return `radial-gradient(${ext.shape ?? 'circle'} ${space}, ${stops.join(', ')})`;
+          if (ext.kind === 'conic') return `conic-gradient(from ${ext.angle ?? 0}deg ${space}, ${stops.join(', ')})`;
+          return `linear-gradient(${ext.angle ?? 180}deg ${space}, ${stops.join(', ')})`;
         }
         case 'fontStyle': case 'string': return String(v);
         case 'file': return `url("${v}")`;
@@ -95,6 +105,8 @@ export function kitCss(resolverPath) {
           } else {
             const css = value(v.$value, type, p);
             if (css !== null) out.set(name, css);
+            const spring = v.$extensions?.['io.github.we3io.kit']?.spring;
+            if (spring) { const s = springCurve(spring); out.set(`${name}-spring`, s.curve); out.set(`${name}-spring-duration`, s.duration); }
           }
         } else if (isObj(v)) walk(v, p);
       }
@@ -110,17 +122,23 @@ export function kitCss(resolverPath) {
       out.set(cssVar(`web.${k}`), `clamp(${n(lo)}rem, ${n(intercept)}rem + ${n(slope * 100)}vw, ${n(hi)}rem)`);
     }
     return { out, classes };
-  };
+}
 
-  const block = (selector, map, indent = '') => map.size ? `${indent}${selector} {\n${[...map].map(([k, v]) => `${indent}  ${k}: ${v};`).join('\n')}\n${indent}}` : '';
-  const diff = (base, next) => new Map([...next].filter(([k, v]) => base.get(k) !== v));
+export const block = (selector, map, indent = '') => map.size ? `${indent}${selector} {\n${[...map].map(([k, v]) => `${indent}  ${k}: ${v};`).join('\n')}\n${indent}}` : '';
+const diff = (base, next) => new Map([...next].filter(([k, v]) => base.get(k) !== v));
 
-  const base = declarations(treeFor({}));
+export function kitCss(resolverPath, { header } = {}) {
+  const problems = [];
+  const kit = loadResolver(resolverPath, (w, m) => problems.push(`${w}: ${m}`));
+  const treeFor = choice => applyExtends(kit.build({ ...kit.defaults, ...choice }), (w, m) => problems.push(`${w}: ${m}`));
+  const declarations_ = tree => declarations(tree, problems);
+
+  const base = declarations_(treeFor({}));
   const parts = [block(':root', base.out)];
   for (const [mod, m] of Object.entries(kit.modifiers)) {
     for (const ctx of Object.keys(m.contexts)) {
       if (ctx === kit.defaults[mod]) continue;
-      const changes = diff(base.out, declarations(treeFor({ [mod]: ctx })).out);
+      const changes = diff(base.out, declarations_(treeFor({ [mod]: ctx })).out);
       if (!changes.size) continue;
       const attr = `data-${kebab(mod)}`;
       parts.push(block(`[${attr}="${ctx}"]`, changes));
@@ -129,11 +147,11 @@ export function kitCss(resolverPath) {
     }
   }
   const classes = [...base.classes].map(([sel, decl]) => `${sel} { ${decl.join('; ')}; }`).join('\n');
-  const header = `/* Generated from ${relative('.', resolverPath)} by npm run kit:css. Don't edit by hand.\n   Attributes on <html>: ${Object.entries(kit.modifiers).map(([k, m]) => `data-${kebab(k)}="${Object.keys(m.contexts).join(' | ')}"`).join(', ')}. */`;
+  header ??= `/* Generated from ${relative('.', resolverPath)} by npm run kit:css. Don't edit by hand.\n   Attributes on <html>: ${Object.entries(kit.modifiers).map(([k, m]) => `data-${kebab(k)}="${Object.keys(m.contexts).join(' | ')}"`).join(', ')}. */`;
   return { css: `${header}\n@layer kit {\n${[...parts.filter(Boolean), classes].join('\n\n')}\n}\n`, problems, count: base.out.size };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const resolverPath = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--out') ?? 'kit/kit.resolver.json';
   const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : join(dirname(resolverPath), 'kit.css');

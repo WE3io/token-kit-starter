@@ -261,6 +261,49 @@
       "$description": "The format does not yet say linear, radial or conic, so the angle and colour space are extensions."
     }
   },
+  "glow": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Glow",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ]
+      }
+    },
+    "accent": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{palette.tertiary.300}",
+          "position": 0
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.05,
+              195
+            ],
+            "alpha": 0
+          },
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "kind": "radial",
+          "shape": "circle",
+          "interpolation": "oklch"
+        }
+      },
+      "$description": "A soft light behind a brand moment. kind, shape and interpolation are extensions."
+    }
+  },
   "glass": {
     "$extensions": {
       "io.github.we3io.kit": {

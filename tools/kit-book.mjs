@@ -93,15 +93,22 @@ const TYPE_SCALES = { compact: { small: 16, large: 16, narrowRatio: 1.2, wideRat
 const SCENE_PACE = { confirm: 'quick', step: 'measured', finish: 'deliberate' }; // as docs/motion-study.js
 const EXT = { 'image/svg+xml': 'svg', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'font/woff2': 'woff2', 'font/woff': 'woff', 'font/ttf': 'ttf', 'font/otf': 'otf', 'application/font-woff2': 'woff2' };
 const assets = [];
-const writeAsset = (value, wanted) => {
+const recordAssets = [];
+const writeAsset = (value, wanted, record) => {
   const m = typeof value === 'string' && value.match(/^data:([^;,]+)(;base64)?,(.*)$/s);
   if (!m) return value; // already a path or URL
   const ext = EXT[m[1]] ?? 'bin';
   const path = wanted.replace(/\.[a-z0-9]+$/i, '') + '.' + ext;
   const data = m[2] ? Buffer.from(m[3], 'base64') : Buffer.from(decodeURIComponent(m[3]));
   assets.push({ path, data });
+  if (record) assets.push({ path: path.replace(/\.[a-z0-9]+$/i, '.md'), data: Buffer.from(record.join('\n') + '\n') });
+  recordAssets.push(path);
   return path;
 };
+// What the book knows about an attachment, written as its record for npm run assets.
+const recordFor = (topic, page, name) => (['fonts', 'icons'].includes(topic)
+  ? [`# ${name}`, '', `From ${page.title || `the ${topic} page`}, added in the brand sketchbook. Add its source link.`]
+  : [`# ${name}`, '', `Own or commissioned work, from the brand sketchbook's ${topic} page. Change this line if it came from elsewhere.`]);
 const slug = s => String(s).toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'icon';
 const decided = new Map(); // "file::path" -> fields
 const mark = (file, path, field) => { const k = `${file}::${path}`; (decided.get(k) ?? decided.set(k, []).get(k)).push(field); };
@@ -147,16 +154,31 @@ const apply = (link, value, field, page) => {
     case 'number': if (Number.isNaN(Number(value))) return false; target.$value = Number(value); break;
     case 'boolean': { const values = target.$extensions?.[NS]?.values ?? { true: 'true', false: 'false' }; target.$value = values[String(Boolean(value))]; break; }
     case 'density': resolver.modifiers.density.default = value === 'roomy' ? 'comfortable' : value; return true;
-    case 'file': target.$value = writeAsset(value, target.$value); break;
+    case 'file': { const topic = field.split('.')[0]; target.$value = writeAsset(value, target.$value, recordFor(topic, page, `${page.title || topic} (${field.split('.').pop()})`)); break; }
     case 'iconSet': {
       if (!Array.isArray(value)) return false;
       for (const icon of value) {
         const name = slug(icon.label || icon.name);
-        target[name] = { $value: writeAsset(icon.src, `assets/icons/${slug(icon.name || name)}.svg`), ...(icon.label ? { $description: icon.label } : {}) };
+        target[name] = { $value: writeAsset(icon.src, `assets/icons/${slug(icon.name || name)}.svg`, recordFor('icons', page, icon.label || icon.name)), ...(icon.label ? { $description: icon.label } : {}) };
       }
       break;
     }
-    case 'book': case 'asset': case 'preview': case 'note': return true;
+    case 'asset': {
+      // An attachment travels as a file with a record beside it (npm run assets reads the record).
+      if (!field.endsWith('.image') || typeof value !== 'string' || !value.startsWith('data:')) return true;
+      const topic = field.split('.')[0], photo = topic === 'photography';
+      const study = page.photoStudy ?? {};
+      const lines = photo
+        ? [`# ${study.headline || page.title || 'Photograph'}`, '',
+           study.credit ? `Photograph by ${study.credit}.` : 'Photographer not recorded yet.',
+           study.source ? `[Source](${study.source})` : 'Source not recorded yet.', '',
+           `Alt text: ${study.alt || 'not written yet.'}`, '',
+           `Focal point: ${study.x ?? 50}% across, ${study.y ?? 50}% down. Use it for object-position.`]
+        : [`# Proof: ${page.title || topic}`, '', `Own work: a proof made in the brand sketchbook's ${topic} page.`];
+      writeAsset(value, `assets/${photo ? 'photos' : 'proofs'}/${slug(topic)}.img`, lines);
+      return true;
+    }
+    case 'book': case 'preview': case 'note': return true;
     default: return false;
   }
   mark(link.file, link.path, field);
@@ -253,6 +275,7 @@ const lines = [
   `# Kit report: ${main.name ?? main.id}`, '',
   `Generated from \`${bookPath}\` into \`${outDir}/\`, with \`kit.css\` (${built.count} custom properties). Scenarios: ${[...scenarios].join(', ')}.${family.length ? ` Brands: ${[main, ...family].map(b => b.name ?? b.id).join(', ')}.` : ''}`, '',
   `**Pieces:** ${counts.decided ?? 0} decided, ${counts.example ?? 0} still the catalogue's example, ${counts.book ?? 0} that live in the book.`, '',
+  ...(recordAssets.length ? [`**Assets written with their records:** ${recordAssets.map(a => `\`${a}\``).join(', ')}.`, ''] : []),
   `**Decisions found in the book:** ${homes.kit.length} landed in kit tokens, ${homes.book.length} live in the book, ${homes.asset.length} travel with their assets, ${homes.preview.length} were preview settings${homes.none.length ? `, and **${homes.none.length} ${homes.none.length === 1 ? 'has' : 'have'} no home yet**` : ''}.`, '',
   '| Piece | Tier | Status | From |', '| --- | --- | --- | --- |',
   ...pieceRows.filter(r => r.tier !== 'book').sort((a, b) => (a.status === b.status ? a.path.localeCompare(b.path) : a.status === 'decided' ? -1 : 1)).map(r => `| \`${r.path}\` ${r.piece} | ${r.tier} | ${r.status} | ${r.from.join(', ')} |`),

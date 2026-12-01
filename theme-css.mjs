@@ -1,23 +1,13 @@
-import StyleDictionary from 'style-dictionary';
+// One theme's CSS custom properties, from the same engine as npm run kit:css (tools/kit-css.mjs).
+// Light goes on :root and dark on [data-theme="dark"]. Pass source files, or a tokens object.
+import { readFileSync } from 'node:fs';
+import { merge } from './tools/kit-lib.mjs';
+import { declarations, block } from './tools/kit-css.mjs';
 
-export async function themeCss(theme, inputs) {
-  const dictionary = new StyleDictionary({
-    ...inputs,
-    platforms: {
-      web: {
-        transformGroup: 'css',
-        files: [{
-          destination: 'tokens.css',
-          format: 'css/variables',
-          options: {
-            selector: theme === 'light' ? ':root' : '[data-theme="dark"]',
-            showFileHeader: false,
-            outputReferences: true
-          }
-        }]
-      }
-    }
-  });
-  const [file] = await dictionary.formatPlatform('web');
-  return file.output.trim();
+export async function themeCss(theme, { source = [], tokens } = {}) {
+  const tree = tokens ?? source.reduce((all, file) => merge(all, JSON.parse(readFileSync(file, 'utf8'))), {});
+  const problems = [];
+  const { out } = declarations(tree, problems);
+  if (problems.length) throw new Error(problems.join('\n'));
+  return block(theme === 'light' ? ':root' : '[data-theme="dark"]', out);
 }

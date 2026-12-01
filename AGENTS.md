@@ -41,7 +41,7 @@ While exploring, move fast. Stand-in photos, rough sketches and quick directions
 ### Bringing the approach into a project
 
 1. Start from a page the person already likes. Inventory its recurring values, propose role names based on their jobs and show them before changing anything. If the project already has a styling system or CSS variables, map the roles into it.
-2. Give the project a JSON source and a build only when it needs generated outputs or exchange with other tools. Then copy `tokens/`, `build.mjs`, `theme-css.mjs` and `contrast.mjs`, rename the roles to the project's own and keep the shape: shared foundations, then one role file per theme.
+2. Give the project a JSON source and a build only when it needs generated outputs or exchange with other tools. Then copy `tokens/`, `build.mjs`, `theme-css.mjs`, `contrast.mjs`, `tools/kit-lib.mjs` and `tools/kit-css.mjs`, rename the roles to the project's own and keep the shape: shared foundations, then one role file per theme.
 3. Move one complete page onto the roles. Check it in each supported theme before starting the next.
 4. Write the project's own start page, with the rules below at its core, and keep it next to the kit.
 5. Leave the Field Notes values and pages behind. They demonstrate the approach and aren't a brand.

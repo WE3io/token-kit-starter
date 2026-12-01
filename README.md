@@ -63,7 +63,7 @@ FONTS.md and TYPOGRAPHY.md, and run npm run check and npm run review at mileston
 | --- | --- |
 | [Foundations](tokens/foundations.tokens.json) | Palette, font families and spacing values that may serve several roles. |
 | [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names. The core six are page, text, action, on-action, link and focus. The second stage adds surfaces (plain, raised and sunken), border, muted text and four status colours. Each theme assigns values by reference. |
-| [Build](build.mjs) | Style Dictionary reads one theme with the shared foundations and emits CSS variables. Repeat for the second theme. This build selects the themes explicitly. |
+| [Build](build.mjs) | Reads the shared foundations with one theme and writes CSS variables, through the same engine as `npm run kit:css` ([theme-css.mjs](theme-css.mjs)). Light goes on `:root`, dark on `[data-theme="dark"]`. |
 | [Contrast check](contrast.mjs) | The colour pairs a visitor reads together and the contrast each pair needs: every text and status colour on every surface, focus and borders at 3:1, and the action label on its fill. |
 | [Page styles](example/site.css) | Layout and recipes. The same primary action uses `var(--color-action)` and `var(--color-on-action)` everywhere. |
 | [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the [generated stylesheet](example/tokens.css). Edit their content independently. |

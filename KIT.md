@@ -109,10 +109,11 @@ The report lists each piece as decided, still the catalogue's example, or living
    - a border becomes `width style colour`;
    - a shadow becomes the shadow list;
    - a transition becomes `duration easing delay`, to use as `transition: opacity var(--transition-confirm)`;
-   - a gradient becomes `linear-gradient()`, with the angle and colour space from its extensions;
+   - a gradient becomes `linear-gradient()`, or `radial-gradient()` or `conic-gradient()` when its extensions give a `kind`, with the angle, shape and colour space from its extensions;
+   - a spring (stiffness, damping and mass in its extensions) also becomes a `linear()` curve and the duration it takes to settle, such as `--motion-spring-gentle-spring` and `--motion-spring-gentle-spring-duration`;
    - a file becomes `url()`.
 
-The names follow the token paths: `color.onAction` becomes `--color-on-action`, and `space.inset` becomes `--space-inset`. The starter's example pages run unchanged on CSS built from the catalogue, in both themes, with no accessibility violations.
+The starter's own CSS uses the same engine: `npm run build` writes the example's and the sketchbook's stylesheets with it. The names follow the token paths: `color.onAction` becomes `--color-on-action`, and `space.inset` becomes `--space-inset`. The starter's example pages run unchanged on CSS built from the catalogue, in both themes, with no accessibility violations.
 
 ## Names
 

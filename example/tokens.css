@@ -25,12 +25,15 @@
   --space-inset: 1rem;
   --space-section: 3rem;
   --font-body: system-ui, sans-serif;
-  --font-display: Georgia, serif;
+  --font-display: "Georgia", serif;
   --color-page: var(--palette-porcelain);
   --color-text: var(--palette-carbon);
   --color-action: var(--palette-pine);
   --color-on-action: var(--palette-porcelain);
+  --color-focus: var(--color-text);
+  --color-link: var(--color-action);
   --color-surface: var(--palette-paper);
+  --color-surface-raised: var(--color-surface);
   --color-surface-sunken: var(--palette-linen);
   --color-border: var(--palette-stone);
   --color-text-muted: var(--palette-slate);
@@ -38,9 +41,6 @@
   --color-warning: var(--palette-ochre);
   --color-success: var(--palette-fern);
   --color-info: var(--palette-harbour);
-  --color-focus: var(--color-text);
-  --color-link: var(--color-action);
-  --color-surface-raised: var(--color-surface);
 }
 
 [data-theme="dark"] {
@@ -69,11 +69,13 @@
   --space-inset: 1rem;
   --space-section: 3rem;
   --font-body: system-ui, sans-serif;
-  --font-display: Georgia, serif;
+  --font-display: "Georgia", serif;
   --color-page: var(--palette-carbon);
   --color-text: var(--palette-porcelain);
   --color-action: var(--palette-seafoam);
   --color-on-action: var(--palette-carbon);
+  --color-focus: var(--color-text);
+  --color-link: var(--color-action);
   --color-surface: var(--palette-graphite);
   --color-surface-raised: var(--palette-iron);
   --color-surface-sunken: var(--palette-ink);
@@ -83,6 +85,4 @@
   --color-warning: var(--palette-honey);
   --color-success: var(--palette-leaf);
   --color-info: var(--palette-sky);
-  --color-focus: var(--color-text);
-  --color-link: var(--color-action);
 }

@@ -22,7 +22,6 @@
     "preview:kit": "node preview-kit.mjs"
   },
   "devDependencies": {
-    "axe-core": "4.14.0",
-    "style-dictionary": "5.8.0"
+    "axe-core": "4.14.0"
   }
 }
