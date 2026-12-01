@@ -146,9 +146,18 @@ export function kitCss(resolverPath, { header } = {}) {
       if (query) parts.push(`@media ${query} {\n${block(`:root:not([${attr}])`, changes, '  ')}\n}`);
     }
   }
+  // A text style whose name has a fluid web size (web.display) uses it in its class.
+  for (const [sel, decl] of base.classes) { const fluid = `--web-${sel.slice(6)}`; if (base.out.has(fluid)) decl.push(`font-size: var(${fluid})`); }
   const classes = [...base.classes].map(([sel, decl]) => `${sel} { ${decl.join('; ')}; }`).join('\n');
+  // Each font file in the kit (font.file.primary) loads the first family named in its slot (font.family.primary).
+  const tree0 = treeFor({});
+  const faces = Object.entries(tree0.font?.file ?? {}).filter(([k, v]) => !k.startsWith('$') && isToken(v)).map(([slot, v]) => {
+    const family = resolveAlias(tree0, tree0.font?.family?.[slot]?.$value).value;
+    const name = Array.isArray(family) ? family[0] : family;
+    return name ? `@font-face { font-family: "${name}"; src: url("${v.$value}"); font-display: swap; }` : '';
+  }).filter(Boolean).join('\n');
   header ??= `/* Generated from ${relative('.', resolverPath)} by npm run kit:css. Don't edit by hand.\n   Attributes on <html>: ${Object.entries(kit.modifiers).map(([k, m]) => `data-${kebab(k)}="${Object.keys(m.contexts).join(' | ')}"`).join(', ')}. */`;
-  return { css: `${header}\n@layer kit {\n${[...parts.filter(Boolean), classes].join('\n\n')}\n}\n`, problems, count: base.out.size };
+  return { css: `${header}\n${faces ? faces + '\n' : ''}@layer kit {\n${[...parts.filter(Boolean), classes].join('\n\n')}\n}\n`, problems, count: base.out.size };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

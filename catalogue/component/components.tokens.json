@@ -6,7 +6,7 @@
         "piece": "Button",
         "tier": "component",
         "scenarios": [
-          "product"
+          "core"
         ],
         "decidedBy": [
           "components",

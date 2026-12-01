@@ -41,8 +41,8 @@ Every piece names the scenarios that need it and the sketchbook page that decide
 
 | Scenario | Included when | Adds |
 | --- | --- | --- |
-| **core** | Always | Palette, type, space and spacing roles, layout, breakpoints, radius, borders, strokes, the motif, gradients, glass, shadows, opacity, motion, icons, logo rules, images, illustration, colour roles, text styles, focus, dividers, fluid web type |
-| **product** | The product chapter is in use | Target and control sizes, cursors, loaders, layers, and the button, field, card and toast with their states |
+| **core** | Always | Palette, type, space and spacing roles, layout and named spans, breakpoints, radius, borders, strokes, the motif, gradients, glass, shadows, opacity, motion, icons, logo rules, images, illustration, colour roles, text styles, focus, dividers, fluid web type, and the button (it carries the on-ramp) with its control height and target sizes |
+| **product** | The product chapter is in use | Cursors, loaders, layers, and the field, card and toast with their states |
 | **data** | The Data page is filled | Chart colours (categorical, sequential and diverging), chart furniture and mark settings |
 | **print** | Cards, letterhead, posters, journals or stickers | Bleed, safe area and formats, with print colours on each brand hue |
 | **email** | Signatures | Width, a fallback font stack and a PNG logo |
@@ -91,7 +91,7 @@ The same goes for a new study in the sketchbook: it isn't finished until its sav
 1. **It reads `docs/content.js`.** That includes shared pages and every brand.
 2. **It works out the scenarios** from the pages that are filled. `--with print,social` adds others.
 3. **It keeps the pieces those scenarios need,** and applies every saved decision through its `fedBy` link.
-4. **It writes `kit/`:** the token files, `kit.resolver.json`, `kit.css`, any attachments as asset files, and `report.md`.
+4. **It writes `kit/`:** the token files, `kit.resolver.json`, `kit.css`, any attachments as asset files with their records, and `report.md`. A file token stays only when its file exists, so the CSS never points at a missing file. The report lists the files not added yet, and pages use the fallbacks meanwhile.
 
 The report lists each piece as decided, still the catalogue's example, or living in the book. It shows each decision's home, any decision without one, and the result of checking the generated kit.
 
@@ -104,7 +104,7 @@ The report lists each piece as decided, still the catalogue's example, or living
    - `prefers-color-scheme: dark` picks the dark theme;
    - `prefers-contrast: more` picks the more-contrast theme;
    - `prefers-reduced-motion: reduce` picks reduced motion.
-4. **Each text style gets a class,** such as `.text-body` or `.text-quote`, and fluid web sizes become `clamp()` between the small and extra-large breakpoints.
+4. **Each text style gets a class,** such as `.text-body` or `.text-quote`. Fluid web sizes become `clamp()` between the small and extra-large breakpoints, and a class uses its fluid size when there is one, so `.text-display` scales with the screen. Each font file loads with `@font-face` under the first name in its family slot.
 5. **Composites become CSS values:**
    - a border becomes `width style colour`;
    - a shadow becomes the shadow list;

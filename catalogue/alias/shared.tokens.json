@@ -190,6 +190,10 @@
         ]
       }
     },
+    "tight": {
+      "$value": "{space.scale.2}",
+      "$description": "Small gaps between things read together, such as an eyebrow and its headline, or a label and its value."
+    },
     "inset": {
       "$value": "{space.scale.4}"
     },
@@ -222,7 +226,7 @@
         "piece": "Control sizes",
         "tier": "alias",
         "scenarios": [
-          "product"
+          "core"
         ],
         "decidedBy": [
           "components"

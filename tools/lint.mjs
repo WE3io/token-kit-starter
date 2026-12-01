@@ -136,7 +136,8 @@ function lintCss(file, source) {
       if (/(?<![\w-])(?:0?\.\d+|[1-9]\d*(?:\.\d+)?)m?s\b/.test(outsideVar)) {
         report('warn', file, line, 'raw-duration', `${property}: ${value.slice(0, 40)} types a time. Use a duration token, such as var(--duration-…).`);
       }
-      if (!/^(?:none|0m?s)/.test(value)) sawMotion ??= { file, line };
+      // A transition timed by kit tokens is covered by the kit's reduced-motion context (KIT.md#css).
+      if (!/^(?:none|0m?s)/.test(value) && !/var\(--(?:transition|duration|motion)-/.test(value)) sawMotion ??= { file, line };
     }
   }
 }

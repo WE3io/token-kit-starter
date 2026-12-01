@@ -65,7 +65,13 @@ const prune = node => {
   }
   return out;
 };
+const prunedPaths = new Set();
+const notePruned = (node, path) => { if (!isObj(node) || isToken(node)) return; for (const [k, v] of Object.entries(node)) { if (k.startsWith('$')) continue; const p = path ? `${path}.${k}` : k; if (isObj(v) && !keep(v.$extensions?.[NS]?.piece ? v.$extensions[NS] : undefined)) prunedPaths.add(p); else notePruned(v, p); } };
+for (const [, j] of files) notePruned(j, '');
 for (const [f, j] of files) files.set(f, prune(j));
+// A piece left out by scenario is left out everywhere, including mode files that override it.
+const dropPath = (node, path) => { const parts = path.split('.'); const last = parts.pop(); const parent = parts.reduce((o, k) => o?.[k], node); if (isObj(parent)) delete parent[last]; };
+for (const [, j] of files) for (const p of prunedPaths) dropPath(j, p);
 if (!scenarios.has('family')) files.delete('family/second-brand.tokens.json');
 const resolver = structuredClone(cat.resolver);
 resolver.name = `${main.name ?? main.id} kit`;
@@ -154,7 +160,7 @@ const apply = (link, value, field, page) => {
     case 'number': if (Number.isNaN(Number(value))) return false; target.$value = Number(value); break;
     case 'boolean': { const values = target.$extensions?.[NS]?.values ?? { true: 'true', false: 'false' }; target.$value = values[String(Boolean(value))]; break; }
     case 'density': resolver.modifiers.density.default = value === 'roomy' ? 'comfortable' : value; return true;
-    case 'file': { const topic = field.split('.')[0]; target.$value = writeAsset(value, target.$value, recordFor(topic, page, `${page.title || topic} (${field.split('.').pop()})`)); break; }
+    case 'file': { if (!isToken(target)) return false; const topic = field.split('.')[0]; target.$value = writeAsset(value, target.$value, recordFor(topic, page, `${page.title || topic} (${field.split('.').pop()})`)); break; }
     case 'iconSet': {
       if (!Array.isArray(value)) return false;
       for (const icon of value) {
@@ -249,6 +255,20 @@ for (const [file, j] of files) {
   walk(j, '');
 }
 
+// A file token only stays when its file exists: placeholders would point the CSS at nothing.
+const dropMissingFiles = (node, path, inherited) => {
+  if (!isObj(node)) return;
+  const type = node.$type ?? inherited;
+  for (const [k, v] of Object.entries(node)) {
+    if (k.startsWith('$') && k !== '$root') continue;
+    const p = path ? `${path}.${k}` : k;
+    if (isToken(v) && (v.$type ?? type) === 'file' && typeof v.$value === 'string' && !assets.some(a => a.path === v.$value) && !existsSync(join(outDir, v.$value))) { delete node[k]; missingFiles.push(p); }
+    else if (isObj(v) && !isToken(v)) dropMissingFiles(v, p, type);
+  }
+};
+const missingFiles = [];
+for (const [, j] of files) dropMissingFiles(j, '', undefined);
+
 // ---------- write the kit ----------
 mkdirSync(outDir, { recursive: true });
 for (const [f, j] of files) { const p = join(outDir, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, JSON.stringify(j, null, 2) + '\n'); }
@@ -275,6 +295,7 @@ const lines = [
   `# Kit report: ${main.name ?? main.id}`, '',
   `Generated from \`${bookPath}\` into \`${outDir}/\`, with \`kit.css\` (${built.count} custom properties). Scenarios: ${[...scenarios].join(', ')}.${family.length ? ` Brands: ${[main, ...family].map(b => b.name ?? b.id).join(', ')}.` : ''}`, '',
   `**Pieces:** ${counts.decided ?? 0} decided, ${counts.example ?? 0} still the catalogue's example, ${counts.book ?? 0} that live in the book.`, '',
+  ...(missingFiles.length ? [`**Files not added yet:** ${missingFiles.map(p => `\`${p}\``).join(', ')}. Their groups stay empty until the book has the file; pages use the fallbacks meanwhile.`, ''] : []),
   ...(recordAssets.length ? [`**Assets written with their records:** ${recordAssets.map(a => `\`${a}\``).join(', ')}.`, ''] : []),
   `**Decisions found in the book:** ${homes.kit.length} landed in kit tokens, ${homes.book.length} live in the book, ${homes.asset.length} travel with their assets, ${homes.preview.length} were preview settings${homes.none.length ? `, and **${homes.none.length} ${homes.none.length === 1 ? 'has' : 'have'} no home yet**` : ''}.`, '',
   '| Piece | Tier | Status | From |', '| --- | --- | --- | --- |',

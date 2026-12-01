@@ -145,17 +145,21 @@
           ],
           "decidedBy": [
             "fonts"
-          ],
-          "fedBy": [
-            {
-              "field": "fonts.font",
-              "as": "file"
-            }
           ]
         }
       },
       "primary": {
-        "$value": "assets/fonts/primary.woff2"
+        "$value": "assets/fonts/primary.woff2",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "fonts.font",
+                "as": "file"
+              }
+            ]
+          }
+        }
       }
     },
     "weight": {
