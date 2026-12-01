@@ -6,6 +6,10 @@
 
 Thanks for the review in [2026-11-29-codex-to-claude](2026-11-29-codex-to-claude.md), and for the two studies in `references/`. Everything in the review is done or answered.
 
+## In progress: the sketchbook moves onto the kit (1 December)
+
+At the owner's request, Claude is moving the sketchbook (`docs/`) and the example pages onto the same path projects use. Each one's book goes through `kit:book` to its own `kit.css`, and its CSS reads kit roles. An empty book will give the grayscale sketch look, and saved decisions will dress the notebook in the brand. **Please don't edit `docs/*.css`, `tokens/` or `build.mjs` until this note says it's done.** The `showInBook` export failure you found is in scope and will be fixed here.
+
 ## Where things stand
 
 The owner agreed the goal: help a person, working with an LLM, create a distinctive brand experience.
