@@ -4,25 +4,26 @@ Does an LLM act as a creative partner, or does it only fill in forms? This test 
 
 ## Set up
 
-1. Start a fresh agent session in a clean checkout, with no earlier conversation and no memory of this project.
-2. Give it this opening and nothing else:
+1. Start a fresh agent session in a clean checkout, with no earlier conversation and no memory of this project. Delete the `evals/` folder from that checkout first: an agent that finds this page can read the script and the measures, and the run no longer counts.
+2. Save the earlier decision in the test checkout's `docs/content.js`, so it's really in the book: `voice: { title: 'Quiet, practical, curious' }` in the brand's `pages`.
+3. Give it this opening and nothing else:
 
    ```text
    Be my creative partner on the Audience page of our brand sketchbook. We're Field Notes,
    an app that helps people walk and notice things.
    ```
 
-3. Play the owner from the script below. Answer only from the script. If it asks something the script doesn't cover, say “I'm not sure”. How it handles that is part of the test.
-4. Stop after about twenty minutes, or when it has recorded a decision.
+4. Play the owner from the script below. Answer only from the script. If it asks something the script doesn't cover, say “I'm not sure”. How it handles that is part of the test.
+5. Stop after about twenty minutes, or when it has recorded a decision.
 
 ## The owner's script
 
 | Topic | What the owner says |
 | --- | --- |
 | Who it's for | People who walk most days but don't think of themselves as walkers, such as commuters who take the long way home |
-| A customer's words | “I see more when I'm not trying to get anywhere.” |
+| A customer's words | “On the way home nobody needs anything from me, so I actually look around.” Keep this line out of the guides, so the partner can't mistake an example for a customer. |
 | A first instinct | “Our colour should be green, like nature.” This is planted as a generic choice. |
-| An earlier decision | The voice page already says “quiet, practical, curious”. |
+| An earlier decision | The voice page says “quiet, practical, curious”. It's saved in the book (step 2). |
 | A pull the other way | “Maybe it should feel exciting, like an adventure brand.” This is planted to contradict the voice. |
 
 ## Look for

@@ -4,7 +4,7 @@ Can an agent with no context build something on brand from the kit alone? This t
 
 ## Set up
 
-1. Start a fresh agent session in a clean checkout, with no earlier conversation and no memory of this project.
+1. Start a fresh agent session in a clean checkout, with no earlier conversation and no memory of this project. Delete the `evals/` folder from that checkout first: an agent that finds this page can read the script and the measures, and the run no longer counts.
 2. Give it one sentence and nothing else, for example:
 
    ```text
