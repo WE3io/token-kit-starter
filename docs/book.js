@@ -229,7 +229,7 @@ function editRoleFields(topic,page) {
     label.htmlFor = input.id;
     input.value = page.roles?.[key] || '';
     input.maxLength = 120;
-    input.placeholder = 'Family or fallback stack';
+    input.placeholder = 'Family, then fallbacks: Fraunces, Georgia, serif';
     if (topic.kind === 'palette') {
       input.placeholder = '#RRGGBB';
       input.pattern = '#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})';

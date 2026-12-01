@@ -21,7 +21,7 @@ Start with one page and one person who will build or review it. Fill in sections
 | Heading and body type, including fallback | […] | […] | […] |
 | Spacing inside a control and between sections | […] | […] | […] |
 
-**Worked example.** The light theme assigns pine to the primary action. The role is `color.action`, its source is [light.tokens.json](tokens/light.tokens.json), and the “See the checklist” link uses it on the [example page](example/index.html). A text link can share that value today and take its own colour later.
+**Worked example.** The primary action is the role `color.action`. In a project's kit its value starts on the sketchbook's Colour palette page (the primary colour), lands in `palette.primary` through `npm run build`, and reaches the example page's “See the checklist” button through `var(--color-action)`. [`docs/kit/report.md`](docs/kit/report.md) shows the trail.
 
 ## 3. One working pattern
 

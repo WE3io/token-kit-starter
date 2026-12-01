@@ -1,0 +1,415 @@
+{
+  "icon": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Icons",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "icons"
+        ],
+        "status": "example"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Stroke width at the 24px drawing size."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.scale.2}",
+      "$description": "Space between an icon and its label."
+    },
+    "family": {
+      "$type": "string",
+      "$value": "Example icon set 1.0",
+      "$description": "The set and its version.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "icons.title",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "mode": {
+      "$type": "string",
+      "$value": "ink",
+      "$description": "How icons take colour: ink (a theme role), original (the artwork's own colours) or blend (primary to secondary).",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "icons.iconStudy.mode",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "set": {
+      "$type": "file",
+      "$description": "One file token per icon, named by its action.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "icons.iconSet",
+              "as": "iconSet"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "logo": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Logo rules",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "logos"
+        ],
+        "status": "example"
+      }
+    },
+    "clearSpace": {
+      "$type": "number",
+      "$value": 0.25,
+      "$description": "Clear space as a share of the logo's width. CSS computes the padding from it."
+    },
+    "minWidth": {
+      "$type": "dimension",
+      "screen": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "print": {
+        "$value": {
+          "value": 56.7,
+          "unit": "px"
+        },
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "mm": 15
+          }
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      }
+    },
+    "placement": {
+      "$type": "dimension",
+      "$description": "Offsets from the safe edge, per medium.",
+      "slides": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "social": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "print": {
+        "$value": {
+          "value": 37.8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "mm": 10
+          }
+        }
+      }
+    },
+    "file": {
+      "$type": "file",
+      "$description": "The finished artwork. Tokens hold the rules; the drawing stays in files."
+    }
+  },
+  "image": {
+    "$description": "Photographs and their treatments.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Image treatments",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "photography"
+        ],
+        "status": "example"
+      }
+    },
+    "ratio": {
+      "$type": "number",
+      "$description": "Width divided by height. Fixing ratios prevents layout shift.",
+      "square": {
+        "$value": 1
+      },
+      "portrait": {
+        "$value": 0.8
+      },
+      "landscape": {
+        "$value": 1.5
+      },
+      "wide": {
+        "$value": 1.778
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "treatment": {
+      "$type": "string",
+      "$value": "original",
+      "$description": "original, mono or duotone.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "photography.photoStudy.treatment",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "overlay": {
+      "$type": "string",
+      "$value": "none",
+      "$description": "scrim when text sits on photographs, otherwise none.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "values": {
+            "true": "scrim",
+            "false": "none"
+          },
+          "fedBy": [
+            {
+              "field": "photography.photoStudy.scrim",
+              "as": "boolean"
+            }
+          ]
+        }
+      }
+    },
+    "grain": {
+      "opacity": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "For glass and tilt-shift."
+    }
+  },
+  "illustration": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Illustration",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "illustration"
+        ],
+        "status": "example"
+      }
+    },
+    "skin": {
+      "1": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9,
+            0.05,
+            70
+          ],
+          "hex": "#f4d9bb"
+        }
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8,
+            0.07,
+            60
+          ],
+          "hex": "#e0b491"
+        }
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.7,
+            0.09,
+            55
+          ],
+          "hex": "#ca8f67"
+        }
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.6,
+            0.09,
+            50
+          ],
+          "hex": "#ac704e"
+        }
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.48,
+            0.08,
+            45
+          ],
+          "hex": "#834e36"
+        }
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0.06,
+            40
+          ],
+          "hex": "#583224"
+        }
+      },
+      "$description": "Skin tones for illustrated people. The same in every theme.",
+      "$type": "color"
+    },
+    "treatment": {
+      "$type": "string",
+      "$value": "ink",
+      "$description": "ink when drawings use the ink role only, accent when a brand colour picks out one detail.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "values": {
+            "true": "accent",
+            "false": "ink"
+          },
+          "fedBy": [
+            {
+              "field": "illustration.illustrationStudy.accent",
+              "as": "boolean"
+            }
+          ]
+        }
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "spot": {
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        }
+      },
+      "small": {
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "medium": {
+        "$value": {
+          "value": 144,
+          "unit": "px"
+        }
+      },
+      "scene": {
+        "$value": {
+          "value": 288,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

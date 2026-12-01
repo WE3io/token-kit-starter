@@ -29,7 +29,7 @@ This repository is the method: the sheets, the tools, the agent rules and the sk
 3. **Fill in the sketchbook.** Copy **Start a brand with your LLM** from the sketchbook's front page. The agent then follows [Starting or resuming a brand conversation](AGENTS.md#starting-or-resuming-a-brand-conversation): it starts from purpose and audience, or from whatever you bring, and asks one question at a time. Inheriting a brand? Bring its guide, site or files, and the agent records what's already decided before anything changes. Start in any chapter, and each new decision carries back through the pages already made. When you reach the visual pages, [CRAFT.md](CRAFT.md) helps with a mood board, tensions and anti-references.
 
    Fill pages in the browser and use **Download book**. An agent can also write `docs/content.js` directly while you talk, and you review it in the browser.
-4. **Turn decisions into the kit.** Run `npm run kit:book`. It builds `kit/` from the book: every decision lands in a token, the book or an asset, and `kit/report.md` shows what's decided, what's still an example and anything without a home ([KIT.md](KIT.md)).
+4. **Turn decisions into the kit.** Run `npm run build`. It builds `docs/kit/` from the book: every decision lands in a token, the book or an asset. `docs/kit/report.md` shows what's decided, what's still the sketch, and anything without a home ([KIT.md](KIT.md)). The sketchbook and your pages then wear the brand.
 5. **Check and record** as the work gets close to final. Run `npm run check` and `npm run review`. Write the project's own start page from [AGENTS.md](AGENTS.md).
 
 | Yours: replace and keep | From the starter: keep, and update from newer releases |
@@ -52,21 +52,24 @@ use CRAFT.md with me. Turn decisions into tokens as they settle, following COLOU
 FONTS.md and TYPOGRAPHY.md, and run npm run check and npm run review at milestones.
 ```
 
-## See the token kit work in five minutes
+## See the process work in five minutes
 
-1. Download this repository from **Code → Download ZIP** and extract it, or clone it. Open `example/index.html` in your browser. The example works offline with the included stylesheet.
-2. Open **Style guide**. Compare its primary link with the one on the example page. Try **Dark theme** on each page and use Tab to see keyboard focus.
-3. To change the design, install Node.js 22 or newer. In the repository directory, run `npm ci`. In [the light theme](tokens/light.tokens.json), change the action alias from `{palette.pine}` to `{palette.plum}`.
-4. Run `npm run build` and refresh both pages. Their light-theme links and primary actions turn plum together. Switch to dark and the action still uses seafoam. Run `npm run check` to check that the committed stylesheet matches the sources and that text, links, status colours, borders, the action label and focus have enough contrast on every surface in both themes. Try `{palette.seafoam}` in the light theme to see the check fail.
+The sketchbook and the example website both run on the kit their book generates. With an empty book they're in the grayscale sketch. Each saved decision dresses them in the brand.
 
-| Where to look | What you own there |
+1. Download this repository from **Code → Download ZIP** and extract it, or clone it. Open `docs/index.html` (the sketchbook) and `example/index.html` (a website built from the same kit). Both read [`docs/kit/kit.css`](docs/kit/kit.css), and both work offline.
+2. In the sketchbook, open **Colour palette** and choose a primary colour, then use **Download book** and save the file as `docs/content.js`.
+3. Install Node.js 22 or newer. In the repository directory, run `npm ci`, then `npm run build`. Refresh both pages. The website's links and primary action take your colour, in light and dark (try **Dark theme**, or your system's dark mode). [`docs/kit/report.md`](docs/kit/report.md) shows where the decision landed.
+4. Run `npm run check`. It confirms that the kit matches the book and that every colour pair has enough contrast, in every theme.
+
+| Where to look | What it holds |
 | --- | --- |
-| [Foundations](tokens/foundations.tokens.json) | Palette, font families and spacing values that may serve several roles. |
-| [Light theme](tokens/light.tokens.json) · [Dark theme](tokens/dark.tokens.json) | Stable role names. The core six are page, text, action, on-action, link and focus. The second stage adds surfaces (plain, raised and sunken), border, muted text and four status colours. Each theme assigns values by reference. |
-| [Build](build.mjs) | Reads the shared foundations with one theme and writes CSS variables, through the same engine as `npm run kit:css` ([theme-css.mjs](theme-css.mjs)). Light goes on `:root`, dark on `[data-theme="dark"]`. |
-| [Contrast check](contrast.mjs) | The colour pairs a visitor reads together and the contrast each pair needs: every text and status colour on every surface, focus and borders at 3:1, and the action label on its fill. |
+| [The book](docs/content.js) | Your decisions, saved by the sketchbook |
+| [The kit](docs/kit/) | Generated by `npm run build`: the token files, `kit.css` and `report.md`. Don't edit it by hand. |
+| [The catalogue](catalogue/) | Every piece a kit can have, and where each decision lands ([KIT.md](KIT.md)) |
+| [The sketchbook's own pieces](tokens/sketchbook.tokens.json) | The notebook's chapter colours, dot matrix and proofs, built on the kit's roles and added to its kit |
 | [Page styles](example/site.css) | Layout and recipes. The same primary action uses `var(--color-action)` and `var(--color-on-action)` everywhere. |
-| [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the [generated stylesheet](example/tokens.css). Edit their content independently. |
+| [Example page](example/index.html) · [Style guide](example/guide.html) | Two consumers of the kit's stylesheet. Edit their content independently. |
+| [A hand-written kit](tokens/) and its [contrast check](contrast.mjs) | The small kit that [COLOUR.md](COLOUR.md#worked-example-this-starters-colours) uses as its worked example |
 
 ## Bring the approach to your own site
 

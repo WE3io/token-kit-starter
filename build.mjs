@@ -1,25 +1,21 @@
-import { themeCss } from './theme-css.mjs';
-import { readFile, writeFile } from 'node:fs/promises';
+// npm run build: the book's kit. npm run build -- --check fails when it's stale.
+//   docs/kit/   built from the book (docs/content.js) by the same path every project uses: kit:book,
+//               with the notebook's own components added. The sketchbook and the example pages read it.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
 
 const check = process.argv.includes('--check');
-const outputs = [];
-for (const theme of ['light', 'dark']) {
-  outputs.push(await themeCss(theme, {
-    source: ['tokens/foundations.tokens.json', `tokens/${theme}.tokens.json`]
-  }));
-}
+const stale = path => { console.error(path + ' is stale. Run npm run build.'); process.exitCode = 1; };
 
-const css = '/* Generated from tokens/. Run npm run build to refresh. */\n' + outputs.join('\n\n') + '\n';
-const bookCss = await themeCss('light', { source: ['tokens/sketchbook.tokens.json'] });
-const bookHeader = '/* Generated from tokens/sketchbook.tokens.json. Run npm run build to refresh. */\n';
-const files = { 'example/tokens.css': css, 'docs/tokens.css': bookHeader + bookCss.trim() + '\n' };
-for (const [path, content] of Object.entries(files)) {
-  if (check) {
-    if (await readFile(path, 'utf8') !== content) {
-      console.error(path + ' is stale. Run npm run build.');
-      process.exitCode = 1;
-    }
-  } else {
-    await writeFile(path, content);
+const kitOut = check ? mkdtempSync(join(tmpdir(), 'sketchbook-kit-')) : 'docs/kit';
+execFileSync(process.execPath, ['tools/kit-book.mjs', 'docs/content.js', '--out', kitOut, '--add', 'tokens/sketchbook.tokens.json'], { stdio: check ? 'pipe' : 'inherit' });
+if (check) {
+  const files = dir => readdirSync(dir, { recursive: true }).filter(f => !f.endsWith('report.md') && /\.(json|css)$/.test(f));
+  const fresh = files(kitOut), committed = existsSync('docs/kit') ? files('docs/kit') : [];
+  for (const f of new Set([...fresh, ...committed])) {
+    const a = join(kitOut, f), b = join('docs/kit', f);
+    if (!existsSync(a) || !existsSync(b) || readFileSync(a, 'utf8') !== readFileSync(b, 'utf8')) stale(relative('.', b));
   }
 }

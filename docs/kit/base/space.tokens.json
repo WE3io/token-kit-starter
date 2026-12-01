@@ -1,0 +1,264 @@
+{
+  "space": {
+    "scale": {
+      "0": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "1": {
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "3": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "4": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "5": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "6": {
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        }
+      },
+      "7": {
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        }
+      },
+      "9": {
+        "$value": {
+          "value": 6,
+          "unit": "rem"
+        }
+      },
+      "$type": "dimension",
+      "$description": "One spacing scale. Components use the spacing roles (space.inset and the rest), never these steps.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Space scale",
+          "tier": "base",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "layout"
+          ],
+          "status": "example"
+        }
+      }
+    }
+  },
+  "layout": {
+    "$description": "The frame around a page.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Layout",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "layout"
+        ],
+        "status": "example"
+      }
+    },
+    "columns": {
+      "$type": "number",
+      "sm": {
+        "$value": 4
+      },
+      "md": {
+        "$value": 8
+      },
+      "lg": {
+        "$value": 12
+      }
+    },
+    "span": {
+      "$type": "number",
+      "$description": "Named spans in the 12-column frame at the lg breakpoint. Below it, every span is full width.",
+      "full": {
+        "$value": 12
+      },
+      "twoThirds": {
+        "$value": 8
+      },
+      "half": {
+        "$value": 6
+      },
+      "third": {
+        "$value": 4
+      },
+      "lead": {
+        "$value": 8
+      },
+      "support": {
+        "$value": 4
+      }
+    },
+    "pattern": {
+      "$type": "string",
+      "$value": "feature",
+      "$description": "The default composition: feature (a lead story and details) or equal panels.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "layout.layoutStudy.pattern",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "measure": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      },
+      "$description": "The widest comfortable line of reading text.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "typography.typeStudy.measure",
+              "as": "measure"
+            }
+          ]
+        }
+      }
+    },
+    "container": {
+      "$type": "dimension",
+      "$value": {
+        "value": 75,
+        "unit": "rem"
+      }
+    },
+    "containerQuery": {
+      "$type": "dimension",
+      "narrow": {
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 48,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Widths where the layout changes.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Breakpoints",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "layout",
+          "website"
+        ],
+        "status": "example"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 48,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 64,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 80,
+        "unit": "rem"
+      }
+    }
+  },
+  "target": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Target size",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "interaction",
+          "accessibility"
+        ],
+        "status": "example"
+      }
+    },
+    "min": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "The WCAG 2.2 minimum target size (2.5.8)."
+    },
+    "comfortable": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "compact": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    }
+  }
+}

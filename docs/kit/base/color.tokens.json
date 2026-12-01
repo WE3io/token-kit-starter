@@ -1,0 +1,1131 @@
+{
+  "palette": {
+    "$type": "color",
+    "$description": "Base colours. Until the book decides the brand hues, they are grey, so an empty book looks like a sketch. Each hue is a ramp from 50 (lightest) to 950 (darkest), numbered as in the DTCG Color module. Roles alias these steps; components never read them.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Palette",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "colour"
+        ],
+        "rule": {
+          "method": "oklch-steps",
+          "steps": [
+            50,
+            100,
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900,
+            950
+          ],
+          "lightness": [
+            1,
+            0.969,
+            0.935,
+            0.883,
+            0.78,
+            0.66,
+            0.56,
+            0.45,
+            0.36,
+            0.253,
+            0.2
+          ],
+          "chromaScale": [
+            0.05,
+            0.12,
+            0.3,
+            0.55,
+            0.8,
+            1,
+            1,
+            0.9,
+            0.75,
+            0.55,
+            0.4
+          ],
+          "note": "Each step keeps the hue, sets lightness from this list and scales chroma, reduced until it fits sRGB."
+        },
+        "status": "example"
+      }
+    },
+    "primary": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            1,
+            0,
+            110
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.969,
+            0,
+            110
+          ],
+          "hex": "#f5f5f5"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.935,
+            0,
+            110
+          ],
+          "hex": "#e9e9e9"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.883,
+            0,
+            110
+          ],
+          "hex": "#d8d8d8"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.78,
+            0,
+            110
+          ],
+          "hex": "#b7b7b7"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.66,
+            0,
+            110
+          ],
+          "hex": "#929292"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.56,
+            0,
+            110
+          ],
+          "hex": "#747474"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0,
+            110
+          ],
+          "hex": "#555555"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0,
+            110
+          ],
+          "hex": "#3d3d3d"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.253,
+            0,
+            110
+          ],
+          "hex": "#222222"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.2,
+            0,
+            110
+          ],
+          "hex": "#161616"
+        }
+      },
+      "$description": "The primary brand hue.",
+      "$root": {
+        "$value": "{palette.primary.600}",
+        "$description": "The brand's own primary colour. When the book sets it, the ramp is rebuilt around it.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "colour.roles.primary",
+                "as": "rampRoot"
+              }
+            ]
+          },
+          "io.github.we3io.kit.print": {
+            "cmyk": null,
+            "spot": null,
+            "checkedOn": null,
+            "note": "Take CMYK and spot values from a proof on your stock."
+          }
+        }
+      }
+    },
+    "secondary": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            1,
+            0,
+            110
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.969,
+            0,
+            110
+          ],
+          "hex": "#f5f5f5"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.935,
+            0,
+            110
+          ],
+          "hex": "#e9e9e9"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.883,
+            0,
+            110
+          ],
+          "hex": "#d8d8d8"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.78,
+            0,
+            110
+          ],
+          "hex": "#b7b7b7"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.66,
+            0,
+            110
+          ],
+          "hex": "#929292"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.56,
+            0,
+            110
+          ],
+          "hex": "#747474"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0,
+            110
+          ],
+          "hex": "#555555"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0,
+            110
+          ],
+          "hex": "#3d3d3d"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.253,
+            0,
+            110
+          ],
+          "hex": "#222222"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.2,
+            0,
+            110
+          ],
+          "hex": "#161616"
+        }
+      },
+      "$description": "The secondary brand hue.",
+      "$root": {
+        "$value": "{palette.secondary.600}",
+        "$description": "The brand's own secondary colour. When the book sets it, the ramp is rebuilt around it.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "colour.roles.secondary",
+                "as": "rampRoot"
+              }
+            ]
+          },
+          "io.github.we3io.kit.print": {
+            "cmyk": null,
+            "spot": null,
+            "checkedOn": null,
+            "note": "Take CMYK and spot values from a proof on your stock."
+          }
+        }
+      }
+    },
+    "tertiary": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            1,
+            0,
+            110
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.969,
+            0,
+            110
+          ],
+          "hex": "#f5f5f5"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.935,
+            0,
+            110
+          ],
+          "hex": "#e9e9e9"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.883,
+            0,
+            110
+          ],
+          "hex": "#d8d8d8"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.78,
+            0,
+            110
+          ],
+          "hex": "#b7b7b7"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.66,
+            0,
+            110
+          ],
+          "hex": "#929292"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.56,
+            0,
+            110
+          ],
+          "hex": "#747474"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0,
+            110
+          ],
+          "hex": "#555555"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0,
+            110
+          ],
+          "hex": "#3d3d3d"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.253,
+            0,
+            110
+          ],
+          "hex": "#222222"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.2,
+            0,
+            110
+          ],
+          "hex": "#161616"
+        }
+      },
+      "$description": "The tertiary brand hue.",
+      "$root": {
+        "$value": "{palette.tertiary.600}",
+        "$description": "The brand's own tertiary colour. When the book sets it, the ramp is rebuilt around it.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "colour.roles.tertiary",
+                "as": "rampRoot"
+              }
+            ]
+          },
+          "io.github.we3io.kit.print": {
+            "cmyk": null,
+            "spot": null,
+            "checkedOn": null,
+            "note": "Take CMYK and spot values from a proof on your stock."
+          }
+        }
+      },
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Tertiary hue",
+          "tier": "base",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "colour"
+          ],
+          "optional": true,
+          "status": "example"
+        }
+      }
+    },
+    "neutral": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            1,
+            0,
+            110
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.969,
+            0.001,
+            110
+          ],
+          "hex": "#f5f5f4"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.935,
+            0.002,
+            110
+          ],
+          "hex": "#e9e9e8"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.883,
+            0.003,
+            110
+          ],
+          "hex": "#d8d8d6"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.78,
+            0.005,
+            110
+          ],
+          "hex": "#b7b8b4"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.66,
+            0.006,
+            110
+          ],
+          "hex": "#92928e"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.56,
+            0.006,
+            110
+          ],
+          "hex": "#747571"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0.005,
+            110
+          ],
+          "hex": "#555552"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0.005,
+            110
+          ],
+          "hex": "#3d3d3a"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.253,
+            0.003,
+            110
+          ],
+          "hex": "#222221"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.2,
+            0.002,
+            110
+          ],
+          "hex": "#161615"
+        }
+      },
+      "$description": "Warm greys. Pages, text and borders come from here."
+    },
+    "status": {
+      "$description": "Hues reserved for state. Never reuse them for decoration or chart series.",
+      "error": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1,
+              0,
+              28
+            ],
+            "hex": "#ffffff"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.969,
+              0.014,
+              28
+            ],
+            "hex": "#fef1f0"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.935,
+              0.031,
+              28
+            ],
+            "hex": "#fee2de"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.883,
+              0.061,
+              28
+            ],
+            "hex": "#fecac2"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.128,
+              28
+            ],
+            "hex": "#ff9689"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.66,
+              0.17,
+              28
+            ],
+            "hex": "#e86154"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.56,
+              0.17,
+              28
+            ],
+            "hex": "#c44037"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.45,
+              0.153,
+              28
+            ],
+            "hex": "#98241e"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.36,
+              0.128,
+              28
+            ],
+            "hex": "#721411"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.253,
+              0.094,
+              28
+            ],
+            "hex": "#450605"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2,
+              0.068,
+              28
+            ],
+            "hex": "#2e0504"
+          }
+        },
+        "$description": "Errors and destructive actions."
+      },
+      "warning": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1,
+              0,
+              70
+            ],
+            "hex": "#ffffff"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.969,
+              0.018,
+              70
+            ],
+            "hex": "#fdf3e8"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.935,
+              0.045,
+              70
+            ],
+            "hex": "#fee5ca"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.883,
+              0.083,
+              70
+            ],
+            "hex": "#fcd09d"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.12,
+              70
+            ],
+            "hex": "#e8a95c"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.66,
+              0.142,
+              70
+            ],
+            "hex": "#c88004"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.56,
+              0.12,
+              70
+            ],
+            "hex": "#a06604"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.45,
+              0.097,
+              70
+            ],
+            "hex": "#774a01"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.36,
+              0.076,
+              70
+            ],
+            "hex": "#563503"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.253,
+              0.054,
+              70
+            ],
+            "hex": "#331d01"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2,
+              0.044,
+              70
+            ],
+            "hex": "#221200"
+          }
+        },
+        "$description": "Warnings that still let someone continue."
+      },
+      "success": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1,
+              0,
+              150
+            ],
+            "hex": "#ffffff"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.969,
+              0.017,
+              150
+            ],
+            "hex": "#edf8ef"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.935,
+              0.042,
+              150
+            ],
+            "hex": "#d7f2db"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.883,
+              0.077,
+              150
+            ],
+            "hex": "#b5e7be"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.112,
+              150
+            ],
+            "hex": "#81cc91"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.66,
+              0.14,
+              150
+            ],
+            "hex": "#47aa62"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.56,
+              0.14,
+              150
+            ],
+            "hex": "#218a45"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.45,
+              0.124,
+              150
+            ],
+            "hex": "#00672d"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.36,
+              0.099,
+              150
+            ],
+            "hex": "#004b1e"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.253,
+              0.069,
+              150
+            ],
+            "hex": "#002b0f"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2,
+              0.054,
+              150
+            ],
+            "hex": "#001c08"
+          }
+        },
+        "$description": "Completed actions."
+      },
+      "info": {
+        "50": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              1,
+              0,
+              245
+            ],
+            "hex": "#ffffff"
+          }
+        },
+        "100": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.969,
+              0.016,
+              245
+            ],
+            "hex": "#ecf6ff"
+          }
+        },
+        "200": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.935,
+              0.033,
+              245
+            ],
+            "hex": "#d8ecff"
+          }
+        },
+        "300": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.883,
+              0.059,
+              245
+            ],
+            "hex": "#b9ddfe"
+          }
+        },
+        "400": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.78,
+              0.104,
+              245
+            ],
+            "hex": "#7dbef6"
+          }
+        },
+        "500": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.66,
+              0.13,
+              245
+            ],
+            "hex": "#4299dc"
+          }
+        },
+        "600": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.56,
+              0.13,
+              245
+            ],
+            "hex": "#1c7abb"
+          }
+        },
+        "700": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.45,
+              0.113,
+              245
+            ],
+            "hex": "#01598f"
+          }
+        },
+        "800": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.36,
+              0.089,
+              245
+            ],
+            "hex": "#024068"
+          }
+        },
+        "900": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.253,
+              0.064,
+              245
+            ],
+            "hex": "#00243f"
+          }
+        },
+        "950": {
+          "$value": {
+            "colorSpace": "oklch",
+            "components": [
+              0.2,
+              0.05,
+              245
+            ],
+            "hex": "#00182b"
+          }
+        },
+        "$description": "Neutral information."
+      }
+    }
+  }
+}

@@ -60,6 +60,11 @@ async function main() {
   for (const name of ['index.html', 'guide.html', 'site.css', 'theme.js']) {
     await copyFile(new URL('./example/' + name, import.meta.url), join(directory, name));
   }
+  // The copied pages read the preview's own stylesheet instead of the book's kit.
+  for (const name of ['index.html', 'guide.html']) {
+    const page = join(directory, name);
+    await writeFile(page, (await readFile(page, 'utf8')).replace('../docs/kit/kit.css', 'tokens.css'));
+  }
   await writeFile(join(directory, 'tokens.css'), outputs.join('\n\n') + '\n');
   console.log('Open ' + join(directory, 'index.html'));
 }

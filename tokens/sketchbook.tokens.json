@@ -3,64 +3,22 @@
     "palette": {
       "$type": "color",
       "paper": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9608,
-            0.9608,
-            0.949
-          ]
-        }
+        "$value": "{color.page}"
       },
       "sheet": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            1,
-            1,
-            1
-          ]
-        }
+        "$value": "{color.surface}"
       },
       "ink": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.1255,
-            0.1373,
-            0.1373
-          ]
-        }
+        "$value": "{color.text}"
       },
       "graphite": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.3255,
-            0.3373,
-            0.3294
-          ]
-        }
+        "$value": "{color.textMuted}"
       },
       "grid": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.8471,
-            0.851,
-            0.8314
-          ]
-        }
+        "$value": "{color.borderSubtle}"
       },
       "wash": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9137,
-            0.9176,
-            0.902
-          ]
-        }
+        "$value": "{color.surfaceSunken}"
       },
       "mint": {
         "$value": {
@@ -146,35 +104,23 @@
     },
     "stroke": {
       "$type": "dimension",
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      }
+      "$value": "{borderWidth.thick}"
     },
     "display": {
       "$type": "fontFamily",
-      "$value": [
-        "Archivo Black",
-        "Impact",
-        "DejaVu Sans",
-        "sans-serif"
-      ]
+      "$value": "{font.display}"
     },
     "body": {
       "$type": "fontFamily",
-      "$value": ["system-ui", "sans-serif"]
+      "$value": "{font.interface}"
     },
     "editorial": {
       "$type": "fontFamily",
-      "$value": ["Georgia", "serif"]
+      "$value": "{font.body}"
     },
     "typewriter": {
       "$type": "fontFamily",
-      "$value": [
-        "Courier Prime",
-        "Courier New",
-        "monospace"
-      ]
+      "$value": "{font.utility}"
     },
     "dotMatrix": {
       "$type": "dimension",
@@ -240,16 +186,10 @@
     "iconProof": {
       "$type": "dimension",
       "small": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{icon.size.sm}"
       },
       "regular": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{icon.size.lg}"
       },
       "large": {
         "$value": {
@@ -277,10 +217,7 @@
       },
       "glassBlur": {
         "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{image.blur}"
       },
       "tintOpacity": {
         "$type": "number",
@@ -292,61 +229,50 @@
       }
     },
     "graphicProof": {
-      "cell": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } }
-    },
-    "illustrationSize": {
-      "$type": "dimension",
-      "regular": { "$value": { "value": 144, "unit": "px" } },
-      "small": { "$value": { "value": 36, "unit": "px" } }
-    },
-    "motionProof": {
-      "duration": {
-        "$type": "duration",
-        "quick": {
-          "$value": {
-            "value": 120,
-            "unit": "ms"
-          }
-        },
-        "measured": {
-          "$value": {
-            "value": 240,
-            "unit": "ms"
-          }
-        },
-        "deliberate": {
-          "$value": {
-            "value": 400,
-            "unit": "ms"
-          }
-        }
-      },
-      "ease": {
-        "$type": "cubicBezier",
-        "settle": {
-          "$value": [
-            0.16,
-            1,
-            0.3,
-            1
-          ]
-        },
-        "smooth": {
-          "$value": [
-            0.45,
-            0,
-            0.55,
-            1
-          ]
-        }
-      },
-      "travel": {
+      "cell": {
         "$type": "dimension",
         "$value": {
           "value": 24,
           "unit": "px"
         }
       }
-    }
+    },
+    "illustrationSize": {
+      "$type": "dimension",
+      "regular": {
+        "$value": "{illustration.size.medium}"
+      },
+      "small": {
+        "$value": "{illustration.size.small}"
+      }
+    },
+    "motionProof": {
+      "duration": {
+        "$type": "duration",
+        "quick": {
+          "$value": "{duration.quick}"
+        },
+        "measured": {
+          "$value": "{duration.measured}"
+        },
+        "deliberate": {
+          "$value": "{duration.deliberate}"
+        }
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "settle": {
+          "$value": "{easing.settle}"
+        },
+        "smooth": {
+          "$value": "{easing.smooth}"
+        }
+      },
+      "travel": {
+        "$type": "dimension",
+        "$value": "{motion.travel.md}"
+      }
+    },
+    "$description": "The sketchbook app's own pieces, built on the kit's roles. Values that belong to the brand point at the kit, so a book's decisions dress the notebook. The chapter colours, the dot matrix and the proof fixtures are the notebook's own."
   }
 }

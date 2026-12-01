@@ -18,6 +18,11 @@
     "code": {
       "$type": "fontFamily",
       "$value": "{font.family.mono}"
+    },
+    "interface": {
+      "$type": "fontFamily",
+      "$value": "{font.family.interface}",
+      "$description": "Labels, controls and navigation."
     }
   },
   "text": {
@@ -109,7 +114,7 @@
     },
     "small": {
       "$value": {
-        "fontFamily": "{font.family.secondary}",
+        "fontFamily": "{font.family.interface}",
         "fontSize": "{font.size.sm}",
         "fontWeight": "{font.weight.regular}",
         "letterSpacing": "{font.tracking.normal}",
@@ -118,7 +123,7 @@
     },
     "label": {
       "$value": {
-        "fontFamily": "{font.family.secondary}",
+        "fontFamily": "{font.family.interface}",
         "fontSize": "{font.size.sm}",
         "fontWeight": "{font.weight.medium}",
         "letterSpacing": "{font.tracking.normal}",
@@ -127,7 +132,7 @@
     },
     "caption": {
       "$value": {
-        "fontFamily": "{font.family.secondary}",
+        "fontFamily": "{font.family.interface}",
         "fontSize": "{font.size.xs}",
         "fontWeight": "{font.weight.regular}",
         "letterSpacing": "{font.tracking.wide}",

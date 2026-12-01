@@ -9,7 +9,7 @@
 // own settings choose: prefers-color-scheme, prefers-contrast and prefers-reduced-motion.
 // Text styles also get a class each (.text-body), and fluid web type becomes clamp().
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadResolver, applyExtends, resolvePointers, resolveAlias, isObj, isToken, alias, get } from './kit-lib.mjs';
 
@@ -57,6 +57,7 @@ export function declarations(tree, problems = []) {
           if (!isObj(v)) return null;
           const c = v.components.map(x => (x === 'none' ? 'none' : n(x)));
           const a = v.alpha !== undefined && v.alpha < 1 ? ` / ${n(v.alpha)}` : '';
+          if (v.hex && !a) return v.hex; // the format's hex fallback: exact for colours inside sRGB, and readable by any script
           if (v.colorSpace === 'oklch') return `oklch(${c[0]} ${c[1]} ${c[2]}${a})`;
           if (v.colorSpace === 'srgb') return a ? `rgb(${c.map(x => (x === 'none' ? x : n(x * 255))).join(' ')}${a})` : v.hex ?? '#' + c.map(x => Math.round((x === 'none' ? 0 : x) * 255).toString(16).padStart(2, '0')).join('');
           return `color(${v.colorSpace} ${c.join(' ')}${a})`;
@@ -156,7 +157,7 @@ export function kitCss(resolverPath, { header } = {}) {
     const name = Array.isArray(family) ? family[0] : family;
     return name ? `@font-face { font-family: "${name}"; src: url("${v.$value}"); font-display: swap; }` : '';
   }).filter(Boolean).join('\n');
-  header ??= `/* Generated from ${relative('.', resolverPath)} by npm run kit:css. Don't edit by hand.\n   Attributes on <html>: ${Object.entries(kit.modifiers).map(([k, m]) => `data-${kebab(k)}="${Object.keys(m.contexts).join(' | ')}"`).join(', ')}. */`;
+  header ??= `/* Generated from ${basename(resolverPath)} by npm run kit:css. Don't edit by hand.\n   Attributes on <html>: ${Object.entries(kit.modifiers).map(([k, m]) => `data-${kebab(k)}="${Object.keys(m.contexts).join(' | ')}"`).join(', ')}. */`;
   return { css: `${header}\n${faces ? faces + '\n' : ''}@layer kit {\n${[...parts.filter(Boolean), classes].join('\n\n')}\n}\n`, problems, count: base.out.size };
 }
 

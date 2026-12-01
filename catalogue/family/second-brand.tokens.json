@@ -3,59 +3,70 @@
     "$type": "color",
     "$description": "A second brand in the family overrides its hues. Roles and components follow.",
     "primary": {
+      "50": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            1,
+            0,
+            28
+          ],
+          "hex": "#ffffff"
+        }
+      },
       "100": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.975,
-            0.012,
+            0.969,
+            0.014,
             28
           ],
-          "hex": "#fff4f2"
+          "hex": "#fef1f0"
         }
       },
       "200": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.92,
-            0.039,
+            0.935,
+            0.031,
             28
           ],
-          "hex": "#fedbd6"
+          "hex": "#fee2de"
         }
       },
       "300": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.84,
-            0.072,
+            0.883,
+            0.061,
             28
           ],
-          "hex": "#f6b9b1"
+          "hex": "#fecac2"
         }
       },
       "400": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.75,
+            0.78,
             0.104,
             28
           ],
-          "hex": "#e89489"
+          "hex": "#f39e92"
         }
       },
       "500": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.65,
+            0.66,
             0.13,
             28
           ],
-          "hex": "#d36d61"
+          "hex": "#d67064"
         }
       },
       "600": {
@@ -73,44 +84,44 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.47,
+            0.45,
             0.117,
             28
           ],
-          "hex": "#913c34"
+          "hex": "#8b362e"
         }
       },
       "800": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.39,
+            0.36,
             0.098,
             28
           ],
-          "hex": "#702c26"
+          "hex": "#67241e"
         }
       },
       "900": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.29,
+            0.253,
             0.072,
             28
           ],
-          "hex": "#491b16"
+          "hex": "#3e110d"
         }
       },
       "950": {
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.22,
+            0.2,
             0.052,
             28
           ],
-          "hex": "#2f100c"
+          "hex": "#290b08"
         }
       },
       "$description": "The second brand's primary hue.",

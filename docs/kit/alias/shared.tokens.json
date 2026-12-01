@@ -1,0 +1,314 @@
+{
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": "{font.family.primary}",
+      "$description": "Headings and brand moments."
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": "{font.family.secondary}",
+      "$description": "Reading and interface text."
+    },
+    "utility": {
+      "$type": "fontFamily",
+      "$value": "{font.family.tertiary}",
+      "$description": "Labels, times and figures."
+    },
+    "code": {
+      "$type": "fontFamily",
+      "$value": "{font.family.mono}"
+    },
+    "interface": {
+      "$type": "fontFamily",
+      "$value": "{font.family.interface}",
+      "$description": "Labels, controls and navigation."
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "$description": "Text styles. Pages use these, never raw sizes. fontStyle and fontFeatures are kit extensions to the typography type.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Text styles",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "typography"
+        ],
+        "status": "example"
+      }
+    },
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.primary}",
+        "fontSize": "{font.size.4xl}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "{font.tracking.tight}",
+        "lineHeight": "{font.lineHeight.tight}"
+      }
+    },
+    "heading1": {
+      "$value": {
+        "fontFamily": "{font.family.primary}",
+        "fontSize": "{font.size.3xl}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "{font.tracking.tight}",
+        "lineHeight": "{font.lineHeight.tight}"
+      }
+    },
+    "heading2": {
+      "$value": {
+        "fontFamily": "{font.family.primary}",
+        "fontSize": "{font.size.2xl}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.snug}"
+      }
+    },
+    "heading3": {
+      "$value": {
+        "fontFamily": "{font.family.secondary}",
+        "fontSize": "{font.size.xl}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.snug}"
+      }
+    },
+    "heading4": {
+      "$value": {
+        "fontFamily": "{font.family.secondary}",
+        "fontSize": "{font.size.lg}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.snug}"
+      }
+    },
+    "eyebrow": {
+      "$value": {
+        "fontFamily": "{font.family.tertiary}",
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": "{font.tracking.wide}",
+        "lineHeight": "{font.lineHeight.snug}"
+      }
+    },
+    "lead": {
+      "$value": {
+        "fontFamily": "{font.family.secondary}",
+        "fontSize": "{font.size.lg}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.normal}"
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.secondary}",
+        "fontSize": "{font.size.md}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.normal}"
+      }
+    },
+    "small": {
+      "$value": {
+        "fontFamily": "{font.family.interface}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.normal}"
+      }
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family.interface}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.snug}"
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.interface}",
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.wide}",
+        "lineHeight": "{font.lineHeight.normal}"
+      }
+    },
+    "quote": {
+      "$value": {
+        "fontFamily": "{font.family.primary}",
+        "fontSize": "{font.size.lg}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.normal}",
+        "fontStyle": "{font.style.italic}"
+      }
+    },
+    "figures": {
+      "$value": {
+        "fontFamily": "{font.family.tertiary}",
+        "fontSize": "{font.size.md}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.normal}",
+        "fontFeatures": "{font.features.tabular}"
+      }
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.tracking.normal}",
+        "lineHeight": "{font.lineHeight.normal}",
+        "fontFeatures": "{font.features.noLigatures}"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing roles. Components use these, never the raw scale. Compact density overrides them.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Spacing roles",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "layout"
+        ],
+        "fedBy": [
+          {
+            "field": "layout.layoutStudy.density",
+            "as": "density"
+          },
+          {
+            "field": "components.productStudy.density",
+            "as": "density"
+          }
+        ],
+        "status": "example"
+      }
+    },
+    "tight": {
+      "$value": "{space.scale.2}",
+      "$description": "Small gaps between things read together, such as an eyebrow and its headline, or a label and its value."
+    },
+    "inset": {
+      "$value": "{space.scale.4}"
+    },
+    "insetSquish": {
+      "$value": "{space.scale.2}"
+    },
+    "insetStretch": {
+      "$value": "{space.scale.5}"
+    },
+    "stack": {
+      "$value": "{space.scale.4}"
+    },
+    "inline": {
+      "$value": "{space.scale.3}"
+    },
+    "gutter": {
+      "$value": "{space.scale.5}"
+    },
+    "section": {
+      "$value": "{space.scale.8}"
+    },
+    "pageMargin": {
+      "$value": "{space.scale.6}"
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Control sizes",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "components"
+        ],
+        "status": "example"
+      }
+    },
+    "height": {
+      "$value": "{target.comfortable}"
+    }
+  },
+  "focus": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Focus ring",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "accessibility",
+          "interaction"
+        ],
+        "status": "example"
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{borderWidth.thick}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "ring": {
+      "$type": "border",
+      "$value": {
+        "color": "{color.focus}",
+        "width": "{focus.width}",
+        "style": "{stroke.solid}"
+      },
+      "$description": "Visible on every focusable element (WCAG 2.4.7)."
+    }
+  },
+  "divider": {
+    "$type": "border",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Dividers",
+        "tier": "alias",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "subtle": {
+      "$value": {
+        "color": "{color.border}",
+        "width": "{borderWidth.thin}",
+        "style": "{stroke.solid}"
+      }
+    },
+    "strong": {
+      "$value": {
+        "color": "{color.text}",
+        "width": "{borderWidth.thick}",
+        "style": "{stroke.solid}"
+      }
+    }
+  }
+}

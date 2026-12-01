@@ -54,6 +54,19 @@ Every piece names the scenarios that need it and the sketchbook page that decide
 | **family** | More than one brand | A brand context per brand, overriding its hues |
 | **modes** | Always, unless removed | A more-contrast version of each theme |
 
+## The empty book is the sketch
+
+The catalogue's placeholder values are the sketchbook's own look:
+- warm greys from white sheet to ink;
+- brand hues that stay grey until the book decides them;
+- Archivo Black for display, Georgia for reading text, Courier Prime for utility and the system font for the interface.
+
+So a fresh clone, with an empty book, builds a kit that looks like an empty notebook. Each decision the owner saves replaces one of those placeholders. After `npm run build`, the notebook and every page built on the kit wear the brand, a piece at a time.
+
+**Add your own components the same way the sketchbook does.** `tokens/sketchbook.tokens.json` holds the notebook's chapter colours, dot matrix and proof fixtures. Its brand-related values point at kit roles, such as `{color.text}` and `{font.display}`. `kit:book --add` puts it into the kit as a `project` set, after the catalogue's components, so the checker validates every reference. A project adds its own component tokens with `--add` as well.
+
+**Fonts:** write a fallback after the family on the Font families page, such as `Fraunces, Georgia, serif`. A bare name keeps the slot's placeholder fallback, and the report asks for one.
+
 ## Every decision has a home
 
 Each saved field in the sketchbook lands in one of four homes:
@@ -78,16 +91,16 @@ A piece declares what fills it with `fedBy`: the sketchbook field and how it lan
 | `file`, `iconSet` | Writes attachments to the asset folder and points the tokens at them |
 | `book`, `asset`, `preview`, `note` | Records where the decision lives |
 
-**If there isn't a home, make one.** `npm run kit:book` fails when a saved field has no home. Then:
+**If there isn't a home, make one.** `npm run build` (through `kit:book`) fails when a saved field has no home. Then:
 1. Add a token, or a whole piece, to the catalogue, in the tier and scenario it belongs to. If it's words or reasoning, add it to a book piece instead.
 2. Give it a `fedBy` link to the field.
-3. Run `npm run kit -- --map`, then `npm run kit:book`.
+3. Run `npm run kit -- --map`, then `npm run build`.
 
 The same goes for a new study in the sketchbook: it isn't finished until its saved fields have homes.
 
 ## From the book to the kit
 
-`npm run kit:book` builds a project's kit from its sketchbook. Pass a book, or `--out`, to change the defaults.
+`npm run build` builds the project's kit from its sketchbook into `docs/kit/`. It runs `kit:book` on `docs/content.js` and adds the notebook's own components (`--add tokens/sketchbook.tokens.json`). The sketchbook, the example pages and the project's own pages all read `docs/kit/kit.css`, so what the book shows is what the website gets. Run `npm run kit:book -- other-book.js --out somewhere` to build a kit from another book.
 1. **It reads `docs/content.js`.** That includes shared pages and every brand.
 2. **It works out the scenarios** from the pages that are filled. `--with print,social` adds others.
 3. **It keeps the pieces those scenarios need,** and applies every saved decision through its `fedBy` link.

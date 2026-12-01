@@ -75,7 +75,7 @@
     "font": {
       "$type": "fontFamily",
       "$value": [
-        "IBM Plex Sans",
+        "Georgia",
         "Arial",
         "sans-serif"
       ]

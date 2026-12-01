@@ -1,0 +1,54 @@
+{
+  "web": {
+    "$type": "dimension",
+    "$description": "Fluid type: the build turns each min and max into a clamp() between the sm and xl breakpoints.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Fluid web type",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "website",
+          "typography"
+        ],
+        "fedBy": [
+          {
+            "field": "typography.typeStudy.scale",
+            "as": "typeScale"
+          }
+        ],
+        "status": "example"
+      }
+    },
+    "display": {
+      "min": {
+        "$value": {
+          "value": 2.441,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$value": {
+          "value": 4.768,
+          "unit": "rem"
+        }
+      }
+    },
+    "heading1": {
+      "min": {
+        "$value": {
+          "value": 1.953,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$value": {
+          "value": 3.052,
+          "unit": "rem"
+        }
+      }
+    }
+  }
+}

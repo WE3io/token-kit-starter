@@ -77,7 +77,7 @@
     },
     "surface": {
       "$value": "{palette.neutral.900}",
-      "$description": "Cards and panels.",
+      "$description": "Cards, panels and the sheet above the page.",
       "$extensions": {
         "io.github.we3io.kit": {
           "stage": 2
@@ -105,6 +105,15 @@
     "border": {
       "$value": "{palette.neutral.400}",
       "$description": "Borders that must be seen: 3:1 on every surface.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "stage": 2
+        }
+      }
+    },
+    "borderSubtle": {
+      "$value": "{palette.neutral.700}",
+      "$description": "Decorative lines and grids, such as the sketch's dot matrix. Nothing a reader needs may rely on it.",
       "$extensions": {
         "io.github.we3io.kit": {
           "stage": 2

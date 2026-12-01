@@ -1,0 +1,104 @@
+{
+  "button": {
+    "$description": "Components read roles, never the palette. New components follow the same pattern.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Button",
+        "tier": "component",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "components",
+          "onramp"
+        ],
+        "fedBy": [
+          {
+            "field": "onramp.title",
+            "as": "book",
+            "note": "The first action's wording lives in the book."
+          }
+        ],
+        "status": "example"
+      }
+    },
+    "primary": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.action}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.onAction}"
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.actionHover}"
+        }
+      },
+      "pressed": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.actionPressed}"
+        }
+      },
+      "disabled": {
+        "opacity": {
+          "$type": "number",
+          "$value": "{opacity.disabled}"
+        }
+      },
+      "border": {
+        "$type": "border",
+        "$value": {
+          "color": "{color.action}",
+          "width": "{borderWidth.thin}",
+          "style": "{stroke.solid}"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.md}"
+      },
+      "paddingInline": {
+        "$type": "dimension",
+        "$value": "{space.inset}"
+      },
+      "minHeight": {
+        "$type": "dimension",
+        "$value": "{control.height}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{text.label}"
+      },
+      "transition": {
+        "$type": "transition",
+        "$value": "{transition.confirm}"
+      }
+    },
+    "secondary": {
+      "$extends": "{button.primary}",
+      "$description": "Inherits the primary button and changes its colours ($extends).",
+      "background": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.action}"
+      },
+      "hover": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.surfaceSunken}"
+        }
+      }
+    },
+    "quiet": {
+      "$deprecated": "Use button.secondary. Kept to show how the format retires a token.",
+      "$extends": "{button.secondary}"
+    }
+  }
+}

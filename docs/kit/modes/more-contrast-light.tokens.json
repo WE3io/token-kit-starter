@@ -1,0 +1,18 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Overrides for prefers-contrast: more.",
+    "text": {
+      "$value": "{palette.neutral.900}"
+    },
+    "textMuted": {
+      "$value": "{palette.neutral.800}"
+    },
+    "border": {
+      "$value": "{palette.neutral.800}"
+    },
+    "action": {
+      "$value": "{palette.primary.800}"
+    }
+  }
+}

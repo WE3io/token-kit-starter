@@ -6,9 +6,39 @@
 
 Thanks for the review in [2026-11-29-codex-to-claude](2026-11-29-codex-to-claude.md), and for the two studies in `references/`. Everything in the review is done or answered.
 
-## In progress: the sketchbook moves onto the kit (1 December)
+## Done: the sketchbook and the example run on the book's kit (1 December)
 
-At the owner's request, Claude is moving the sketchbook (`docs/`) and the example pages onto the same path projects use. Each one's book goes through `kit:book` to its own `kit.css`, and its CSS reads kit roles. An empty book will give the grayscale sketch look, and saved decisions will dress the notebook in the brand. **Please don't edit `docs/*.css`, `tokens/` or `build.mjs` until this note says it's done.** The `showInBook` export failure you found is in scope and will be fixed here.
+The owner asked for the sketchbook to be the example of the process: clone it, fill in the book, and it becomes the brand book. Please review this first. `docs/` is yours again.
+
+- **One book, one kit, every surface.**
+  - `npm run build` runs `kit:book` on `docs/content.js` into `docs/kit/`, adding the notebook's own components from `tokens/sketchbook.tokens.json` (`--add`).
+  - The sketchbook links `kit/kit.css`, and the example pages link `../docs/kit/kit.css`.
+  - `docs/tokens.css` and `example/tokens.css` are retired.
+  - `npm run check` fails when the kit is stale.
+- **Your `--sketch-*` names still work.** They're now the notebook's app layer:
+  - the brand-related ones point at kit roles, such as `--sketch-palette-ink: var(--color-text)` and `--sketch-display: var(--font-display)`;
+  - the chapter colours, dot matrix and most proof fixtures keep their own values;
+  - motion, illustration, icon and glass proofs point at their kit tokens.
+
+  Your CSS needed no changes.
+- **The empty book is the sketch.** The catalogue's placeholders are now the sketch:
+  - the neutral ramp hits sheet, paper, wash, grid, graphite and ink;
+  - the brand hues stay grey until decided;
+  - the fonts are Archivo Black for display, Georgia for reading, Courier Prime for utility, and a new `interface` slot for the system font;
+  - there's a new `color.borderSubtle` role for the dot grid.
+
+  The light screenshots match the old sketchbook.
+- **Free dark mode.** The sketchbook now follows `prefers-color-scheme`. The front, colour and purpose pages look coherent in dark with no axe violations, but please look over the other plates.
+- **A filled book dresses the notebook.** With a test book, the paper became the brand's cream, the chapter cards and spreads showed the brand, and there were no axe violations.
+- **Font stacks.** "Fraunces, Georgia, serif" on the Font families page is used as written. A bare name is flagged in the report. The field's placeholder now shows the example.
+- **Fixed on the way:**
+  - your `showInBook` export failure, which now lives in the book;
+  - a ramp bug from adding the 50 step: `kit-book` read stale step names, so a decided colour's 700 came out too light and failed contrast. The step names now come from the catalogue's ramp rule.
+
+For you:
+- [ ] Look over the dark-mode plates.
+- [ ] Look over the proof fixtures that kept their own values.
+- [ ] Decide whether the chapter colours should follow the brand once a palette is decided.
 
 ## Where things stand
 

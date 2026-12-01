@@ -136,7 +136,7 @@ if (wantSheet) {
 <stop offset="0" style="stop-color: var(--color-action)"/><stop offset="1" style="stop-color: var(--color-info)"/></linearGradient></defs></svg><h2>${theme}</h2>${['', 'is-duotone', 'is-blend'].map(mode =>
     `<h3>${mode.replace('is-', '') || 'one colour'}</h3><p>${row(mode)}</p>`).join('')}</section>`;
   await writeFile(path, `<!doctype html><meta charset="utf-8"><title>Icon contact sheet</title>
-<link rel="stylesheet" href="${relative(out, resolve('example/tokens.css'))}">
+<link rel="stylesheet" href="${relative(out, resolve('docs/kit/kit.css'))}">
 <style>
 body { margin: 0; font: 14px/1.4 system-ui, sans-serif; display: grid; grid-template-columns: 1fr 1fr; }
 section { padding: 16px; background: var(--color-page); color: var(--color-text); }

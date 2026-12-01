@@ -1,0 +1,334 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Radius",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics",
+          "components"
+        ],
+        "status": "example"
+      }
+    },
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "pill": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    }
+  },
+  "shape": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Corner shape",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "corner": {
+      "$type": "string",
+      "$value": "round",
+      "$description": "CSS corner-shape keyword, such as round, squircle or bevel. A kit extension type."
+    }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Border widths",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "thin": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "thick": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "stroke": {
+    "$type": "strokeStyle",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Stroke styles",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "solid": {
+      "$value": "solid"
+    },
+    "dashed": {
+      "$value": {
+        "dashArray": [
+          {
+            "value": 4,
+            "unit": "px"
+          },
+          {
+            "value": 4,
+            "unit": "px"
+          }
+        ],
+        "lineCap": "round"
+      }
+    },
+    "dotted": {
+      "$value": "dotted"
+    }
+  },
+  "motif": {
+    "$description": "The brand motif as a recipe: the build draws it from these values.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Motif",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "shape": {
+      "$type": "string",
+      "$value": "stitch",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.motif",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "seed": {
+      "$type": "number",
+      "$value": 7,
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.seed",
+              "as": "number"
+            }
+          ]
+        }
+      }
+    },
+    "crop": {
+      "$type": "string",
+      "$value": "band",
+      "$description": "Where the motif may appear, such as a header band or side margin.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.crop",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "ground": {
+      "$type": "string",
+      "$value": "paper",
+      "$description": "The ground it sits on.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "fedBy": [
+            {
+              "field": "graphics.graphicStudy.ground",
+              "as": "string"
+            }
+          ]
+        }
+      }
+    },
+    "count": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "The most repeats on one surface."
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    }
+  },
+  "gradient": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Gradients",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "brand": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{palette.primary.700}",
+          "position": 0
+        },
+        {
+          "color": "{palette.secondary.500}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "angle": 135,
+          "interpolation": "oklch"
+        }
+      },
+      "$description": "The format does not yet say linear, radial or conic, so the angle and colour space are extensions."
+    }
+  },
+  "glow": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Glow",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "accent": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "color": "{palette.tertiary.300}",
+          "position": 0
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [
+              0.84,
+              0.05,
+              195
+            ],
+            "alpha": 0
+          },
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "kind": "radial",
+          "shape": "circle",
+          "interpolation": "oklch"
+        }
+      },
+      "$description": "A soft light behind a brand moment. kind, shape and interpolation are extensions."
+    }
+  },
+  "glass": {
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Glass",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "graphics"
+        ],
+        "status": "example"
+      }
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "tint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.975,
+          0.005,
+          250
+        ],
+        "hex": "#f4f7fa",
+        "alpha": 0.7
+      }
+    }
+  }
+}

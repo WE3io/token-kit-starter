@@ -15,7 +15,9 @@ import { kitCss } from './kit-css.mjs';
 
 const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-const bookPath = args.find((a, i) => !a.startsWith('--') && !['--out', '--with', '--catalogue', '--brand'].includes(args[i - 1])) ?? 'docs/content.js';
+const bookPath = args.find((a, i) => !a.startsWith('--') && !['--out', '--with', '--catalogue', '--brand', '--add'].includes(args[i - 1])) ?? 'docs/content.js';
+// A project's own component tokens, added as a set after the catalogue's components: --add path.tokens.json (repeatable).
+const added = args.flatMap((a, i) => (a === '--add' ? [args[i + 1]] : []));
 const outDir = opt('--out') ?? 'kit';
 const cataloguePath = opt('--catalogue') ?? 'catalogue/catalogue.resolver.json';
 const forced = (opt('--with') ?? '').split(',').filter(Boolean);
@@ -88,8 +90,9 @@ const visit = (file, node, path) => {
 for (const [f, j] of [...cat.files()].map(p => [relative(catRoot, p), JSON.parse(readFileSync(p, 'utf8'))])) visit(f, j, '');
 
 // ---------- transforms ----------
-const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+// The ramp rule (step names, lightness, chroma scale) comes from the catalogue, so the two can't drift apart.
 const rule = files.get('base/color.tokens.json')?.palette?.$extensions?.[NS]?.rule ?? {};
+const STEPS = rule.steps ?? [100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 const inGamut = l => l.every(c => c >= -1e-4 && c <= 1 + 1e-4);
 const gamma = c => { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };
 const oklch = ([L, C, H]) => { let c = C; while (c > 0 && !inGamut(oklchToLinear([L, c, H]))) c -= 0.002; c = Math.max(0, c); return { colorSpace: 'oklch', components: [+L.toFixed(3), +c.toFixed(3), +H.toFixed(1)], hex: '#' + oklchToLinear([L, c, H]).map(gamma).map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('') }; };
@@ -100,6 +103,7 @@ const SCENE_PACE = { confirm: 'quick', step: 'measured', finish: 'deliberate' };
 const EXT = { 'image/svg+xml': 'svg', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'font/woff2': 'woff2', 'font/woff': 'woff', 'font/ttf': 'ttf', 'font/otf': 'otf', 'application/font-woff2': 'woff2' };
 const assets = [];
 const recordAssets = [];
+const bareFonts = [];
 const writeAsset = (value, wanted, record) => {
   const m = typeof value === 'string' && value.match(/^data:([^;,]+)(;base64)?,(.*)$/s);
   if (!m) return value; // already a path or URL
@@ -133,7 +137,13 @@ const apply = (link, value, field, page) => {
       break;
     }
     case 'colour': if (!isHex(value)) return false; target.$value = srgb(value); break;
-    case 'fontFamily': target.$value = [String(value), ...(Array.isArray(target.$value) ? target.$value.slice(1) : [])]; break;
+    case 'fontFamily': {
+      // "Fraunces, Georgia, serif" is used as written. A bare name keeps the slot's fallbacks, and the report asks for one.
+      const stack = String(value).split(',').map(f => f.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+      if (stack.length > 1) target.$value = stack;
+      else { target.$value = [stack[0], ...(Array.isArray(target.$value) ? target.$value.slice(1) : [])]; bareFonts.push(`${field} (${stack[0]})`); }
+      break;
+    }
     case 'typeScale': {
       const s = TYPE_SCALES[value]; if (!s) return false;
       const base = s.small / 16, rem = v => ({ value: +v.toFixed(3), unit: 'rem' });
@@ -192,7 +202,8 @@ const apply = (link, value, field, page) => {
 };
 
 // ---------- walk the book's decisions ----------
-const BOOK_FIELDS = new Set(['title', 'notes', 'include']); // every page's own words live in the book
+// Every page's own words, and whether it appears in the reading edition, live in the book.
+const BOOK_FIELDS = new Set(['title', 'notes', 'showInBook']);
 const homes = { kit: [], book: [], asset: [], preview: [], none: [] };
 const leaves = (obj, prefix) => Object.entries(obj).flatMap(([k, v]) => (isObj(v) ? leaves(v, `${prefix}.${k}`) : [[`${prefix}.${k}`, v]]));
 const applyPage = (topic, page) => {
@@ -273,6 +284,12 @@ for (const [, j] of files) dropMissingFiles(j, '', undefined);
 mkdirSync(outDir, { recursive: true });
 for (const [f, j] of files) { const p = join(outDir, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, JSON.stringify(j, null, 2) + '\n'); }
 for (const s of Object.values(resolver.sets)) s.sources = s.sources.filter(r => !r.$ref || files.has(r.$ref));
+if (added.length) {
+  resolver.sets.project = { description: "The project's own components, built on the kit's roles", sources: added.map(f => ({ $ref: `project/${f.split('/').pop()}` })) };
+  for (const f of added) { const p = join(outDir, 'project', f.split('/').pop()); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, readFileSync(f, 'utf8')); }
+  const at = resolver.resolutionOrder.findIndex(r => r.$ref === '#/sets/components');
+  resolver.resolutionOrder.splice(at < 0 ? resolver.resolutionOrder.length : at + 1, 0, { $ref: '#/sets/project' });
+}
 writeFileSync(join(outDir, 'kit.resolver.json'), JSON.stringify(resolver, null, 2) + '\n');
 for (const a of assets) { const p = join(outDir, a.path); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, a.data); }
 
@@ -295,6 +312,7 @@ const lines = [
   `# Kit report: ${main.name ?? main.id}`, '',
   `Generated from \`${bookPath}\` into \`${outDir}/\`, with \`kit.css\` (${built.count} custom properties). Scenarios: ${[...scenarios].join(', ')}.${family.length ? ` Brands: ${[main, ...family].map(b => b.name ?? b.id).join(', ')}.` : ''}`, '',
   `**Pieces:** ${counts.decided ?? 0} decided, ${counts.example ?? 0} still the catalogue's example, ${counts.book ?? 0} that live in the book.`, '',
+  ...(bareFonts.length ? [`**Fonts named without a fallback:** ${bareFonts.join(', ')}. Without its file, a font falls back to the slot's example. Write the fallback after a comma, such as \`Fraunces, Georgia, serif\`.`, ''] : []),
   ...(missingFiles.length ? [`**Files not added yet:** ${missingFiles.map(p => `\`${p}\``).join(', ')}. Their groups stay empty until the book has the file; pages use the fallbacks meanwhile.`, ''] : []),
   ...(recordAssets.length ? [`**Assets written with their records:** ${recordAssets.map(a => `\`${a}\``).join(', ')}.`, ''] : []),
   `**Decisions found in the book:** ${homes.kit.length} landed in kit tokens, ${homes.book.length} live in the book, ${homes.asset.length} travel with their assets, ${homes.preview.length} were preview settings${homes.none.length ? `, and **${homes.none.length} ${homes.none.length === 1 ? 'has' : 'have'} no home yet**` : ''}.`, '',

@@ -1,0 +1,278 @@
+{
+  "sketch": {
+    "palette": {
+      "$type": "color",
+      "paper": {
+        "$value": "{color.page}"
+      },
+      "sheet": {
+        "$value": "{color.surface}"
+      },
+      "ink": {
+        "$value": "{color.text}"
+      },
+      "graphite": {
+        "$value": "{color.textMuted}"
+      },
+      "grid": {
+        "$value": "{color.borderSubtle}"
+      },
+      "wash": {
+        "$value": "{color.surfaceSunken}"
+      },
+      "mint": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4118,
+            0.8039,
+            0.6902
+          ]
+        }
+      },
+      "melon": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.5373,
+            0.4196
+          ]
+        }
+      },
+      "gold": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.7725,
+            0.298
+          ]
+        }
+      },
+      "sky": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5294,
+            0.749,
+            0.9529
+          ]
+        }
+      },
+      "lilac": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7255,
+            0.6549,
+            0.9804
+          ]
+        }
+      },
+      "rose": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9529,
+            0.5961,
+            0.7294
+          ]
+        }
+      }
+    },
+    "section": {
+      "$type": "color",
+      "direction": {
+        "$value": "{sketch.palette.mint}"
+      },
+      "voice": {
+        "$value": "{sketch.palette.melon}"
+      },
+      "colour": {
+        "$value": "{sketch.palette.gold}"
+      },
+      "type": {
+        "$value": "{sketch.palette.sky}"
+      },
+      "marks": {
+        "$value": "{sketch.palette.lilac}"
+      },
+      "applications": {
+        "$value": "{sketch.palette.rose}"
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "$value": "{borderWidth.thick}"
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": "{font.display}"
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": "{font.interface}"
+    },
+    "editorial": {
+      "$type": "fontFamily",
+      "$value": "{font.body}"
+    },
+    "typewriter": {
+      "$type": "fontFamily",
+      "$value": "{font.utility}"
+    },
+    "dotMatrix": {
+      "$type": "dimension",
+      "paperPitch": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "panelPitch": {
+        "$value": {
+          "value": 5,
+          "unit": "px"
+        }
+      },
+      "dotRadius": {
+        "$value": {
+          "value": 0.8,
+          "unit": "px"
+        }
+      }
+    },
+    "study": {
+      "$type": "color",
+      "primary": {
+        "$value": "{sketch.palette.ink}"
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.57,
+            0.57,
+            0.57
+          ]
+        }
+      },
+      "tertiary": {
+        "$value": "{sketch.palette.grid}"
+      }
+    },
+    "logoProof": {
+      "$type": "dimension",
+      "headerHeight": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "headerWidth": {
+        "$value": {
+          "value": 144,
+          "unit": "px"
+        }
+      },
+      "faviconSize": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "iconProof": {
+      "$type": "dimension",
+      "small": {
+        "$value": "{icon.size.sm}"
+      },
+      "regular": {
+        "$value": "{icon.size.lg}"
+      },
+      "large": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      }
+    },
+    "layoutProof": {
+      "unit": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "photoProof": {
+      "focusBlur": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "glassBlur": {
+        "$type": "dimension",
+        "$value": "{image.blur}"
+      },
+      "tintOpacity": {
+        "$type": "number",
+        "$value": 0.55
+      },
+      "grainOpacity": {
+        "$type": "number",
+        "$value": 0.23
+      }
+    },
+    "graphicProof": {
+      "cell": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "illustrationSize": {
+      "$type": "dimension",
+      "regular": {
+        "$value": "{illustration.size.medium}"
+      },
+      "small": {
+        "$value": "{illustration.size.small}"
+      }
+    },
+    "motionProof": {
+      "duration": {
+        "$type": "duration",
+        "quick": {
+          "$value": "{duration.quick}"
+        },
+        "measured": {
+          "$value": "{duration.measured}"
+        },
+        "deliberate": {
+          "$value": "{duration.deliberate}"
+        }
+      },
+      "ease": {
+        "$type": "cubicBezier",
+        "settle": {
+          "$value": "{easing.settle}"
+        },
+        "smooth": {
+          "$value": "{easing.smooth}"
+        }
+      },
+      "travel": {
+        "$type": "dimension",
+        "$value": "{motion.travel.md}"
+      }
+    },
+    "$description": "The sketchbook app's own pieces, built on the kit's roles. Values that belong to the brand point at the kit, so a book's decisions dress the notebook. The chapter colours, the dot matrix and the proof fixtures are the notebook's own."
+  }
+}

@@ -22,7 +22,7 @@ On a pause, leave a short recap of decisions, open questions and the next useful
 
 ### Let each decision wash through
 
-A decision made in one section can enrich every other. After each one, say which pages and outputs it touches. Values held in tokens carry through on their own. Copy, compositions, images and applications don't, so offer a pass over the ones it affects. For example, a sharper audience can change the website's headline, the social layouts and the photo brief. Run `npm run kit:book` to carry saved decisions into the kit. If one has no home, give it one in the catalogue ([KIT.md](KIT.md#every-decision-has-a-home)).
+A decision made in one section can enrich every other. After each one, say which pages and outputs it touches. Values held in tokens carry through on their own. Copy, compositions, images and applications don't, so offer a pass over the ones it affects. For example, a sharper audience can change the website's headline, the social layouts and the photo brief. Run `npm run build` to carry saved decisions into the kit. If one has no home, give it one in the catalogue ([KIT.md](KIT.md#every-decision-has-a-home)).
 
 ### Explore freely
 
@@ -50,7 +50,7 @@ While exploring, move fast. Stand-in photos, rough sketches and quick directions
 
 A project's own start page carries these rules.
 
-1. **Build with the generated output, never the source.** That's `kit/kit.css`. Run `npm run kit:book` to make it. From an empty book it holds the catalogue's example values, and each decision saved in the book replaces them. A page in another folder links it with a relative path, such as `../kit/kit.css`. The small example pages in `example/` keep their own `example/tokens.css`, generated from `tokens/` by `npm run build`. For an app, `npm run kit:export` writes the same kit for iOS, Android, Compose, Flutter, JS or SCSS ([KIT.md](KIT.md#other-platforms)).
+1. **Build with the generated output, never the source.** That's `docs/kit/kit.css`, which `npm run build` makes from the book, `docs/content.js`. From an empty book it holds the grayscale sketch, and each decision saved in the book replaces a piece of it. The sketchbook and the example pages read the same file. A page in another folder links it with a relative path, such as `../docs/kit/kit.css`. For an app, `npm run kit:export` writes the same kit for iOS, Android, Compose, Flutter, JS or SCSS ([KIT.md](KIT.md#other-platforms)).
 2. **Name a role, never a value.** Write `var(--color-action)`, `var(--space-inset)` and `var(--font-display)`. Don't type a hex code, a pixel size or a font name. Each part of the system has its own sheet:
 
    | For | Read | Key rules |

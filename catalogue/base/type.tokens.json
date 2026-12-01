@@ -18,9 +18,10 @@
       "$type": "fontFamily",
       "primary": {
         "$value": [
-          "IBM Plex Serif",
-          "Georgia",
-          "serif"
+          "Archivo Black",
+          "Impact",
+          "DejaVu Sans",
+          "sans-serif"
         ],
         "$description": "Display: headings and brand moments. Lead with a distinctive family.",
         "$extensions": {
@@ -36,11 +37,10 @@
       },
       "secondary": {
         "$value": [
-          "IBM Plex Sans",
-          "system-ui",
-          "sans-serif"
+          "Georgia",
+          "serif"
         ],
-        "$description": "Body: reading and interface text.",
+        "$description": "Body: reading text.",
         "$extensions": {
           "io.github.we3io.kit": {
             "fedBy": [
@@ -54,9 +54,9 @@
       },
       "tertiary": {
         "$value": [
-          "IBM Plex Sans Condensed",
-          "system-ui",
-          "sans-serif"
+          "Courier Prime",
+          "Courier New",
+          "monospace"
         ],
         "$description": "Utility: labels, times and figures.",
         "$extensions": {
@@ -73,11 +73,23 @@
       },
       "mono": {
         "$value": [
-          "IBM Plex Mono",
           "ui-monospace",
+          "Courier New",
           "monospace"
         ],
         "$description": "Code and tabular data."
+      },
+      "interface": {
+        "$value": [
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Interface text, when it differs from reading text. The system font loads instantly and feels native.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "optional": true
+          }
+        }
       },
       "math": {
         "$value": [

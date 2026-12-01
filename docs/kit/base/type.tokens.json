@@ -1,0 +1,251 @@
+{
+  "font": {
+    "$description": "Type foundations. Text styles in alias/text combine these.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Type",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "fonts",
+          "typography"
+        ],
+        "status": "example"
+      }
+    },
+    "family": {
+      "$type": "fontFamily",
+      "primary": {
+        "$value": [
+          "Archivo Black",
+          "Impact",
+          "DejaVu Sans",
+          "sans-serif"
+        ],
+        "$description": "Display: headings and brand moments. Lead with a distinctive family.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "fonts.roles.display",
+                "as": "fontFamily"
+              }
+            ]
+          }
+        }
+      },
+      "secondary": {
+        "$value": [
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Body: reading text.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "fedBy": [
+              {
+                "field": "fonts.roles.body",
+                "as": "fontFamily"
+              }
+            ]
+          }
+        }
+      },
+      "tertiary": {
+        "$value": [
+          "Courier Prime",
+          "Courier New",
+          "monospace"
+        ],
+        "$description": "Utility: labels, times and figures.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "optional": true,
+            "fedBy": [
+              {
+                "field": "fonts.roles.utility",
+                "as": "fontFamily"
+              }
+            ]
+          }
+        }
+      },
+      "mono": {
+        "$value": [
+          "ui-monospace",
+          "Courier New",
+          "monospace"
+        ],
+        "$description": "Code and tabular data."
+      },
+      "interface": {
+        "$value": [
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Interface text, when it differs from reading text. The system font loads instantly and feels native.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "optional": true
+          }
+        }
+      }
+    },
+    "file": {
+      "$type": "file",
+      "$description": "Font files in the asset folder. A kit extension: the format lists file as a likely future type.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "piece": "Font files",
+          "tier": "base",
+          "scenarios": [
+            "core"
+          ],
+          "decidedBy": [
+            "fonts"
+          ],
+          "status": "example"
+        }
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "style": {
+      "$type": "fontStyle",
+      "$description": "A kit extension: the format lists font style as a likely future type.",
+      "normal": {
+        "$value": "normal"
+      },
+      "italic": {
+        "$value": "italic"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "A modular scale from a 1rem base. Use rem so text follows the reader's settings.",
+      "$extensions": {
+        "io.github.we3io.kit": {
+          "rule": {
+            "base": 1,
+            "ratio": 1.25,
+            "scale": "editorial"
+          },
+          "fedBy": [
+            {
+              "field": "typography.typeStudy.scale",
+              "as": "typeScale"
+            }
+          ]
+        }
+      },
+      "xs": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 1.563,
+          "unit": "rem"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 1.953,
+          "unit": "rem"
+        }
+      },
+      "3xl": {
+        "$value": {
+          "value": 2.441,
+          "unit": "rem"
+        }
+      },
+      "4xl": {
+        "$value": {
+          "value": 3.052,
+          "unit": "rem"
+        }
+      }
+    },
+    "lineHeight": {
+      "$type": "number",
+      "$description": "Multipliers of the font size.",
+      "tight": {
+        "$value": 1.15
+      },
+      "snug": {
+        "$value": 1.3
+      },
+      "normal": {
+        "$value": 1.5
+      }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "$description": "Letter spacing in rem, because the format allows only px and rem.",
+      "tight": {
+        "$value": {
+          "value": -0.02,
+          "unit": "rem"
+        }
+      },
+      "normal": {
+        "$value": {
+          "value": 0,
+          "unit": "rem"
+        }
+      },
+      "wide": {
+        "$value": {
+          "value": 0.05,
+          "unit": "rem"
+        }
+      }
+    },
+    "features": {
+      "$type": "string",
+      "$description": "OpenType feature settings, as CSS font-feature-settings. A kit extension type.",
+      "tabular": {
+        "$value": "\"tnum\" 1"
+      },
+      "noLigatures": {
+        "$value": "\"liga\" 0, \"calt\" 0"
+      }
+    }
+  }
+}

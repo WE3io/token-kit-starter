@@ -1,0 +1,36 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Compact density: tighter roles, same scale.",
+    "tight": {
+      "$value": "{space.scale.1}"
+    },
+    "inset": {
+      "$value": "{space.scale.3}"
+    },
+    "insetSquish": {
+      "$value": "{space.scale.1}"
+    },
+    "insetStretch": {
+      "$value": "{space.scale.4}"
+    },
+    "stack": {
+      "$value": "{space.scale.3}"
+    },
+    "inline": {
+      "$value": "{space.scale.2}"
+    },
+    "gutter": {
+      "$value": "{space.scale.4}"
+    },
+    "section": {
+      "$value": "{space.scale.7}"
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "height": {
+      "$value": "{target.compact}"
+    }
+  }
+}

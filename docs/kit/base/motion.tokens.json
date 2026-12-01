@@ -1,0 +1,232 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Durations named by pace, as the Motion page names them.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Durations",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "motion"
+        ],
+        "status": "example"
+      }
+    },
+    "instant": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    },
+    "quick": {
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      }
+    },
+    "measured": {
+      "$value": {
+        "value": 240,
+        "unit": "ms"
+      }
+    },
+    "deliberate": {
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      }
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Easing",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "motion"
+        ],
+        "status": "example"
+      }
+    },
+    "settle": {
+      "$value": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "$description": "Quick start, gentle stop. For things arriving."
+    },
+    "smooth": {
+      "$value": [
+        0.45,
+        0,
+        0.55,
+        1
+      ],
+      "$description": "Gentle start and stop. For things moving between places."
+    },
+    "exit": {
+      "$value": [
+        0.3,
+        0,
+        1,
+        1
+      ],
+      "$description": "For things leaving."
+    }
+  },
+  "transition": {
+    "$type": "transition",
+    "$description": "Movements named by job. The Motion page decides confirm, step and finish.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Transitions",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "motion"
+        ],
+        "fedBy": [
+          {
+            "field": "motion.motionStudy.scene",
+            "as": "motionScene"
+          },
+          {
+            "field": "motion.motionStudy.pace",
+            "as": "motionScene"
+          },
+          {
+            "field": "motion.motionStudy.ease",
+            "as": "motionScene"
+          }
+        ],
+        "status": "example"
+      }
+    },
+    "confirm": {
+      "$value": {
+        "duration": "{duration.quick}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.settle}"
+      }
+    },
+    "step": {
+      "$value": {
+        "duration": "{duration.measured}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.smooth}"
+      }
+    },
+    "finish": {
+      "$value": {
+        "duration": "{duration.deliberate}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.settle}"
+      }
+    },
+    "exit": {
+      "$value": {
+        "duration": "{duration.quick}",
+        "delay": {
+          "value": 0,
+          "unit": "ms"
+        },
+        "timingFunction": "{easing.exit}"
+      }
+    }
+  },
+  "motion": {
+    "$description": "Distances and depth for movement.",
+    "$extensions": {
+      "io.github.we3io.kit": {
+        "piece": "Travel and depth",
+        "tier": "base",
+        "scenarios": [
+          "core"
+        ],
+        "decidedBy": [
+          "motion"
+        ],
+        "status": "example"
+      }
+    },
+    "travel": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "stagger": {
+      "$type": "duration",
+      "$value": {
+        "value": 40,
+        "unit": "ms"
+      }
+    },
+    "perspective": {
+      "$type": "dimension",
+      "$value": {
+        "value": 800,
+        "unit": "px"
+      }
+    },
+    "parallax": {
+      "$type": "number",
+      "near": {
+        "$value": 1.2
+      },
+      "far": {
+        "$value": 0.8
+      }
+    },
+    "spring": {
+      "gentle": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "$description": "A cubic fallback. The build makes a linear() curve from the spring values.",
+        "$extensions": {
+          "io.github.we3io.kit": {
+            "spring": {
+              "stiffness": 170,
+              "damping": 26,
+              "mass": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

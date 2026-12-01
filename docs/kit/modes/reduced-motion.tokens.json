@@ -1,0 +1,41 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Reduced motion: movements finish at once.",
+    "quick": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    },
+    "measured": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    },
+    "deliberate": {
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    }
+  },
+  "motion": {
+    "travel": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

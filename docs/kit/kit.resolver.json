@@ -1,0 +1,161 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "My brand kit",
+  "version": "2025.10",
+  "description": "Generated from docs/content.js by npm run kit:book. Scenarios: core, modes.",
+  "sets": {
+    "base": {
+      "description": "Base values",
+      "sources": [
+        {
+          "$ref": "base/color.tokens.json"
+        },
+        {
+          "$ref": "base/type.tokens.json"
+        },
+        {
+          "$ref": "base/space.tokens.json"
+        },
+        {
+          "$ref": "base/shape.tokens.json"
+        },
+        {
+          "$ref": "base/depth.tokens.json"
+        },
+        {
+          "$ref": "base/motion.tokens.json"
+        },
+        {
+          "$ref": "base/marks.tokens.json"
+        }
+      ]
+    },
+    "shared": {
+      "description": "Theme-independent roles: text styles, spacing roles, focus and dividers",
+      "sources": [
+        {
+          "$ref": "alias/shared.tokens.json"
+        }
+      ]
+    },
+    "components": {
+      "description": "Component recipes",
+      "sources": [
+        {
+          "$ref": "component/components.tokens.json"
+        }
+      ]
+    },
+    "channels": {
+      "description": "Web, email, social, slides, print and merchandise",
+      "sources": [
+        {
+          "$ref": "channel/channels.tokens.json"
+        }
+      ]
+    },
+    "book": {
+      "description": "Where book-only decisions live (empty groups)",
+      "sources": [
+        {
+          "$ref": "book/book.tokens.json"
+        }
+      ]
+    },
+    "project": {
+      "description": "The project's own components, built on the kit's roles",
+      "sources": [
+        {
+          "$ref": "project/sketchbook.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "density": {
+      "description": "Spacing density (scenario: core). The Layout and Components pages decide the default.",
+      "contexts": {
+        "comfortable": [],
+        "compact": [
+          {
+            "$ref": "modes/compact.tokens.json"
+          }
+        ]
+      },
+      "default": "comfortable"
+    },
+    "motion": {
+      "description": "Motion preference (scenario: core). Reduced sets durations and travel to zero for prefers-reduced-motion.",
+      "contexts": {
+        "full": [],
+        "reduced": [
+          {
+            "$ref": "modes/reduced-motion.tokens.json"
+          }
+        ]
+      },
+      "default": "full"
+    },
+    "theme": {
+      "description": "Colour theme (scenario: core), with a more-contrast variant of each for prefers-contrast: more (scenario: modes).",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "alias/light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "alias/dark.tokens.json"
+          }
+        ],
+        "lightMoreContrast": [
+          {
+            "$ref": "alias/light.tokens.json"
+          },
+          {
+            "$ref": "modes/more-contrast-light.tokens.json"
+          }
+        ],
+        "darkMoreContrast": [
+          {
+            "$ref": "alias/dark.tokens.json"
+          },
+          {
+            "$ref": "modes/more-contrast-dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/motion"
+    },
+    {
+      "$ref": "#/sets/shared"
+    },
+    {
+      "$ref": "#/modifiers/density"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/sets/components"
+    },
+    {
+      "$ref": "#/sets/project"
+    },
+    {
+      "$ref": "#/sets/channels"
+    },
+    {
+      "$ref": "#/sets/book"
+    }
+  ]
+}
