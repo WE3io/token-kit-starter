@@ -147,8 +147,9 @@ function topicGuidance(topic,page) {
     Object.keys(page.roles || {}).length && 'Recorded roles: '+Object.entries(page.roles).map(([key,value])=>key+' = '+value).join(', '),
     primary && 'Read this guide if you can access it, or ask me to share it: '+primary.url,
     topic.start,
-    'Ask one question at a time. Use a real audience situation to test the answer. Identify anything we are assuming. Discuss alternatives, then wait for my choice.',
-    'Return wording I can place in my book, the reason for the decision, and one real surface where we can test it. If a design value will recur, propose its role, theme and consuming element. Identify what belongs in copy or an asset file.'
+    'Ask one question at a time. Use a real audience situation to test the answer. Identify anything we are assuming. Offer alternatives, say which you would choose and why, and leave the final call to me.',
+    'If we stall, or an answer could belong to any brand, try one of the moves in https://github.com/WE3io/token-kit-starter/blob/main/PARTNER.md#moves-that-push-exploration and tell me which one you are using.',
+    'Return wording I can place in my book, the reason for the decision, and one real surface where we can test it. If a design value will recur, propose its role, theme and consuming element, and name the kit piece it fills (https://github.com/WE3io/token-kit-starter/blob/main/KIT.md). Identify what belongs in copy or an asset file.'
   ].filter(Boolean).join('\n\n');
   const box = el('textarea'); box.value = content; box.readOnly = true; box.rows = 7; box.setAttribute('aria-label','Conversation starter for '+topic.name);
   const copy = el('button','Copy conversation starter'), receipt = el('span'); receipt.setAttribute('role','status');
