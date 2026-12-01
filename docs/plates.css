@@ -523,6 +523,8 @@ body:has(#reader:not([hidden])) { background:var(--sheet); min-height:100vh; }
 .bar .repo-link { display:inline-flex; align-items:center; gap:.3em; border:var(--line); padding:.4rem .65rem; text-decoration:none; background:var(--sheet); }
 .bar .repo-link:hover { text-decoration:underline; }
 .kickoff { margin-top:.9rem; max-width:37rem; }
+.kickoff-label { display:block; margin:.75rem 0 .25rem; font-weight:650; }
+.kickoff-hint { margin:.35rem 0 .75rem; font-size:.9rem; }
 @media(max-width:36rem) {
   .mast .bar { display:grid; justify-content:start; gap:.35rem; padding-block:.6rem; }
   .mast nav { justify-content:start; }

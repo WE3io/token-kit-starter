@@ -566,6 +566,13 @@ $('export').onclick = () => {
   const link = el('a'); link.href = url; link.download = 'content.js'; link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
+// A pasted repository link goes into the kickoff, so the agent knows which copy to work in.
+const kickoffText = $('kickoff-prompt').value;
+$('kickoff-repo').oninput = () => {
+  const repo = $('kickoff-repo').value.trim();
+  $('kickoff-prompt').value = repo ? kickoffText.replace(/^My project’s repository \(optional\):.*$/m, 'My project’s repository: ' + repo) : kickoffText;
+  $('kickoff-status').textContent = '';
+};
 bindPromptCopy($('copy-kickoff'),$('kickoff-prompt'),$('kickoff-status'));
 chosenLanguage = rememberedLanguage();
 selectBrand(brands); render();
