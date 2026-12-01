@@ -149,6 +149,21 @@ side with npm run review. Tell me which you'd pick and why. I'll make the call, 
 record the choice and the reasons in the taste log.
 ```
 
+## Refine a working page
+
+Once a page has real copy and a palette or type choice the owner likes, open it at the size its audience will use. Pick one question the current design leaves unresolved. These repositories offer different ways to answer it. Choose whichever fits the question.
+
+| What you see | What to try |
+| --- | --- |
+| The headline, introduction and main action all compete for attention. | Start with **Impeccable**. Its critique can focus on a single section. Ask what draws the eye first and which change would make the intended reading order clearer. [Impeccable](https://github.com/pbakaus/impeccable) |
+| The colours and fonts feel right, but the page could belong to anyone. | Use **Taste Skill** to explore the composition of the existing page. Keep the same words, colours and families. Compare the current layout with one that gives a distinctive brand detail more room. [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
+| The owner likes the direction but suspects a few details still feel templated. | **Hallmark** has a report-only audit for an existing page. Ask which repeated pattern weakens this particular brand. Try changing one instance and compare it with the original. [Hallmark](https://github.com/Nutlope/hallmark) |
+| A working site is ready for an outside eye, or a more ambitious art direction is on the table. | Use **/jury** for a screenshot-backed critique on desktop and phone. Look at the evidence behind one finding that matters to your audience. Its score is an independent estimate. The same repository’s **/awwwards** is useful when the owner wants to explore a new direction for the site. [The /awwwards and /jury repository](https://github.com/juliobsz/skills) |
+
+**Try it in the conversation**
+
+> Open our page with the current brand kit. On a phone, does the accent colour draw your eye to the action we want someone to take? Show me the current version beside one alternative using the same palette. Tell me which you’d keep and why. Once we agree, record the choice and what we tried in the project book, rebuild, and show me where it changed in our sketchbook.
+
 ## Where to find great work
 
 Look widely and annotate what you keep. These sources are for learning *why* something works, not for copying.

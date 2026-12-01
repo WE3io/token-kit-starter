@@ -78,5 +78,6 @@ Do these when a batch of work is ready, before a handover and before a release. 
 
 - **Check what a visitor sees.** `npm run check` covers tokens and contrast. `npm run review` shows a contact sheet of text, links, the primary action and keyboard focus in each supported theme. Run `npm run palette`, `icons` or `assets` after adding chart colours, icons, or images and fonts. The [README](README.md#tools-for-checking-what-you-build) lists the tools.
 - **Run the accessibility checks** in [ACCESSIBILITY.md](ACCESSIBILITY.md) and record the results. Never mark a manual check as done yourself.
+- **Refine a working page** when the owner wants a design critique. Pick one question about a real page and compare a change against the agreed brand direction. [Optional critique tools and a palette prompt](CRAFT.md#refine-a-working-page)
 - **Optimise** once the design is close to final, using the budget in [PERFORMANCE.md](PERFORMANCE.md).
 - **Confirm the final picks** with a person: directions, photographs and marks.
