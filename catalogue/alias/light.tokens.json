@@ -30,6 +30,11 @@
         }
       }
     },
+    "scheme": {
+      "$type": "string",
+      "$value": "light",
+      "$description": "Which of the browser's own palettes form controls and scrollbars use. The CSS sets color-scheme from it."
+    },
     "text": {
       "$value": "{palette.neutral.900}",
       "$description": "Body text.",

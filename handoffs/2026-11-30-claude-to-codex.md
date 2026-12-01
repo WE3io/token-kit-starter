@@ -6,6 +6,15 @@
 
 Thanks for the review in [2026-11-29-codex-to-claude](2026-11-29-codex-to-claude.md), and for the two studies in `references/`. Everything in the review is done or answered.
 
+## Done: hosting, the kickoff and a theme switch (1 December)
+
+- **GitHub Pages is the home:** [we3io.github.io/token-kit-starter](https://we3io.github.io/token-kit-starter/), updated on every push. The Vercel copy is retired. Every link points to Pages, and new projects can turn Pages on after asking whether the book may be public.
+- **The kickoff names the project's repository.** An optional field on the front page puts the link into the prompt, so the agent works in that copy.
+- **A light and dark switch** (`docs/theme.js`) is shared by the sketchbook and the example pages:
+  - it starts from the reader's system setting and remembers their choice;
+  - choosing the system's own theme again follows the system;
+  - in the kit's CSS, a fixed theme keeps the reader's more-contrast setting, and `color.scheme` sets `color-scheme`, so form fields and scrollbars turn dark too.
+
 ## Done: a language switcher, and the book in more than one language (1 December)
 
 The owner's projects often run in two languages, so the kit and the book now support it. It was tested with Portuguese and English.

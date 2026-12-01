@@ -57,13 +57,14 @@ async function main() {
   }
   await mkdir(parent, { recursive: true });
   const directory = await mkdtemp(join(resolve(parent), 'kit-'));
-  for (const name of ['index.html', 'guide.html', 'site.css', 'theme.js']) {
+  for (const name of ['index.html', 'guide.html', 'site.css']) {
     await copyFile(new URL('./example/' + name, import.meta.url), join(directory, name));
   }
-  // The copied pages read the preview's own stylesheet instead of the book's kit.
+  await copyFile(new URL('./docs/theme.js', import.meta.url), join(directory, 'theme.js'));
+  // The copied pages read the preview's own stylesheet and switch instead of the book's.
   for (const name of ['index.html', 'guide.html']) {
     const page = join(directory, name);
-    await writeFile(page, (await readFile(page, 'utf8')).replace('../docs/kit/kit.css', 'tokens.css'));
+    await writeFile(page, (await readFile(page, 'utf8')).replace('../docs/kit/kit.css', 'tokens.css').replace('../docs/theme.js', 'theme.js'));
   }
   await writeFile(join(directory, 'tokens.css'), outputs.join('\n\n') + '\n');
   console.log('Open ' + join(directory, 'index.html'));

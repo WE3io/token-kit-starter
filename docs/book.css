@@ -19,6 +19,10 @@ a { color: inherit; }
 .bar a { font: bold .86rem var(--mono); text-underline-offset: .2em; }
 .bar .wordmark { display: flex; align-items: center; gap: .5rem; text-decoration: none; font-size: 1rem; }
 .brandmark { font-size: 2rem; line-height: 1; }
+/* The theme switch (theme.js): it starts from the reader's system setting. A filled dot shows dark is on. */
+.theme-toggle { display: inline-flex; align-items: center; justify-self: start; min-height: var(--target-min); padding: .4rem .65rem; border: var(--line); background: var(--sheet); color: var(--ink); font: bold .86rem var(--mono); cursor: pointer; }
+.theme-dot { display: inline-block; width: .7em; height: .7em; margin-inline-end: .45em; border: var(--sketch-stroke) solid currentColor; border-radius: 50%; }
+[aria-pressed="true"] .theme-dot { background: currentColor; }
 /* The language switcher (COMPONENTS.md): the kit's languageSwitch tokens, in the header's typewriter type. */
 .bar { flex-wrap: wrap; }
 .bar > nav[aria-label="Book navigation"] { margin-inline-start: auto; }

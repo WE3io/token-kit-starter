@@ -1,6 +1,4 @@
 * { box-sizing: border-box; }
-:root { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
 body {
   margin: 0 auto;
   max-width: 52rem;
@@ -69,3 +67,6 @@ input {
 .note.warning { --note: var(--color-warning); }
 .note.success { --note: var(--color-success); }
 .note.info { --note: var(--color-info); }
+/* The theme switch's state, in shape as well as words: a filled dot when dark is on. */
+.theme-dot { display: inline-block; width: 0.7em; height: 0.7em; margin-inline-end: 0.4em; border: var(--border-width-thick) solid currentColor; border-radius: 50%; vertical-align: -0.05em; }
+[aria-pressed="true"] .theme-dot { background: currentColor; }

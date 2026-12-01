@@ -13,6 +13,8 @@ import { basename, dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadResolver, applyExtends, resolvePointers, resolveAlias, isObj, isToken, alias, get } from './kit-lib.mjs';
 
+// When a page fixes the theme, the reader's contrast setting still picks its more-contrast version.
+const FIXED = { theme: { lightMoreContrast: { query: '(prefers-contrast: more)', theme: 'light' }, darkMoreContrast: { query: '(prefers-contrast: more)', theme: 'dark' } } };
 // Which reader settings stand in for a modifier context when no attribute is set.
 const MEDIA = {
   theme: { dark: '(prefers-color-scheme: dark)', lightMoreContrast: '(prefers-contrast: more)', darkMoreContrast: '(prefers-color-scheme: dark) and (prefers-contrast: more)' },
@@ -122,6 +124,8 @@ export function declarations(tree, problems = []) {
       const slope = (hi - lo) / (to - from), intercept = lo - slope * from;
       out.set(cssVar(`web.${k}`), `clamp(${n(lo)}rem, ${n(intercept)}rem + ${n(slope * 100)}vw, ${n(hi)}rem)`);
     }
+    // The browser's own controls follow the theme: color.scheme becomes color-scheme.
+    if (out.has('--color-scheme')) out.set('color-scheme', out.get('--color-scheme'));
     return { out, classes };
 }
 
@@ -145,6 +149,9 @@ export function kitCss(resolverPath, { header } = {}) {
       parts.push(block(`[${attr}="${ctx}"]`, changes));
       const query = MEDIA[mod]?.[ctx];
       if (query) parts.push(`@media ${query} {\n${block(`:root:not([${attr}])`, changes, '  ')}\n}`);
+      // A page that fixes its theme with data-theme still keeps the reader's contrast setting.
+      const fixed = FIXED[mod]?.[ctx];
+      if (fixed) parts.push(`@media ${fixed.query} {\n${block(`[${attr}="${fixed.theme}"]`, changes, '  ')}\n}`);
     }
   }
   // A text style whose name has a fluid web size (web.display) uses it in its class.

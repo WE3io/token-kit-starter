@@ -119,6 +119,10 @@ The report lists each piece as decided, still the catalogue's example, or living
    - `prefers-color-scheme: dark` picks the dark theme;
    - `prefers-contrast: more` picks the more-contrast theme;
    - `prefers-reduced-motion: reduce` picks reduced motion.
+
+   A page that fixes its theme with `data-theme="light"` or `"dark"` still gets the more-contrast version when the reader asks for more contrast. `color.scheme` becomes `color-scheme`, so form controls and scrollbars follow the theme.
+
+   **To let readers switch,** load `docs/theme.js` in the `<head>` and add a `<button data-theme-toggle>`. It starts from the reader's system setting and remembers their choice. Choosing the system's own theme again follows the system from then on. The sketchbook and the example pages both use it.
 4. **Each text style gets a class,** such as `.text-body` or `.text-quote`. Fluid web sizes become `clamp()` between the small and extra-large breakpoints, and a class uses its fluid size when there is one, so `.text-display` scales with the screen. Each font file loads with `@font-face` under the first name in its family slot.
 5. **Composites become CSS values:**
    - a border becomes `width style colour`;

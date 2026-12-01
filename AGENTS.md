@@ -66,7 +66,7 @@ A project's own start page carries these rules.
    | Data | [DATA.md](DATA.md) | Chart from a stated question with a validated palette. |
    | Words | [WRITING.md](WRITING.md) | The voice and microcopy rules |
    | Other channels | [CHANNELS.md](CHANNELS.md) | Email, social, print, slides and video |
-3. **Set modes with attributes on `<html>`.** `data-theme="dark"` fixes a page to one theme, and `light`, `lightMoreContrast` and `darkMoreContrast` work the same way. Without it, the reader's own settings choose. `data-density="compact"`, `data-motion="reduced"` and `data-brand` work alike ([KIT.md](KIT.md#css)). Media queries can't read variables, so a breakpoint in a query uses the value written in `kit/kit.css`.
+3. **Set modes with attributes on `<html>`.** `data-theme="dark"` fixes a page to one theme, and `light`, `lightMoreContrast` and `darkMoreContrast` work the same way. Without it, the reader's own settings choose. To give readers a light and dark switch, use `docs/theme.js` ([KIT.md](KIT.md#css)). `data-density="compact"`, `data-motion="reduced"` and `data-brand` work alike ([KIT.md](KIT.md#css)). Media queries can't read variables, so a breakpoint in a query uses the value written in `kit/kit.css`.
 4. **Take finished marks from files.** Logos, icons and font files come from the project's asset folder. Never redraw or retype a finished mark. Sketches belong to [Explore](#explore-freely).
 5. **If a role is missing, use the nearest one and say so** in your handover. A role joins the kit when the need recurs.
 6. **Pages in more than one language** set `<html lang>` and use the [language switcher](COMPONENTS.md#contract-language-switcher). The tags are in `locale.default` and `locale.supported`.
