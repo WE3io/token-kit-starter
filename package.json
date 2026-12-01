@@ -18,10 +18,12 @@
     "kit": "node tools/kit.mjs",
     "kit:book": "node tools/kit-book.mjs",
     "kit:css": "node tools/kit-css.mjs",
+    "kit:export": "node tools/kit-export.mjs",
     "freshness": "node tools/freshness.mjs",
     "preview:kit": "node preview-kit.mjs"
   },
   "devDependencies": {
-    "axe-core": "4.14.0"
+    "axe-core": "4.14.0",
+    "style-dictionary": "5.8.0"
   }
 }

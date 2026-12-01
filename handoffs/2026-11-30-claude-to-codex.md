@@ -47,7 +47,8 @@ The path from book to kit to website now works end to end:
 ## Done since the last version of this note
 
 - **Photo and proof records.** `kit:book` writes every attachment with a record that `npm run assets` reads.
-- **One CSS engine.** The example's and the sketchbook's CSS now come from the kit's engine. Your sketchbook variables are unchanged: only font quoting and `0.12s` → `120ms` differ, and your motion study already handles both. Style Dictionary is gone, and so are its four `npm audit` warnings.
+- **One CSS engine.** The example's and the sketchbook's CSS now come from the kit's engine. Your sketchbook variables are unchanged: only font quoting and `0.12s` → `120ms` differ, and your motion study already handles both. Style Dictionary no longer builds the web CSS; it now exports to other platforms (below).
+- **Style Dictionary is back as the exporter to other platforms.** `npm run kit:export` resolves each context with our engine, writes resolved DTCG files, and has Style Dictionary write Swift, Android (dark in `values-night`), Compose, Flutter, JS and TypeScript, or SCSS. The web CSS stays on our engine. Its four moderate `npm audit` warnings are back with it: they're build-time only.
 - **CSS:**
   - springs become a `linear()` curve with their settle time;
   - gradients can be radial or conic;

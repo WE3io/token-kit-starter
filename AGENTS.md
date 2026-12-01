@@ -50,7 +50,7 @@ While exploring, move fast. Stand-in photos, rough sketches and quick directions
 
 A project's own start page carries these rules.
 
-1. **Build with the generated output, never the source.** That's `kit/kit.css`. Run `npm run kit:book` to make it. From an empty book it holds the catalogue's example values, and each decision saved in the book replaces them. A page in another folder links it with a relative path, such as `../kit/kit.css`. The small example pages in `example/` keep their own `example/tokens.css`, generated from `tokens/` by `npm run build`.
+1. **Build with the generated output, never the source.** That's `kit/kit.css`. Run `npm run kit:book` to make it. From an empty book it holds the catalogue's example values, and each decision saved in the book replaces them. A page in another folder links it with a relative path, such as `../kit/kit.css`. The small example pages in `example/` keep their own `example/tokens.css`, generated from `tokens/` by `npm run build`. For an app, `npm run kit:export` writes the same kit for iOS, Android, Compose, Flutter, JS or SCSS ([KIT.md](KIT.md#other-platforms)).
 2. **Name a role, never a value.** Write `var(--color-action)`, `var(--space-inset)` and `var(--font-display)`. Don't type a hex code, a pixel size or a font name. Each part of the system has its own sheet:
 
    | For | Read | Key rules |

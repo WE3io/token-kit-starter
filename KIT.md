@@ -115,6 +115,32 @@ The report lists each piece as decided, still the catalogue's example, or living
 
 The starter's own CSS uses the same engine: `npm run build` writes the example's and the sketchbook's stylesheets with it. The names follow the token paths: `color.onAction` becomes `--color-on-action`, and `space.inset` becomes `--space-inset`. The starter's example pages run unchanged on CSS built from the catalogue, in both themes, with no accessibility violations.
 
+## Other platforms
+
+`npm run kit:export` takes the kit to apps and other stacks. The kit's engine stays the source of truth, and [Style Dictionary](https://styledictionary.com/) translates it:
+1. **The engine resolves each context:** the default, and each theme, brand, density and motion context.
+2. **It writes a resolved file per context,** `platforms/resolved/<context>.tokens.json`. These use the format's standard types only, so any tool that reads the format can use them.
+3. **Style Dictionary writes each platform's files:**
+
+| Platform | Output |
+| --- | --- |
+| `ios` | A Swift class with `UIColor` and `CGFloat` values |
+| `android` | Resources XML: colours, sizes in `dp`, text sizes in `sp`. The dark theme goes in `values-night`, so the system picks it up. |
+| `compose` | A Kotlin object for Jetpack Compose |
+| `flutter` | A Dart class |
+| `js` | An ES module with TypeScript declarations |
+| `scss` | Sass variables |
+
+`ios`, `android` and `js` are the default. Choose others with `--platforms ios,android,compose,flutter,js,scss`.
+
+Native platforms get plain values:
+- durations in milliseconds;
+- each easing as four numbers, `x1`, `y1`, `x2` and `y2`;
+- one shadow per level;
+- composites as separate values, such as `textBodyFontSize`.
+
+Gradients, file paths, keywords and italic have no platform format. The web keeps them in `kit.css`.
+
 ## Names
 
 - **Groups by kind,** in camelCase: `palette`, `font`, `spacing`, `color`, `text`, `button`.
