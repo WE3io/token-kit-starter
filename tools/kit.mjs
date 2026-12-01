@@ -54,6 +54,7 @@ log('\nContrast, closest pair per theme:');
 for (const [theme, w] of closest) log(`  ${theme}: color.${w.f} on color.${w.s}, ${w.r.toFixed(2)}:1 (needs ${w.min}:1)`);
 
 // ---------- cross-reference ----------
+let mapGaps = 0;
 if (mapMode) {
   const gaps = [];
   // 1. Sketchbook topics: each one leads to kit pieces or a book home.
@@ -104,10 +105,39 @@ if (mapMode) {
     }
   }
   log(`Sheet token names checked against the catalogue: ${named}.`);
+  // 4. Every topic names one to three guide sections (manual.js guides), and each exists: the file
+  //    in this repository and, for an anchor, its heading. The topic's prompts follow those sections,
+  //    so a moved or renamed section can't quietly cut a topic off from its method.
+  const REPO = 'https://github.com/WE3io/token-kit-starter/blob/main/';
+  const slug = h => h.replace(/`/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+  const headingCache = new Map();
+  const headings = file => {
+    if (!headingCache.has(file)) {
+      const seen = new Map(), set = new Set();
+      const text = readFileSync(file, 'utf8').replace(/^```[\s\S]*?^```/gm, '');
+      for (const [, h] of text.matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)) { const base = slug(h), n = seen.get(base) ?? 0; set.add(n ? `${base}-${n}` : base); seen.set(base, n + 1); }
+      headingCache.set(file, set);
+    }
+    return headingCache.get(file);
+  };
+  let guideLinks = 0;
+  for (const c of chapters) for (const t of c.topics) {
+    const guides = t.guides ?? [];
+    if (guides.length < 1 || guides.length > 3) gaps.push(`topic "${t.id}" names ${guides.length} guides in manual.js; give it one to three`);
+    for (const url of guides) {
+      guideLinks++;
+      if (!url.startsWith(REPO)) { gaps.push(`topic "${t.id}": ${url} isn't a guide in this repository`); continue; }
+      const [file, anchor] = url.slice(REPO.length).split('#');
+      if (!existsSync(file)) gaps.push(`topic "${t.id}": ${file} doesn't exist`);
+      else if (anchor && !headings(file).has(anchor)) gaps.push(`topic "${t.id}": ${file} has no heading #${anchor}`);
+    }
+  }
+  log(`Topic guide links checked: ${guideLinks}.`);
+  mapGaps = gaps.length;
   if (gaps.length) { console.log(`\n${gaps.length} cross-reference gaps:\n  ${gaps.join('\n  ')}`); process.exitCode = 1; }
-  else log('Cross-reference: every topic has a home, and every sheet token name is in the catalogue.');
+  else log('Cross-reference: every topic has a home and one to three guide sections that exist, and every sheet token name is in the catalogue.');
 }
 
 const unique = [...new Set(problems)];
-console.log(unique.length ? `\n${unique.length} problems:\n  ${unique.slice(0, 40).join('\n  ')}` : quiet ? `Kit: ${relative('.', resolverPath)}, ${combos.length} combinations, no problems${mapMode ? ', cross-reference complete' : ''}.` : '\nNo problems.');
+console.log(unique.length ? `\n${unique.length} problems:\n  ${unique.slice(0, 40).join('\n  ')}` : quiet ? `Kit: ${relative('.', resolverPath)}, ${combos.length} combinations, no problems${mapMode ? (mapGaps ? `, ${mapGaps} cross-reference gaps (above)` : ', cross-reference complete') : ''}.` : '\nNo problems.');
 if (unique.length) process.exitCode = 1;

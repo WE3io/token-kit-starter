@@ -90,7 +90,7 @@ function interactionProof({field,proof,recipe,palette,fonts}) {
   form.dataset.density = recipe.density; applyProductRecipe(form,palette,fonts);
   const summary = el('div','','product-error'); summary.tabIndex = -1; summary.hidden = true;
   const summaryLink = el('a'); summaryLink.href = '#trial-field';
-  const title = el('strong','Check your entry'); summary.append(title,summaryLink);
+  const title = el('strong','There is a problem'); summary.append(title,summaryLink);
   const caption = el('label'); caption.htmlFor = 'trial-field';
   const trial = el('input'); trial.id = 'trial-field'; trial.required = true;
   const message = el('span'); message.id = 'trial-error'; message.hidden = true;

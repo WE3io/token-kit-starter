@@ -29,6 +29,20 @@ The studies are playgrounds. Nothing you do in them is kept, until you hand it o
 
 **Files** go in the repository, not the browser. Logos, favicons, font files, photographs, icons and artwork live in `docs/assets/<topic>/`, each with a record beside it, such as `logo.svg` with `logo.md`, saying where it came from. The page points at the path, and `npm run build` points the kit at it. `npm run assets -- docs/assets` checks the records. A file you choose in a study is only previewed. Give it to your LLM to keep it.
 
+## Open decisions
+
+While a choice is open, your LLM can put three to five candidates on the page, and you compare them live, on any screen. The page shows them under the spread, and the reading edition leaves them out. **Choose** copies a note for your LLM, which records the winner, moves the rest to the page's tried list with their reasons, and removes the review.
+
+```js
+fonts: { review: { question: 'Which pairing carries the brand?', options: [
+  { name: 'Serif headings, sans reading', roles: { display: 'Sentient, Georgia, serif', body: 'General Sans, system-ui, sans-serif' },
+    files: { display: 'assets/fonts/sentient.woff2', body: 'assets/fonts/general-sans.woff2' } },
+  { name: 'One family throughout', roles: { display: 'Georgia, serif', body: 'Georgia, serif' } }
+] } }
+```
+
+On Font families, each option is auditioned from eyebrow to date label: every line names its role and the family doing it, in the book's own words where it has them. Other topics show an option's `colours`, `image`, `title` and `notes`. Give each option `values`, the exact entry to record if it's chosen.
+
 ## The book's format
 
 ```js
@@ -48,7 +62,7 @@ window.sketchbookContent = {
 };
 ```
 
-Each page takes `title` and `notes`, plus its study's entry (the note from **Copy for your LLM** gives it), `tried`, `showInBook` and `translations`. The topic IDs and chapter order are in [manual.js](manual.js). Every field has a home in the kit or the book ([KIT.md](../KIT.md#every-decision-has-a-home)).
+Each page takes `title` and `notes`, plus its study's entry (the note from **Copy for your LLM** gives it), `review`, `tried`, `showInBook` and `translations`. The topic IDs and chapter order are in [manual.js](manual.js). Every field has a home in the kit or the book ([KIT.md](../KIT.md#every-decision-has-a-home)).
 
 ## One brand or a family
 

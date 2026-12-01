@@ -1,7 +1,7 @@
 // Worked examples belong to the textbook. Only deliberate edits enter a brand's export.
 const paletteRoles = [
   ['primary','Primary','The colour people come to recognise. Try it on a large, recurring surface, such as a masthead.'],
-  ['secondary','Secondary','A supporting colour. Use it to group related information or give a quieter section its own identity.'],
+  ['secondary','Secondary','A supporting colour that widens the range. Add it when a real surface needs one, such as a quieter section or an illustration.'],
   ['tertiary','Tertiary','An optional accent for a small moment of emphasis. Try a date marker or a single illustration detail.']
 ];
 const pageColourRoles = [
@@ -9,28 +9,28 @@ const pageColourRoles = [
   ['darkPage','Dark page','The background on which you want to test dark-theme lettering and icons.']
 ];
 const typeRoles = [
-  ['display','Display','Give a short headline a recognisable voice. Try your longest title and see where it wraps.'],
-  ['body','Body','Carry a whole paragraph comfortably. Compare several lines at reading size and check the spacing.'],
-  ['utility','Utility','Make labels, times and figures easy to scan. Compare similar characters such as 1, I and l.']
+  ['display','Display','Give headings and brand moments a voice, in a family with character. Try your longest title and see where it wraps.'],
+  ['body','Body','Carry paragraphs and interface text in a family built for reading. Compare several lines at reading size and check the spacing.'],
+  ['utility','Utility','Make labels, times and figures easy to scan, in the text family or a monospace. Check that 1, l, I, 0 and O stay distinct.']
 ];
 
 const lessons = {
   purpose: ['statement','The need','Good objects get thrown away when a small repair feels out of reach.','Why we exist','Everyone deserves the confidence to mend an everyday object.','Would this purpose still hold if the workshop moved online?'],
-  mission: ['sequence','Who','Neighbours with a broken household item','What we do','Pair each visitor with a volunteer repairer','Immediate outcome','They leave knowing how to make one repair.','Underline an action you actually deliver this week.'],
+  mission: ['sequence','Who','Neighbours with a broken household item','What we do','Pair each visitor with a volunteer repairer','Immediate outcome','They leave knowing how to make one repair.','Could a new teammate act on this sentence today?'],
   vision: ['contrast','Today','A broken lamp goes into a cupboard.','A possible future','Every neighbourhood has a place to learn the repair.','Describe a change someone outside your organisation could see.'],
   values: ['contrast','A choice','Fix the visitor’s radio for them to clear the queue.','Our principle in action','Put the screwdriver in their hand, even if it takes longer.','Name what you would give up to keep this principle.'],
   about: ['statement','First introduction','The Mend Club','Origin in one detail','Our first repair table was a borrowed kitchen table. Now neighbours bring their broken objects every Saturday.','Could someone repeat the introduction after hearing it once?'],
   audiences: ['sequence','Person','A first-time repairer','Moment','The handle comes off a favourite bag.','Need','A patient guide and a tool they can borrow.','Use one real situation; check the wording with someone who has lived it.'],
   value: ['contrast','Promise','Leave able to make the repair yourself.','Evidence to collect','Ask a visitor to demonstrate the last step without help.','Can a reader trace your claim to evidence you actually have?'],
-  positioning: ['contrast','When a repair shop fits','I need someone to fix this for me today.','When the club fits','I have time to learn and want to fix the next one myself.','Name an occasion when the alternative is the better choice.'],
+  positioning: ['contrast','When a repair shop fits','I need someone to fix this for me today.','When the club fits','I have time to learn and want to fix the next one myself.','Name an occasion when the alternative is the better choice. Then put its name in your line: if it still reads true, sharpen the difference.'],
   onramp: ['sequence','Hesitation','Will anyone know how to fix my lamp?','First action','Ask about an item','What follows','A volunteer replies with the tools and session to try.','Read the action aloud. Does it predict what the visitor gets?'],
   voice: ['contrast','First draft','Your submission has been processed.','In our voice','We saved you a seat. Bring the lamp on Saturday.','Keep the fact the same and change how it sounds.'],
   vocabulary: ['contrast','Team shorthand','Intake triage','Visitor wording','Tell us what broke','Use the chosen words on a real sign or form.'],
   craft: ['contrast','Reference detail','A repair manual gives the hands and the tool a whole page. Borrow the scale of the gesture.','Boundary','Keep the drawing precise and the invitation warm. A fault diagram on the welcome page would make a beginner feel examined.','Can another person make a new page from your directions and explain one choice they rejected?'],
   logos: ['mark','At normal zoom, look at the tab first. Which detail survives at 16 pixels? Check the edges of the header logo against both backgrounds.'],
-  colour: ['palette','Try the three colours together on one surface. Name a separate text or action role when legibility or interaction calls for it.'],
-  fonts: ['faces','Try one family in all three jobs first. Add a second family only when it solves a visible problem.'],
-  typography: ['hierarchy','Read the headline, paragraph and time at phone width. The order should be clear even when they share a family.'],
+  colour: ['palette','Check pairs, not swatches: on each page, text needs 4.5:1 and icons or chart marks 3:1, and the dark page usually needs a lighter step. Where a brand colour fails as text, keep it for fills and decoration and give text its own role.'],
+  fonts: ['faces','Does the headline carry a voice while the paragraph and time stay easy to read? Two similar sans serifs look like a mistake, so choose families that clearly differ or share a superfamily, with similar x-heights.'],
+  typography: ['hierarchy','Read the label, headline, paragraph and caption at phone width: are the steps between sizes big enough to show the order at a glance? Then switch on increased text spacing and check that nothing clips or overlaps.'],
   icons: ['icons','Cover the labels and ask someone what each icon does. Look again at 16 px. Which interior gaps disappear? At 48 px, does one symbol look heavier than its neighbours?'],
   photography: ['photo','Give a teammate your brief and three candidate photos. Can they choose one and point to the detail that expresses your principle? Check that the detail survives the portrait crop.'],
   motion: ['motion','Try the action twice in quick succession. Can you change course immediately? Turn movement off and ask a teammate what changed using only the final words.'],
@@ -41,17 +41,17 @@ const lessons = {
   'business-cards': ['card','The Mend Club','Repair table · Saturdays','hello@example.org','Print at actual size and see whether the contact line is still readable.'],
   profiles: ['avatar','MC','Round crop','Square crop','Check the mark in both masks at the smallest profile size.'],
   contact: ['contact','Meet at the repair table','Find the next session','example.org/sessions','Scan your actual code from a printed proof. Keep a readable destination beside it.'],
-  signatures: ['mail','Rae · Repair host','The Mend Club','Next session →','Read the signature with images disabled. Can someone still reply?'],
-  decks: ['slide','Where does a repair begin?','With the object you already own.','Saturday workshop','Stand across the room and see which line you read first.'],
+  signatures: ['mail','Rae · Repair host','The Mend Club','Next session →','Read the signature with images disabled, then in dark mode. Can someone still tell who sent it and reply?'],
+  decks: ['slide','Where does a repair begin?','With the object you already own.','Saturday workshop','Stand across the room from a projector. Which line do you read first, and have the action colour or thin lines washed out?'],
   letterhead: ['letter','The Mend Club','Dear neighbour,','Saturday’s table is ready. Bring your lamp and its plug.','Print two pages. Does the second page leave enough room for the letter?'],
-  social: ['poster','Repair Saturday','Bring a broken lamp','10 AM · Community hall','Crop it to a square and check that the date and subject stay together.'],
+  social: ['poster','Repair Saturday','Bring a broken lamp','10 AM · Community hall','View it at feed size on a phone, then crop it to a square. Do the date and subject stay together and readable?'],
   posters: ['poster','Fix it together.','Saturday repair table','10 AM · Free entry','From the far side of the room, what do you read first?'],
   stickers: ['sticker','MEND','Small-run sticker','Die-cut proof','Print one at its smallest size and check the thinnest stroke.'],
   hoodie: ['garment','MC','Left chest','One-colour print','Check the artwork against the fabric and the smallest printable detail.'],
   bottle: ['wrap','Mend Club','Front-facing area','Wrap seam','Roll a paper proof around the object. Can you read the name in one glance?'],
   journals: ['journal','Repair notes','Object / Fault / Fix','Leave room at the binding.','Write on a sample spread to check line spacing and gutter.'],
   components: ['product','Could another builder recreate the label, spacing and unavailable state from your recipe?'],
-  interaction: ['product','Submit once without an answer, recover by keyboard, then confirm. Does each message explain what to do next?'],
+  interaction: ['product','Submit once without an answer, recover by keyboard, then confirm. Does the error say how to fix it without “please”, “sorry” or “invalid”, and does the confirmation say what happened?'],
   evidence: ['product','Compare zero, a missing observation and an estimate. Can a reader distinguish all three from the labels alone?'],
   science: ['product','Check the passage at reading size with someone who uses its language or notation.'],
   accessibility: ['product','Could someone repeat the recorded task on the same surface and locate each unresolved issue?']

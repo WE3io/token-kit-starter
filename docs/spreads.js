@@ -163,7 +163,8 @@ function topicGuidance(topic,page) {
     page.title && 'Current entry: '+page.title,
     page.notes && 'Notes from this page: '+page.notes,
     Object.keys(page.roles || {}).length && 'Recorded roles: '+Object.entries(page.roles).map(([key,value])=>key+' = '+value).join(', '),
-    primary && 'Read this guide if you can access it, or ask me to share it: '+primary.url,
+    // A topic can name several guide sections in manual.js (guides); otherwise its primary guide.
+    (topic.guides?.length || primary) && ((topic.guides?.length || 1) > 1 ? 'Read these guides if you can access them, or ask me to share them:\n' : 'Read this guide if you can access it, or ask me to share it:\n')+(topic.guides?.length ? topic.guides : [primary.url]).map(url=>'- '+url).join('\n'),
     topic.start,
     'Ask one question at a time. Use a real audience situation to test the answer. Identify anything we are assuming. Offer alternatives, say which you would choose and why, and leave the final call to me.',
     'If we stall, or an answer could belong to any brand, try one of the moves in https://github.com/WE3io/token-kit-starter/blob/main/PARTNER.md#moves-that-push-exploration and tell me which one you are using.',

@@ -231,7 +231,8 @@ const apply = (link, value, field, page) => {
 // ---------- walk the book's decisions ----------
 // Every page's own words, their translations, what was tried, and whether it appears in the reading edition, live in the book.
 const BOOK_FIELDS = new Set(['title', 'notes', 'showInBook', 'tried']);
-const inBook = key => BOOK_FIELDS.has(key) || key.startsWith('translations.');
+// An open review's candidates live in the book until one is chosen.
+const inBook = key => BOOK_FIELDS.has(key) || key.startsWith('translations.') || key === 'review' || key.startsWith('review.');
 const homes = { kit: [], book: [], asset: [], preview: [], none: [] };
 const leaves = (obj, prefix) => Object.entries(obj).flatMap(([k, v]) => (isObj(v) ? leaves(v, `${prefix}.${k}`) : [[`${prefix}.${k}`, v]]));
 const applyPage = (topic, page) => {

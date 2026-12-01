@@ -146,7 +146,7 @@ function chooseLanguage(tag) {
   }
   $('current-language')?.focus();
 }
-function has(page) { return !!(page && (page.title || page.notes || page.languages?.length || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean) || Object.values(page.translations || {}).some(hasWords) || page.tried?.length)); }
+function has(page) { return !!(page && (page.title || page.notes || page.languages?.length || page.photoRationale || page.illustrationAlt || page.image || page.font || page.favicon || page.photoStudy || page.motionStudy || page.websiteComposition || page.craft || page.graphicStudy || page.productStudy || page.layoutStudy || page.typeStudy || page.iconSet?.length || page.iconStudy || page.illustrationStudy || Object.values(page.roles || {}).some(Boolean) || Object.values(page.translations || {}).some(hasWords) || page.tried?.length || page.review?.options?.length)); }
 function el(tag, value, cls) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;
@@ -264,7 +264,7 @@ function render(colourDraft) {
   const notes = el('div','','spread-actions');
   if (brand.useShared?.includes(topic.id) && !own(brand.pages || {},topic.id)) notes.append(el('small','From family foundations'));
   prompt.open = true;
-  lesson.replaceChildren(...[heading,drawSpread(topic,page),triedList(page),notes.children.length && notes,prompt,tools,sources].filter(Boolean));
+  lesson.replaceChildren(...[heading,drawSpread(topic,page),reviewPanel(topic,page),triedList(page),notes.children.length && notes,prompt,tools,sources].filter(Boolean));
   const n = chapter.topics.indexOf(topic);
   const turn = $('turn'); turn.replaceChildren();
   for (const [offset,dir] of [[-1,'← '],[1,' →']]) {

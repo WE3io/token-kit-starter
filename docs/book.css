@@ -118,3 +118,22 @@ a.panel { text-decoration: none; }
 #art { max-width: 100%; }
 #art-field label input { width: auto; }
 
+/* Open decisions (review.js): three to five candidates, live, while a choice is open. */
+.review-panel { margin: 1.5rem 0; padding: 1rem; border: var(--line); background: var(--sheet); }
+.review-panel > h4 { margin: 0 0 .35rem; font: bold 1rem var(--mono); }
+.review-hint, .review-note { margin: 0 0 .75rem; }
+.review-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.review-option { display: grid; gap: .5rem; align-content: start; padding: 1rem; border: var(--line); background: var(--color-surface); color: var(--color-text); min-width: 0; }
+.review-option h5 { margin: 0; font: bold 1rem var(--mono); }
+.review-letter { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border: var(--line); }
+.review-option > button { justify-self: start; min-height: var(--target-min); padding: .4rem .8rem; border: var(--line); background: var(--ink); color: var(--sheet); font: bold .86rem var(--mono); cursor: pointer; }
+.review-label { display: block; font: .72rem var(--mono); color: var(--color-text-muted); }
+.audition { display: grid; gap: .65rem; }
+.audition-line p { margin: 0; overflow-wrap: anywhere; }
+.audition-button { display: inline-block; margin-top: .2rem; padding: .45rem .9rem; border: var(--line); }
+.review-swatches { display: flex; flex-wrap: wrap; gap: .5rem; }
+.review-swatches span { display: grid; gap: .2rem; font: .72rem var(--mono); }
+.review-swatches i { display: block; width: 3rem; height: 3rem; border: 1px solid var(--color-border); }
+.review-image { width: 100%; height: auto; }
+.review-title { margin: 0; font-weight: bold; }
+.review-receipt:empty { display: none; }
